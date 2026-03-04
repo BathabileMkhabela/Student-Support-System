@@ -1,0 +1,98 @@
+/* =========================================================
+   Skeleton Loader (Student Bookings)
+   ========================================================= */
+
+.sb-loading {
+  animation: sbFadeIn 0.25s ease-in;
+}
+
+/* Base skeleton */
+.skeleton {
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0.06) 25%,
+    rgba(255, 255, 255, 0.12) 37%,
+    rgba(255, 255, 255, 0.06) 63%
+  );
+  background-size: 400% 100%;
+  animation: sbShimmer 1.4s ease infinite;
+  border-radius: 6px;
+}
+
+/* Title */
+.skeleton-title {
+  height: 18px;
+}
+
+/* Text line */
+.skeleton-line {
+  height: 14px;
+}
+
+/* Inputs / filters */
+.skeleton-input {
+  height: 38px;
+  width: 100%;
+}
+
+/* Buttons */
+.skeleton-btn {
+  height: 38px;
+  width: 120px;
+}
+
+.skeleton-btn-sm {
+  height: 32px;
+  width: 80px;
+}
+
+/* Table */
+.skeleton-table-header {
+  height: 42px;
+  width: 100%;
+  border-radius: 4px;
+}
+
+.skeleton-table-row {
+  height: 44px;
+  width: 100%;
+  border-radius: 4px;
+}
+
+/* =========================================================
+   Animations
+   ========================================================= */
+
+@keyframes sbShimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes sbFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+/* List-style skeleton (ratings) */
+.skeleton-list-item {
+  height: 76px;
+  width: 100%;
+  border-radius: 0;
+}
+
+

@@ -1,0 +1,82 @@
+/* Admin Overview */
+
+/* Palette:
+   #000000 | #14213d | #fca311 | #e5e5e5 | #ffffff
+*/
+
+.admin-overview {
+  color: #ffffff;
+}
+
+/* Alert themed to orange accent on dark */
+.themed-alert {
+  background: rgba(252, 163, 17, 0.12);
+  border-color: rgba(252, 163, 17, 0.45);
+  color: #fca311;
+}
+
+/* Stat cards */
+.stat-card {
+  background-color: #000000;
+  border: 1px solid rgba(229, 229, 229, 0.12);
+  border-radius: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4);
+}
+.stat-label {
+  color: #e5e5e5;
+  letter-spacing: 0.3px;
+}
+.stat-value {
+  color: #fca311;
+  font-weight: 700;
+}
+
+/* Quick cards */
+.quick-card {
+  background-color: #14213d;
+  border: 1px solid rgba(229, 229, 229, 0.15);
+  border-radius: 14px;
+  color: #ffffff;
+}
+.text-accent { color: #fca311 !important; }
+.text-lightgray { color: #e5e5e5; }
+
+.quick-list {
+  margin: 0;
+  color: #e5e5e5;
+}
+.quick-list li + li { margin-top: 6px; }
+
+/* Buttons (outline -> accent) */
+.btn-accent-outline {
+  border-color: #fca311 !important;
+  color: #fca311 !important;
+  background-color: transparent !important;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-accent-outline:hover,
+.btn-accent-outline:focus {
+  background-color: #fca311 !important;
+  color: #14213d !important;
+  box-shadow: 0 8px 20px rgba(252, 163, 17, 0.35) !important;
+}
+
+/* Secondary/muted outline for Help */
+.btn-muted-outline {
+  border-color: #e5e5e5 !important;
+  color: #e5e5e5 !important;
+  background-color: transparent !important;
+  font-weight: 600;
+}
+.btn-muted-outline:hover,
+.btn-muted-outline:focus {
+  background-color: rgba(229,229,229,0.12) !important;
+  color: #ffffff !important;
+}
+
+

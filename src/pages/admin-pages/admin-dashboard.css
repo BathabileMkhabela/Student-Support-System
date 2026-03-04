@@ -1,0 +1,169 @@
+/* ================================
+   Admin Dashboard – Responsive Sidebar
+   Palette:
+   #000000 | #14213d | #fca311 | #e5e5e5 | #ffffff
+================================ */
+
+/* Wrapper */
+.admin-dashboard-wrapper {
+  color: #ffffff;
+}
+
+/* ======================
+   Header
+====================== */
+.dashboard-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.dashboard-title {
+  text-align: center;
+}
+
+/* ======================
+   Candy-box menu button
+   (hidden by default)
+====================== */
+.burger-btn.candy-box {
+  display: none;
+  position: absolute;
+  right: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  z-index: 20;
+
+  grid-template-columns: repeat(3, 6px);
+  gap: 4px;
+}
+
+.burger-btn.candy-box span {
+  width: 6px;
+  height: 6px;
+  background-color: #fca311;
+  border-radius: 2px;
+}
+
+/* ======================
+   Layout
+====================== */
+.admin-dashboard-layout {
+  display: flex;
+  gap: 1rem;
+  position: relative;
+}
+
+/* ======================
+   Sidebar
+====================== */
+.admin-sidebar {
+  width: 220px;
+  min-height: 60vh;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(229, 229, 229, 0.15);
+  border-radius: 16px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease;
+}
+
+/* Sidebar links */
+.admin-side-link {
+  color: #e5e5e5;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.6rem 0.85rem;
+  border-radius: 12px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.admin-side-link:hover {
+  background: rgba(229, 229, 229, 0.08);
+  color: #ffffff;
+}
+
+.admin-side-link.active {
+  background-color: #fca311;
+  color: #14213d !important;
+  box-shadow: 0 8px 20px rgba(252, 163, 17, 0.35);
+}
+
+/* ======================
+   Content
+====================== */
+.admin-dashboard-content {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(229, 229, 229, 0.15);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* Overlay */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 9;
+}
+
+/* ======================
+   Responsive (MD & down)
+====================== */
+@media (max-width: 992px) {
+
+  /* Show candy-box menu */
+  .burger-btn.candy-box {
+    display: grid;
+  }
+
+  /* Reduce outer spacing */
+  .admin-dashboard-wrapper {
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* Sidebar drawer */
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 230px;
+    z-index: 10;
+    transform: translateX(-110%);
+    border-radius: 0 14px 14px 0;
+    padding: 0.6rem;
+  }
+
+  .admin-sidebar.open {
+    transform: translateX(0);
+  }
+
+  /* Content tighter */
+  .admin-dashboard-content {
+    padding: 0.6rem;
+    border-radius: 12px;
+  }
+
+  /* Links tighter */
+  .admin-side-link {
+    padding: 0.45rem 0.6rem;
+    font-size: 0.95rem;
+  }
+
+  .admin-dashboard-layout {
+    flex-direction: column;
+  }
+}

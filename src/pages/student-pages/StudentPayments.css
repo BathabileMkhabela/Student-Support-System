@@ -1,0 +1,56 @@
+:root{
+  --tt-black:#000000; --tt-dark:#14213d; --tt-accent:#fca311; --tt-light:#e5e5e5; --tt-white:#ffffff;
+}
+
+.text-lightgray{ color:var(--tt-light)!important; }
+.text-accent{ color:var(--tt-accent)!important; }
+
+.so-table-card{ background:var(--tt-black); color:var(--tt-white);
+  border:1px solid rgba(229,229,229,.12); border-radius:14px; }
+
+.title-scroll-x{ white-space:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:thin; }
+.title-scroll-x::-webkit-scrollbar{ height:6px; }
+.title-scroll-x::-webkit-scrollbar-thumb{ background:rgba(229,229,229,.25); border-radius:6px; }
+
+.table-bookings{
+  --bs-table-color: var(--tt-white);
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: rgba(229,229,229,.06);
+  --bs-table-striped-color: var(--tt-white);
+  --bs-table-hover-bg: rgba(229,229,229,.08);
+  --bs-table-hover-color: var(--tt-white);
+  width:100%; border-collapse:separate; border-spacing:0 8px; color:var(--tt-white);
+}
+.table-bookings thead th{
+  position:sticky; top:0; z-index:2; background:rgba(20,33,61,.92); backdrop-filter:blur(6px);
+  color:var(--tt-light); font-weight:700; letter-spacing:.3px; border-bottom:1px solid rgba(229,229,229,.15);
+  padding:.85rem 1rem;
+}
+.table-bookings tbody tr{
+  background:var(--tt-dark)!important; box-shadow:0 8px 18px rgba(0,0,0,.28);
+  transition:transform .18s, box-shadow .18s, background-color .2s;
+}
+.table-bookings tbody tr:hover{ transform:translateY(-2px); box-shadow:0 12px 26px rgba(0,0,0,.35); background:#1b2a4a!important; }
+.table-bookings tbody tr > *:first-child{ border-top-left-radius:12px; border-bottom-left-radius:12px; }
+.table-bookings tbody tr > *:last-child{ border-top-right-radius:12px; border-bottom-right-radius:12px; }
+.table-bookings thead th, .table-bookings tbody td{ border-color:rgba(229,229,229,.12)!important; }
+.table-bookings tbody td{ padding:.9rem 1rem; }
+
+/* Status + provider pills */
+.status-badge{ border-radius:999px; padding:.35rem .65rem; font-size:.78rem; letter-spacing:.3px; border:1px solid transparent; }
+.bg-successish{ background:#2fbf71; color:var(--tt-dark); border-color:rgba(0,0,0,.08); }
+.bg-accentish { background:var(--tt-accent); color:var(--tt-dark); border-color:rgba(0,0,0,.08); }
+.bg-mutedish  { background:rgba(229,229,229,.15); color:var(--tt-light); border-color:rgba(229,229,229,.25); }
+
+.badge-provider{
+  border-radius:999px; padding:.3rem .6rem; font-weight:700; border:1px solid transparent;
+  background:rgba(229,229,229,.15); color:var(--tt-white);
+}
+.badge-provider.paypal{ background:rgba(0,113,186,.18); border-color:rgba(0,113,186,.35); }
+.badge-provider.stripe{ background:rgba(88,86,214,.18); border-color:rgba(88,86,214,.35); }
+
+/* Pager buttons */
+.btn-muted-outline{
+  border-color:var(--tt-light)!important; color:var(--tt-light)!important; background:transparent!important; font-weight:600;
+}
+.btn-muted-outline:hover{ background:rgba(229,229,229,.12)!important; color:var(--tt-white)!important; }

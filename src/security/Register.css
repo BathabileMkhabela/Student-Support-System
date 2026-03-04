@@ -1,0 +1,35 @@
+:root{ --tt-black:#000000; --tt-dark:#14213d; --tt-accent:#fca311; --tt-light:#e5e5e5; --tt-white:#ffffff; }
+
+.text-lightgray{ color:var(--tt-light)!important; }
+.text-accent{ color:var(--tt-accent)!important; }
+.link-accent{ color:var(--tt-accent)!important; text-decoration:none; }
+.link-accent:hover{ text-decoration:underline; }
+
+.so-auth-card{
+  background: rgba(20,33,61,.92);
+  color: var(--tt-white);
+  border: 1px solid rgba(229,229,229,.15);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.45)!important;
+  backdrop-filter: blur(6px);
+}
+
+.sb-input-dark{
+  background: rgba(0,0,0,.35)!important;
+  color: var(--tt-white)!important;
+  border-color: rgba(229,229,229,.25)!important;
+}
+.sb-input-dark::placeholder{ color:#c7cfdd; }
+
+/* Make Bootstrap validity borders readable on dark inputs */
+.sb-input-dark.is-valid{ border-color:#28a745!important; }
+.sb-input-dark.is-invalid{ border-color:#dc3545!important; }
+
+.btn-accent{
+  background: var(--tt-accent)!important;
+  border-color: var(--tt-accent)!important;
+  color: var(--tt-dark)!important;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(252,163,17,.35);
+}
+.btn-accent:hover{ filter: brightness(0.96); }

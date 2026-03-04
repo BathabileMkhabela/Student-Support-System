@@ -1,0 +1,61 @@
+:root{
+  --tt-black:#000000; --tt-dark:#14213d; --tt-accent:#fca311; --tt-light:#e5e5e5; --tt-white:#ffffff;
+}
+
+.text-lightgray{ color:var(--tt-light)!important; }
+.text-accent{ color:var(--tt-accent)!important; }
+
+.link-accent{
+  color:var(--tt-accent)!important; text-decoration:none;
+}
+.link-accent:hover{ text-decoration:underline; }
+
+/* Card */
+.so-auth-card{
+  background: rgba(20,33,61,.92);
+  color: var(--tt-white);
+  border: 1px solid rgba(229,229,229,.15);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.45)!important;
+  backdrop-filter: blur(6px);
+}
+
+/* Inputs */
+.sb-input-dark{
+  background: rgba(0,0,0,.35)!important;
+  color: var(--tt-white)!important;
+  border-color: rgba(229,229,229,.25)!important;
+}
+.sb-input-dark::placeholder{ color:#c7cfdd; }
+
+/* Buttons */
+.btn-accent{
+  background: var(--tt-accent)!important;
+  border-color: var(--tt-accent)!important;
+  color: var(--tt-dark)!important;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(252,163,17,.35);
+}
+.btn-accent:hover{ filter: brightness(0.96); }
+
+.btn-muted-outline{
+  border-color: var(--tt-light)!important;
+  color: var(--tt-light)!important;
+  background: transparent!important;
+  font-weight: 600;
+}
+.btn-muted-outline:hover{ background: rgba(229,229,229,.12)!important; color: var(--tt-white)!important; }
+
+/* Inline auth message (kept non-red to stay on brand) */
+.auth-message{
+  color: var(--tt-accent);
+  font-weight: 600;
+}
+
+/* Optional page background feel (already used elsewhere) */
+body{
+  background:
+    radial-gradient(1200px 1200px at 20% -10%, rgba(252,163,17,.08), transparent 60%),
+    radial-gradient(1000px 1000px at 110% 10%, rgba(252,163,17,.06), transparent 60%),
+    linear-gradient(180deg, #0b1224 0%, #000000 70%);
+}

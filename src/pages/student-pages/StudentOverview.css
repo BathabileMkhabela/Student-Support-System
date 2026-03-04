@@ -1,0 +1,118 @@
+/* Student Overview */
+
+/* ---- Student Overview Theme (no white) ----
+   Palette: #000000 | #14213d | #fca311 | #e5e5e5 | #ffffff
+*/
+:root{
+  --tt-black:#000000; --tt-dark:#14213d; --tt-accent:#fca311; --tt-light:#e5e5e5; --tt-white:#ffffff;
+}
+
+.text-accent{ color:var(--tt-accent)!important; }
+.text-lightgray{ color:var(--tt-light)!important; }
+
+/* cards */
+.so-card{
+  background-color:var(--tt-dark);
+  border:1px solid rgba(229,229,229,.15);
+  border-radius:14px;
+  color:var(--tt-white);
+}
+.so-card .card-title{ font-weight:700; }
+
+/* bookings wrapper card */
+.so-table-card{
+  background-color:var(--tt-black);
+  border:1px solid rgba(229,229,229,.12);
+  border-radius:14px;
+  color:var(--tt-white);
+}
+
+/* table */
+.table-bookings{
+  --bs-table-color: var(--tt-white);
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: rgba(229,229,229,.06);
+  --bs-table-striped-color: var(--tt-white);
+  --bs-table-hover-bg: rgba(229,229,229,.08);
+  --bs-table-hover-color: var(--tt-white);
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0 8px;
+  color:var(--tt-white);
+}
+
+/* sticky header */
+.table-bookings thead th{
+  position:sticky; top:0; z-index:2;
+  background:rgba(20,33,61,.92);
+  backdrop-filter:blur(6px);
+  color:var(--tt-light);
+  font-weight:700; letter-spacing:.3px;
+  border-bottom:1px solid rgba(229,229,229,.15);
+  padding:.85rem 1rem;
+}
+
+/* rows as dark cards */
+.table-bookings tbody tr{
+  background-color:var(--tt-dark)!important;
+  box-shadow:0 8px 18px rgba(0,0,0,.28);
+  transition:transform .18s, box-shadow .18s, background-color .2s;
+}
+.table-bookings tbody tr:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 26px rgba(0,0,0,.35);
+  background-color:#1b2a4a!important;
+}
+
+/* rounded corners per row */
+.table-bookings tbody tr > *:first-child{ border-top-left-radius:12px; border-bottom-left-radius:12px; }
+.table-bookings tbody tr > *:last-child{ border-top-right-radius:12px; border-bottom-right-radius:12px; }
+
+/* cells */
+.table-bookings tbody td{
+  padding:.9rem 1rem;
+  border-top:none!important;
+  color:var(--tt-white);
+}
+.table-bookings thead th, .table-bookings tbody td{
+  border-color:rgba(229,229,229,.12)!important;
+}
+
+/* badges */
+.status-badge{
+  border-radius:999px;
+  padding:.35rem .65rem;
+  font-size:.78rem;
+  letter-spacing:.3px;
+  border:1px solid transparent;
+}
+.bg-successish{ background:#2fbf71; color:var(--tt-dark); border-color:rgba(0,0,0,.08); }
+.bg-accentish { background:var(--tt-accent); color:var(--tt-dark); border-color:rgba(0,0,0,.08); }
+.bg-pendingish{ background:rgba(252,163,17,.18); color:var(--tt-accent); border-color:rgba(252,163,17,.35); }
+.bg-mutedish  { background:rgba(229,229,229,.15); color:var(--tt-light); border-color:rgba(229,229,229,.25); }
+
+/* buttons */
+.btn-accent-outline{
+  border-color:var(--tt-accent)!important;
+  color:var(--tt-accent)!important;
+  background-color:transparent!important;
+  font-weight:600;
+}
+.btn-accent-outline:hover, .btn-accent-outline:focus{
+  background-color:var(--tt-accent)!important;
+  color:var(--tt-dark)!important;
+  box-shadow:0 8px 20px rgba(252,163,17,.35)!important;
+}
+.btn-muted-outline{
+  border-color:var(--tt-light)!important;
+  color:var(--tt-light)!important;
+  background-color:transparent!important;
+  font-weight:600;
+}
+.btn-muted-outline:hover, .btn-muted-outline:focus{
+  background-color:rgba(229,229,229,.12)!important;
+  color:var(--tt-white)!important;
+}
+
+
+

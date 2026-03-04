@@ -1,24 +1,139 @@
-import logo from './logo.svg';
 import './App.css';
+
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
+/*Components*/
+import Home from './components/Home';
+import ProtectedRoute from './components/ProtectedRoute ';
+
+/*Security */
+import Login from "./security/Login";
+import Register from "./security/Register";
+import ForgotPassword from "./security/ForgotPassword";
+import ResetPassword from "./security/ResetPassword";
+import VerifyMfa from './security/VerifyMfa';
+import Logout from './security/Logout';
+import OAuthSuccess from './security/OAuthSuccess';
+import VerifyUserSuccess from './security/VerifyUserSuccess';
+
+/*Errors */
+import UnauthErrorPage from './errors/unauth-access';
+import NotFound from './errors/NotFound';
+
+/*AdminFacingPages */
+import AdminDashboard from './pages/admin-pages/admin-dashboard';
+import AdminOverview from './pages/admin-pages/AdminOverview';
+
+/*StudentFacingPages */
+import StudentDashboard from './pages/student-pages/student-dashboard';
+import StudentOverview from "./pages/student-pages/StudentOverview";
+
+
+/*LecturerFacingPages */
+import LecturerDashboard from './pages/lecturer-pages/lecturer-dashboard';
+import LecturerOverview from "./pages/lecturer-pages/LecturerOverview";
+
+
+
+import "./App.css";
+
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import AccountSettings from './pages/AccountSettings';
+import AdminUsers from './pages/admin-pages/AdminUsers';
+
+
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div> 
+      {/* className="custom-grey min-vh-100" */}  
+
+        <ToastContainer position="top-right" autoClose={3000} />
+
+        <Routes>
+          
+          {/*Components*/}
+          <Route path='/' element={<Home/>}/>
+
+          {/*Security*/}
+          <Route path="/login" element={<Login />} />
+          <Route path="/logout" element={<Logout />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/verify-mfa" element={<VerifyMfa />} />
+          <Route path="/oauth-success" element={<OAuthSuccess />} />
+          <Route path="/user-verification-success" element={<VerifyUserSuccess />} />
+          <Route path="/account" element={<AccountSettings />} />
+
+          
+          {/*Errors*/}
+          <Route path="*" element={<NotFound />} />
+          <Route path="/unauth-redirect-url" element={<UnauthErrorPage />} />
+
+          {/*Admin*/}
+          <Route
+              path="/admin/dashboard"
+              element={
+                  <ProtectedRoute allowedRoles={["ADMIN"]}>
+                      <AdminDashboard />
+                  </ProtectedRoute>
+              }
+          >
+            
+            {/* ✅ Nested Admin Routes */}
+            <Route index element={<AdminOverview />} />
+            {/* <Route path="users" element={<AdminUsers />} /> */}
+            <Route path="users" element={<AdminUsers />} />
+          </Route>
+
+          {/*LECTURER*/}
+          <Route
+              path="/lecturer/dashboard"
+              element={
+                  <ProtectedRoute allowedRoles={["LECTURER"]}>
+                      <LecturerDashboard />
+                  </ProtectedRoute>
+              }
+          >
+            
+            {/* ✅ Nested Lecturer Routes */}
+            <Route index element={<LecturerOverview />} />
+            
+          </Route>
+          
+          {/* Example of all roles */}
+          {/* <Route path="/lecturer" element={
+                  <ProtectedRoute allowedRoles={["STUDENT", "ADMIN", "MASTER_ADMIN", "LECTURER"]}>
+                      <TutorsBrowse />
+                  </ProtectedRoute>
+              } 
+          /> */}
+          
+
+          
+
+          {/* <Route path="/bookings/new" element={<BookingNew />} /> */}
+
+          {/*Student*/}
+          <Route
+              path="/student/dashboard"
+              element={
+                  <ProtectedRoute allowedRoles={["STUDENT"]}>
+                      <StudentDashboard />
+                  </ProtectedRoute>
+              }
+          >
+            
+            {/* ✅ Nested Student Routes */}
+            <Route index element={<StudentOverview />} />
+          </Route>
+
+        </Routes>
+      </div>
+    </Router>
   );
 }
 
