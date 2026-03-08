@@ -16,7 +16,7 @@ function LecturerDashboard() {
         {/* Header */}
         <div className="dashboard-header">
           <h2 className="heading-accent dashboard-title">
-            Tutor Dashboard
+            Lecturer Dashboard
           </h2>
 
           {/* Candy Box Menu Button */}
