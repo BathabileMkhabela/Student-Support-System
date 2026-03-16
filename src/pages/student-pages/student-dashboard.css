@@ -1,172 +1,678 @@
 /* ================================
-   Student Dashboard – Responsive Sidebar
+   Student Dashboard – Clean Layout
+   Font: Sora + DM Sans
 ================================ */
 
-.student-dashboard-wrapper {
-  color: #ffffff;
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
+
+:root {
+  --tt-black: #000000;
+  --tt-dark: #0d1b2a;
+  --tt-dark2: #14213d;
+  --tt-accent: #fca311;
+  --tt-accent-light: #ffd166;
+  --tt-light: #c8d6e5;
+  --tt-white: #f0f4f8;
+  --tt-muted: #6b7c93;
+  --sidebar-width: 260px;
+  --navbar-height: 64px;
+  --border-radius: 14px;
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --glass: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
-/* ======================
-   Header (Centered title)
-====================== */
-.dashboard-header {
-  position: relative;
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--tt-dark);
+  overflow: hidden; /* Prevent body scroll */
+}
+
+/* ================================
+   TOP NAVBAR – fixed, full width
+================================ */
+.student-topnav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--navbar-height);
+  z-index: 100;
+  background: rgba(13, 27, 42, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem 0 1rem;
+  gap: 1rem;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.nav-logo-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--tt-accent), var(--tt-accent-light));
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 12px rgba(252, 163, 17, 0.35);
+  flex-shrink: 0;
 }
 
-.dashboard-title {
-  text-align: center;
+.nav-logo-text {
+  font-family: 'Sora', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tt-white);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
-/* Burger Button */
-.burger-btn {
+.nav-logo-text span {
+  color: var(--tt-accent);
+}
+
+/* Date display */
+.nav-date {
+  font-size: 0.8rem;
+  color: var(--tt-muted);
+  padding-left: 1rem;
+  border-left: 1px solid var(--glass-border);
+  white-space: nowrap;
   display: none;
-  position: absolute;
-  right: 0;
-  font-size: 1.8rem;
-  background: none;
-  border: none;
-  color: #fca311;
-  cursor: pointer;
 }
 
-/* ======================
-   Layout
-====================== */
-.student-dashboard-layout {
+@media (min-width: 900px) {
+  .nav-date { display: block; }
+}
+
+/* Right side of navbar */
+.nav-right {
   display: flex;
-  gap: 1rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+/* Notification bell */
+.nav-notif-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--tt-light);
+  font-size: 1rem;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.nav-notif-btn:hover {
+  background: rgba(252, 163, 17, 0.1);
+  border-color: rgba(252, 163, 17, 0.3);
+  color: var(--tt-accent);
+}
+
+.notif-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  background: var(--tt-accent);
+  border-radius: 50%;
+  border: 2px solid var(--tt-dark);
+}
+
+/* Profile button */
+.nav-profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.75rem 0.35rem 0.35rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 40px;
+  cursor: pointer;
+  transition: var(--transition);
   position: relative;
 }
 
-/* ======================
-   Sidebar
-====================== */
-.student-sidebar {
-  width: 220px;
-  min-height: 60vh;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(229, 229, 229, 0.15);
-  border-radius: 16px;
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-  transition: transform 0.3s ease;
+.nav-profile-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(252, 163, 17, 0.3);
 }
 
-/* Sidebar Links */
-.student-side-link {
-  color: #e5e5e5;
-  text-decoration: none;
+.nav-avatar {
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(135deg, var(--tt-dark2), var(--tt-accent));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.nav-profile-name {
+  font-size: 0.85rem;
   font-weight: 600;
-  padding: 0.65rem 0.9rem;
+  color: var(--tt-white);
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .nav-profile-name { display: block; }
+}
+
+.nav-chevron {
+  font-size: 0.6rem;
+  color: var(--tt-muted);
+  transition: var(--transition);
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .nav-chevron { display: block; }
+}
+
+.nav-profile-btn.open .nav-chevron {
+  transform: rotate(180deg);
+}
+
+/* ================================
+   PROFILE MODAL POPUP
+================================ */
+.profile-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: transparent;
+}
+
+.profile-modal {
+  position: fixed;
+  top: calc(var(--navbar-height) + 8px);
+  right: 1.5rem;
+  width: 300px;
+  background: rgba(13, 27, 42, 0.98);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(252, 163, 17, 0.08);
+  z-index: 201;
+  overflow: hidden;
+  animation: modalDrop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalDrop {
+  from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.profile-modal-header {
+  padding: 1.5rem;
+  background: linear-gradient(135deg, rgba(252, 163, 17, 0.08), rgba(20, 33, 61, 0.6));
+  border-bottom: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.profile-modal-avatar {
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(135deg, var(--tt-dark2), var(--tt-accent));
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  box-shadow: 0 4px 16px rgba(252, 163, 17, 0.25);
+  flex-shrink: 0;
+}
+
+.profile-modal-info h4 {
+  font-family: 'Sora', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tt-white);
+  margin: 0 0 0.2rem 0;
+}
+
+.profile-modal-info p {
+  font-size: 0.8rem;
+  color: var(--tt-muted);
+  margin: 0;
+}
+
+.profile-modal-badge {
+  display: inline-block;
+  margin-top: 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--tt-accent);
+  background: rgba(252, 163, 17, 0.12);
+  padding: 0.15rem 0.5rem;
+  border-radius: 20px;
+  border: 1px solid rgba(252, 163, 17, 0.25);
+}
+
+.profile-modal-body {
+  padding: 0.75rem;
+}
+
+.profile-modal-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--tt-light);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: var(--transition);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+
+.profile-modal-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--tt-white);
+}
+
+.profile-modal-link .pm-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--glass);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.profile-modal-divider {
+  height: 1px;
+  background: var(--glass-border);
+  margin: 0.5rem 0;
+}
+
+.profile-modal-link.logout {
+  color: #ff6b6b;
+}
+
+.profile-modal-link.logout:hover {
+  background: rgba(255, 107, 107, 0.08);
+}
+
+.profile-modal-link.logout .pm-icon {
+  background: rgba(255, 107, 107, 0.08);
+}
+
+/* ================================
+   MAIN WRAPPER
+================================ */
+.student-dashboard-wrapper {
+  padding-top: var(--navbar-height);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--tt-dark);
+}
+
+/* Subtle background texture */
+.student-dashboard-wrapper::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(252, 163, 17, 0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(20, 33, 61, 0.8) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ================================
+   LAYOUT BODY
+================================ */
+.student-dashboard-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  gap: 0;
+}
+
+/* ================================
+   SIDEBAR – sticky, no scroll
+================================ */
+.student-sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  height: 100%;
+  overflow: hidden; /* NO scrollbar */
+  background: rgba(9, 20, 35, 0.8);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 0.75rem;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Sidebar user card */
+.sidebar-user-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 0.75rem;
+  background: linear-gradient(135deg, rgba(252, 163, 17, 0.08), rgba(20, 33, 61, 0.4));
+  border: 1px solid rgba(252, 163, 17, 0.12);
   border-radius: 12px;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  margin-bottom: 1.25rem;
+}
+
+.sidebar-user-avatar {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, var(--tt-dark2), var(--tt-accent));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.sidebar-user-info h5 {
+  font-family: 'Sora', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--tt-white);
+  margin: 0 0 0.15rem 0;
+  line-height: 1.2;
+}
+
+.sidebar-user-info span {
+  font-size: 0.72rem;
+  color: var(--tt-muted);
+}
+
+/* Nav section label */
+.sidebar-section-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--tt-muted);
+  padding: 0 0.75rem;
+  margin: 0.75rem 0 0.35rem 0;
+}
+
+/* Nav links */
+.sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  overflow: hidden; /* NO scroll */
+}
+
+.student-side-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  color: var(--tt-muted);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 10px;
+  transition: var(--transition);
+  position: relative;
+  border: none;
+  background: transparent;
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
 }
 
 .student-side-link:hover {
-  background: rgba(229, 229, 229, 0.08);
-  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--tt-white);
 }
 
 .student-side-link.active {
-  background-color: #fca311;
-  color: #14213d !important;
-  box-shadow: 0 8px 20px rgba(252, 163, 17, 0.35);
+  background: linear-gradient(90deg, rgba(252, 163, 17, 0.18), rgba(252, 163, 17, 0.06));
+  color: var(--tt-accent);
+  font-weight: 600;
 }
 
-/* ======================
-   Content Area
-====================== */
+.student-side-link.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 3px;
+  background: var(--tt-accent);
+  border-radius: 0 3px 3px 0;
+  box-shadow: 0 0 8px rgba(252, 163, 17, 0.5);
+}
+
+.link-icon {
+  font-size: 1rem;
+  min-width: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+}
+
+.link-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.badge {
+  background: var(--tt-accent);
+  color: var(--tt-dark);
+  font-size: 0.65rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 20px;
+  min-width: 18px;
+  text-align: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Logout button */
+.logout-btn {
+  color: rgba(255, 107, 107, 0.7) !important;
+  margin-top: auto;
+}
+
+.logout-btn:hover {
+  background: rgba(255, 107, 107, 0.08) !important;
+  color: #ff6b6b !important;
+}
+
+/* Sidebar footer */
+.sidebar-footer {
+  padding: 0.75rem;
+  border-top: 1px solid var(--glass-border);
+  margin-top: 0.5rem;
+}
+
+.sidebar-footer p {
+  font-size: 0.68rem;
+  color: var(--tt-muted);
+  margin: 0;
+  text-align: center;
+  opacity: 0.6;
+}
+
+/* ================================
+   MAIN CONTENT – only scroll here
+================================ */
 .student-dashboard-content {
   flex: 1;
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(229, 229, 229, 0.15);
-  border-radius: 16px;
-  padding: 1rem;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1.75rem 2rem;
+  scroll-behavior: smooth;
 }
 
-/* Overlay */
+/* Custom scrollbar on content only */
+.student-dashboard-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.student-dashboard-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.student-dashboard-content::-webkit-scrollbar-thumb {
+  background: rgba(252, 163, 17, 0.3);
+  border-radius: 8px;
+}
+
+.student-dashboard-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(252, 163, 17, 0.55);
+}
+
+/* ================================
+   MOBILE BURGER
+================================ */
+.burger-btn {
+  display: none;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: var(--transition);
+  flex-direction: column;
+  gap: 4px;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.burger-btn span {
+  width: 16px;
+  height: 2px;
+  background: var(--tt-light);
+  border-radius: 2px;
+  transition: var(--transition);
+  display: block;
+}
+
+.burger-btn:hover {
+  border-color: var(--tt-accent);
+}
+
+.burger-btn.active span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+.burger-btn.active span:nth-child(2) {
+  opacity: 0;
+}
+.burger-btn.active span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Mobile overlay */
 .sidebar-overlay {
+  display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  z-index: 9;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 50;
 }
 
-/* ======================
-   Responsive (MD & down)
-====================== */
+/* ================================
+   RESPONSIVE
+================================ */
 @media (max-width: 992px) {
-  /* Show burger */
   .burger-btn {
-    display: block;
+    display: flex;
   }
 
-  /* ⬇️ Reduce OUTER margins + padding */
-  .student-dashboard-wrapper {
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    padding-left: 0.25rem;
-    padding-right: 0.25rem;
-  }
-
-  /* Sidebar drawer – tighter */
   .student-sidebar {
     position: fixed;
-    top: 0;
+    top: var(--navbar-height);
     left: 0;
-    height: 100vh;
-    width: 230px;
-    z-index: 10;
+    height: calc(100vh - var(--navbar-height));
+    z-index: 60;
     transform: translateX(-110%);
-    border-radius: 0 14px 14px 0;
-    padding: 0.6rem; /* ⬅ tighter */
+    border-right: none;
+    border-radius: 0 20px 20px 0;
+    background: rgba(9, 20, 35, 0.98);
+    box-shadow: var(--shadow-md);
   }
 
   .student-sidebar.open {
     transform: translateX(0);
   }
 
-  /* ⬇️ Content expands more */
+  .sidebar-overlay {
+    display: block;
+  }
+
   .student-dashboard-content {
-    padding: 0.6rem; /* ⬅ tighter */
-    border-radius: 12px;
-  }
-
-  /* ⬇️ Sidebar links tighter but still tap-safe */
-  .student-side-link {
-    padding: 0.45rem 0.6rem;
-    font-size: 0.95rem;
-  }
-
-  /* Layout */
-  .student-dashboard-layout {
-    flex-direction: column;
+    padding: 1.25rem 1rem;
   }
 }
 
-/* Candy Box Menu Icon */
-.candy-box {
-  display: grid;
-  grid-template-columns: repeat(3, 6px);
-  grid-template-rows: repeat(3, 6px);
-  gap: 4px;
-  padding: 6px;
+@media (max-width: 576px) {
+  .student-dashboard-content {
+    padding: 1rem 0.75rem;
+  }
 }
-
-.candy-box span {
-  width: 6px;
-  height: 6px;
-  background-color: #fca311;
-  border-radius: 2px;
-}
-
-
-
