@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import api from '../utilities/axiosConfig';
+import { useState, useEffect, useCallback } from "react";
+import notificationService from "../services/notificationService";
 
 export const useNotifications = () => {
   const [notifications, setNotifications] = useState([]);
@@ -7,49 +7,54 @@ export const useNotifications = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const fetchNotifications = async (unreadOnly = false) => {
+  const fetchNotifications = useCallback(async (unreadOnly = false) => {
     setLoading(true);
+    setError(null);
     try {
-      const response = await api.get('/notifications', {
-        params: { unread_only: unreadOnly }
-      });
-      setNotifications(response.data.data.content || []);
-      setUnreadCount(response.data.data.unread_count || 0);
+      const response = await notificationService.getNotifications(unreadOnly);
+      // Handle different response structures
+      const notifs = response.data?.content || response.data || response || [];
+      const unread = notifs.filter(n => !n.isRead).length;
+      
+      setNotifications(notifs);
+      setUnreadCount(unread);
+      return notifs;
     } catch (err) {
-      setError('Failed to fetch notifications');
+      setError(err.toString());
+      return [];
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   const markAsRead = async (id) => {
     try {
-      await api.patch(`/notifications/${id}/read`);
-      await fetchNotifications();
+      await notificationService.markAsRead(id);
+      await fetchNotifications(true);
     } catch (err) {
-      setError('Failed to mark notification as read');
+      setError(err.toString());
     }
   };
 
   const markAllAsRead = async () => {
     try {
-      await api.post('/notifications/read-all');
-      await fetchNotifications();
+      await notificationService.markAllAsRead();
+      await fetchNotifications(true);
     } catch (err) {
-      setError('Failed to mark all as read');
+      setError(err.toString());
     }
   };
 
   useEffect(() => {
     fetchNotifications(true);
     
-    // Set up polling for new notifications (every 30 seconds)
+    // Poll for new notifications every 30 seconds
     const interval = setInterval(() => {
       fetchNotifications(true);
     }, 30000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [fetchNotifications]);
 
   return {
     notifications,
@@ -58,6 +63,6 @@ export const useNotifications = () => {
     error,
     markAsRead,
     markAllAsRead,
-    refresh: () => fetchNotifications(true)
+    refresh: () => fetchNotifications(true),
   };
 };

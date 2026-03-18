@@ -676,3 +676,104 @@ body {
     padding: 1rem 0.75rem;
   }
 }
+
+/* ================================
+   LOGO STYLES - Add this section
+================================ */
+
+/* Update the nav-logo styles */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  flex-shrink: 0;
+  padding: 0.25rem 0;
+  transition: var(--transition);
+}
+
+.nav-logo-img {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(1) drop-shadow(0 2px 4px rgba(252, 163, 17, 0.2));
+  transition: var(--transition);
+}
+
+.nav-logo-text {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--tt-white);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  line-height: 1.2;
+  transition: var(--transition);
+}
+
+.nav-logo-text span {
+  color: var(--tt-accent);
+  font-weight: 800;
+  position: relative;
+}
+
+/* Hover effect for logo */
+.nav-logo:hover {
+  transform: translateY(-1px);
+}
+
+.nav-logo:hover .nav-logo-img {
+  filter: brightness(1.1) drop-shadow(0 4px 8px rgba(252, 163, 17, 0.3));
+}
+
+.nav-logo:hover .nav-logo-text {
+  color: var(--tt-accent);
+}
+
+.nav-logo:hover .nav-logo-text span {
+  color: var(--tt-white);
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .nav-logo-img {
+    height: 28px;
+  }
+  
+  .nav-logo-text {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-logo-img {
+    height: 24px;
+  }
+  
+  .nav-logo-text {
+    font-size: 0.9rem;
+  }
+}
+
+/* Optional: Add a subtle accent line under the logo on hover */
+.nav-logo::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--tt-accent), transparent);
+  transition: width 0.3s ease;
+  opacity: 0;
+}
+
+.nav-logo:hover::after {
+  width: 100%;
+  opacity: 1;
+}
+
+/* Make sure the logo container has proper positioning for the underline effect */
+.nav-logo {
+  position: relative;
+}

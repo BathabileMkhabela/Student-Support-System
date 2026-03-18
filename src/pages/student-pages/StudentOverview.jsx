@@ -1,15 +1,16 @@
 import React, { useState, useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import "./StudentOverview.css";
-import "../../styles/skeleton.css";
 import { useTickets } from "../../hooks/useTickets";
+import { useAccount } from "../../hooks/useAccount";
 import LoadingSpinner from "../../components/common/LoadingSpinner";
 import StatusBadge from "../../components/common/StatusBadge";
 import PriorityBadge from "../../components/common/PriorityBadge";
 import EmptyState from "../../components/common/EmptyState";
 
 export default function StudentOverview() {
-  const { tickets, loading, error, getTickets } = useTickets();
+  const { tickets, loading: ticketsLoading, getTickets } = useTickets();
+  const { profile, loading: profileLoading } = useAccount();
   const [recentTickets, setRecentTickets] = useState([]);
   const [stats, setStats] = useState({
     total: 0,
@@ -38,7 +39,19 @@ export default function StudentOverview() {
     }
   };
 
-  if (loading) {
+  const getGreeting = () => {
+    const hour = new Date().getHours();
+    if (hour < 12) return "Good morning";
+    if (hour < 18) return "Good afternoon";
+    return "Good evening";
+  };
+
+  const getUserName = () => {
+    if (!profile) return "there";
+    return profile.firstNames?.split(' ')[0] || 'there';
+  };
+
+  if (ticketsLoading || profileLoading) {
     return (
       <div className="overview-loading">
         <LoadingSpinner />
@@ -52,7 +65,7 @@ export default function StudentOverview() {
       {/* Welcome Banner */}
       <div className="welcome-banner">
         <div className="banner-content">
-          <h1>Welcome back, John!</h1>
+          <h1>{getGreeting()}, {getUserName()}! 👋</h1>
           <p>Here's what's happening with your support tickets today.</p>
         </div>
         <NavLink to="create-ticket" className="btn-create-ticket">
@@ -127,13 +140,7 @@ export default function StudentOverview() {
           </NavLink>
         </div>
 
-        {error && (
-          <div className="error-message">
-            Error loading tickets. Please try again.
-          </div>
-        )}
-
-        {!error && recentTickets.length === 0 ? (
+        {recentTickets.length === 0 ? (
           <EmptyState
             icon="🎫"
             title="No tickets yet"
