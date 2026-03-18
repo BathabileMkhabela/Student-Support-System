@@ -28,6 +28,14 @@ import AdminOverview from './pages/admin-pages/AdminOverview';
 import StudentDashboard from './pages/student-pages/student-dashboard';
 import StudentOverview from "./pages/student-pages/StudentOverview";
 
+import StudentCreateTicket from './pages/student-pages/StudentCreateTicket';
+import StudentMyTickets from './pages/student-pages/StudentMyTickets';
+import StudentTicketDetails from './pages/student-pages/StudentTicketDetails';
+import StudentNotifications from './pages/student-pages/StudentNotifications';
+import StudentKnowledgeBase from './pages/student-pages/StudentKnowledgeBase';
+import StudentProfile from './pages/student-pages/StudentProfile';
+import StudentSettings from './pages/student-pages/StudentSettings';
+
 
 /*LecturerFacingPages */
 import LecturerDashboard from './pages/lecturer-pages/lecturer-dashboard';
@@ -117,19 +125,25 @@ function App() {
 
           {/* <Route path="/bookings/new" element={<BookingNew />} /> */}
 
-          {/*Student*/}
-          <Route
-              path="/student/dashboard"
-              element={
-                  <ProtectedRoute allowedRoles={["STUDENT"]}>
-                      <StudentDashboard />
-                  </ProtectedRoute>
-              }
-          >
-            
-            {/* ✅ Nested Student Routes */}
-            <Route index element={<StudentOverview />} />
-          </Route>
+         {/*Student*/}
+<Route
+    path="/student/dashboard"
+    element={
+        <ProtectedRoute allowedRoles={["STUDENT"]}>
+            <StudentDashboard />
+        </ProtectedRoute>
+    }
+>
+    {/* ✅ Nested Student Routes */}
+    <Route index element={<StudentOverview />} />
+    <Route path="create-ticket" element={<StudentCreateTicket />} />
+    <Route path="my-tickets" element={<StudentMyTickets />} />
+    <Route path="my-tickets/:id" element={<StudentTicketDetails />} />
+    <Route path="notifications" element={<StudentNotifications />} />
+    <Route path="knowledge-base" element={<StudentKnowledgeBase />} />
+    <Route path="profile" element={<StudentProfile />} />
+    <Route path="settings" element={<StudentSettings />} />
+</Route>
 
         </Routes>
       </div>
