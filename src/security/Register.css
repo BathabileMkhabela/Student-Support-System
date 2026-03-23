@@ -33,3 +33,7 @@
   box-shadow: 0 8px 22px rgba(252,163,17,.35);
 }
 .btn-accent:hover{ filter: brightness(0.96); }
+
+/* ── Scroll fix ── */
+body { overflow-y: auto !important; min-height: 100vh; }
+.container.mt-5 { padding-bottom: 5rem; }

@@ -1,68 +1,68 @@
-import { useState, useEffect, useCallback } from "react";
-import notificationService from "../services/notificationService";
+// src/hooks/useNotifications.js
+//
+// Uses notificationService — never calls the API directly.
 
-export const useNotifications = () => {
+import { useState, useEffect, useCallback } from 'react';
+import notificationService from '../services/notificationService';
+
+export function useNotifications() {
   const [notifications, setNotifications] = useState([]);
-  const [unreadCount, setUnreadCount] = useState(0);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [unreadCount, setUnreadCount]     = useState(0);
+  const [loading, setLoading]             = useState(false);
 
-  const fetchNotifications = useCallback(async (unreadOnly = false) => {
+  // Stable reference — safe in any useEffect dependency array
+  const refresh = useCallback(async () => {
     setLoading(true);
-    setError(null);
     try {
-      const response = await notificationService.getNotifications(unreadOnly);
-      // Handle different response structures
-      const notifs = response.data?.content || response.data || response || [];
-      const unread = notifs.filter(n => !n.isRead).length;
-      
-      setNotifications(notifs);
-      setUnreadCount(unread);
-      return notifs;
+      const data = await notificationService.getNotifications();
+      setNotifications(data);
+      // Backend field is isRead (Java Boolean → JSON isRead)
+      setUnreadCount(data.filter(n => !n.isRead).length);
     } catch (err) {
-      setError(err.toString());
-      return [];
+      // 401/403 are handled by the axiosConfig interceptor — suppress here
+      if (typeof err !== 'string' || !err.includes('Session expired')) {
+        console.error('useNotifications: refresh failed', err);
+      }
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, []); // empty deps → stable forever
 
-  const markAsRead = async (id) => {
+  // Fetch once on mount
+  useEffect(() => {
+    refresh();
+  }, [refresh]);
+
+  // Mark one notification as read
+  const markAsRead = useCallback(async (id) => {
     try {
       await notificationService.markAsRead(id);
-      await fetchNotifications(true);
+      setNotifications(prev =>
+        prev.map(n => (n.id === id ? { ...n, isRead: true } : n))
+      );
+      setUnreadCount(prev => Math.max(0, prev - 1));
     } catch (err) {
-      setError(err.toString());
+      console.error('useNotifications: markAsRead failed', err);
     }
-  };
+  }, []);
 
-  const markAllAsRead = async () => {
+  // Mark all notifications as read
+  const markAllAsRead = useCallback(async () => {
     try {
       await notificationService.markAllAsRead();
-      await fetchNotifications(true);
+      setNotifications(prev => prev.map(n => ({ ...n, isRead: true })));
+      setUnreadCount(0);
     } catch (err) {
-      setError(err.toString());
+      console.error('useNotifications: markAllAsRead failed', err);
     }
-  };
-
-  useEffect(() => {
-    fetchNotifications(true);
-    
-    // Poll for new notifications every 30 seconds
-    const interval = setInterval(() => {
-      fetchNotifications(true);
-    }, 30000);
-
-    return () => clearInterval(interval);
-  }, [fetchNotifications]);
+  }, []);
 
   return {
     notifications,
     unreadCount,
     loading,
-    error,
+    refresh,
     markAsRead,
     markAllAsRead,
-    refresh: () => fetchNotifications(true),
   };
-};
+}

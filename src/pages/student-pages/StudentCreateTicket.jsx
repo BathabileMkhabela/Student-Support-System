@@ -1,116 +1,116 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { toast } from 'react-toastify';
-import './StudentCreateTicket.css';
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import { useTickets } from "../../hooks/useTickets";
+import "./StudentCreateTicket.css";
+
+// Map category names to IDs (since backend uses numeric IDs)
+const CATEGORY_TO_ID = {
+  "ACADEMIC": 1,
+  "TECHNICAL": 2,
+  "ADMINISTRATIVE": 3,
+  "FINANCIAL": 4,
+  "FACILITY": 5,
+  "OTHER": 6
+};
 
 const StudentCreateTicket = () => {
   const navigate = useNavigate();
+  const { createTicket, loading: submitting } = useTickets();
+
   const [formData, setFormData] = useState({
-    subject: '',
-    category: '',
-    priority: 'MEDIUM',
-    description: '',
-    attachments: []
+    subject: "",
+    category: "",
+    priority: "MEDIUM",
+    description: "",
+    attachments: [],
   });
   const [errors, setErrors] = useState({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const categories = [
-    { id: 'ACADEMIC', label: 'Academic', icon: '📚', description: 'Course registration, grades, curriculum' },
-    { id: 'TECHNICAL', label: 'Technical', icon: '💻', description: 'Login issues, system access, software' },
-    { id: 'ADMINISTRATIVE', label: 'Administrative', icon: '📋', description: 'Document requests, verifications' },
-    { id: 'FINANCIAL', label: 'Financial', icon: '💰', description: 'Fees, payments, funding' },
-    { id: 'FACILITY', label: 'Facility', icon: '🏛️', description: 'Classrooms, labs, equipment' },
-    { id: 'OTHER', label: 'Other', icon: '❓', description: 'General inquiries' }
+    { id: "ACADEMIC", label: "Academic", icon: "📚", description: "Course registration, grades, curriculum" },
+    { id: "TECHNICAL", label: "Technical", icon: "💻", description: "Login issues, system access, software" },
+    { id: "ADMINISTRATIVE", label: "Administrative", icon: "📋", description: "Document requests, verifications" },
+    { id: "FINANCIAL", label: "Financial", icon: "💰", description: "Fees, payments, funding" },
+    { id: "FACILITY", label: "Facility", icon: "🏛️", description: "Classrooms, labs, equipment" },
+    { id: "OTHER", label: "Other", icon: "❓", description: "General inquiries" },
   ];
 
   const priorities = [
-    { value: 'LOW', label: 'Low', color: '#4caf50' },
-    { value: 'MEDIUM', label: 'Medium', color: '#2196f3' },
-    { value: 'HIGH', label: 'High', color: '#ff9800' },
-    { value: 'CRITICAL', label: 'Critical', color: '#f44336' }
+    { value: "LOW", label: "Low", color: "#4caf50" },
+    { value: "MEDIUM", label: "Medium", color: "#2196f3" },
+    { value: "HIGH", label: "High", color: "#ff9800" },
+    { value: "CRITICAL", label: "Critical", color: "#f44336" },
   ];
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-    // Clear error for this field
-    if (errors[name]) {
-      setErrors(prev => ({
-        ...prev,
-        [name]: null
-      }));
-    }
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: null }));
   };
 
   const handleFileUpload = (e) => {
     const files = Array.from(e.target.files);
     if (files.length + formData.attachments.length > 5) {
-      toast.error('Maximum 5 files allowed');
+      toast.error("Maximum 5 files allowed");
       return;
     }
-    
-    files.forEach(file => {
-      if (file.size > 10 * 1024 * 1024) { // 10MB limit
-        toast.error(`${file.name} exceeds 10MB limit`);
-        return;
-      }
-    });
-
-    setFormData(prev => ({
-      ...prev,
-      attachments: [...prev.attachments, ...files]
-    }));
+    const oversized = files.filter((f) => f.size > 10 * 1024 * 1024);
+    oversized.forEach((f) => toast.error(`${f.name} exceeds 10MB limit`));
+    const valid = files.filter((f) => f.size <= 10 * 1024 * 1024);
+    setFormData((prev) => ({ ...prev, attachments: [...prev.attachments, ...valid] }));
   };
 
   const removeAttachment = (index) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      attachments: prev.attachments.filter((_, i) => i !== index)
+      attachments: prev.attachments.filter((_, i) => i !== index),
     }));
   };
 
   const validateForm = () => {
     const newErrors = {};
-    
-    if (!formData.subject.trim()) {
-      newErrors.subject = 'Subject is required';
-    } else if (formData.subject.length < 5) {
-      newErrors.subject = 'Subject must be at least 5 characters';
-    }
-
-    if (!formData.category) {
-      newErrors.category = 'Please select a category';
-    }
-
-    if (!formData.description.trim()) {
-      newErrors.description = 'Description is required';
-    } else if (formData.description.length < 20) {
-      newErrors.description = 'Please provide more detail (minimum 20 characters)';
-    }
-
+    if (!formData.subject.trim()) newErrors.subject = "Subject is required";
+    else if (formData.subject.length < 5) newErrors.subject = "Subject must be at least 5 characters";
+    if (!formData.category) newErrors.category = "Please select a category";
+    if (!formData.description.trim()) newErrors.description = "Description is required";
+    else if (formData.description.length < 20) newErrors.description = "Please provide more detail (minimum 20 characters)";
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
     if (!validateForm()) {
-      toast.error('Please fix the errors in the form');
+      toast.error("Please fix the errors in the form");
       return;
     }
 
-    setIsSubmitting(true);
+    // Create FormData to handle both JSON data and files
+    const formDataToSend = new FormData();
+    formDataToSend.append("subject", formData.subject);
+    // Send categoryId (numeric) not category string
+    formDataToSend.append("categoryId", CATEGORY_TO_ID[formData.category]);
+    formDataToSend.append("priority", formData.priority);
+    formDataToSend.append("description", formData.description);
+    
+    // Add attachments
+    formData.attachments.forEach((file) => {
+      formDataToSend.append("attachments", file);
+    });
 
-    // Simulate API call
-    setTimeout(() => {
-      toast.success('Ticket created successfully!');
-      navigate('/student/dashboard/my-tickets');
-    }, 1500);
+    const result = await createTicket(formDataToSend);
+    
+    if (result) {
+      if (formData.attachments.length > 0) {
+        toast.success(`Ticket created with ${formData.attachments.length} attachment(s)!`);
+      } else {
+        toast.success("Ticket created successfully!");
+      }
+      navigate("/student/dashboard/my-tickets");
+    } else {
+      toast.error("Failed to create ticket. Please try again.");
+    }
   };
 
   return (
@@ -133,23 +133,26 @@ const StudentCreateTicket = () => {
             value={formData.subject}
             onChange={handleInputChange}
             placeholder="Brief summary of your issue"
-            className={errors.subject ? 'error' : ''}
+            className={errors.subject ? "error" : ""}
           />
           {errors.subject && <span className="error-message">{errors.subject}</span>}
         </div>
 
-        {/* Category Selection */}
+        {/* Category */}
         <div className="form-group">
           <label>
             Category <span className="required">*</span>
           </label>
           <div className="category-grid">
-            {categories.map(cat => (
+            {categories.map((cat) => (
               <button
                 key={cat.id}
                 type="button"
-                className={`category-card ${formData.category === cat.id ? 'selected' : ''}`}
-                onClick={() => setFormData(prev => ({ ...prev, category: cat.id }))}
+                className={`category-card ${formData.category === cat.id ? "selected" : ""}`}
+                onClick={() => {
+                  setFormData((prev) => ({ ...prev, category: cat.id }));
+                  if (errors.category) setErrors((prev) => ({ ...prev, category: null }));
+                }}
               >
                 <span className="category-icon">{cat.icon}</span>
                 <span className="category-label">{cat.label}</span>
@@ -164,7 +167,7 @@ const StudentCreateTicket = () => {
         <div className="form-group">
           <label>Priority Level</label>
           <div className="priority-options">
-            {priorities.map(p => (
+            {priorities.map((p) => (
               <label key={p.value} className="priority-option">
                 <input
                   type="radio"
@@ -173,7 +176,10 @@ const StudentCreateTicket = () => {
                   checked={formData.priority === p.value}
                   onChange={handleInputChange}
                 />
-                <span className="priority-label" style={{ backgroundColor: `${p.color}20`, color: p.color }}>
+                <span
+                  className="priority-label"
+                  style={{ backgroundColor: `${p.color}20`, color: p.color }}
+                >
                   {p.label}
                 </span>
               </label>
@@ -193,11 +199,13 @@ const StudentCreateTicket = () => {
             onChange={handleInputChange}
             rows="6"
             placeholder="Please provide detailed information about your issue..."
-            className={errors.description ? 'error' : ''}
+            className={errors.description ? "error" : ""}
           />
           <div className="textarea-hint">
             <span>{formData.description.length}/500 characters</span>
-            {errors.description && <span className="error-message">{errors.description}</span>}
+            {errors.description && (
+              <span className="error-message">{errors.description}</span>
+            )}
           </div>
         </div>
 
@@ -211,12 +219,12 @@ const StudentCreateTicket = () => {
               multiple
               onChange={handleFileUpload}
               accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"
-              style={{ display: 'none' }}
+              style={{ display: "none" }}
             />
             <button
               type="button"
               className="file-upload-btn"
-              onClick={() => document.getElementById('file-upload').click()}
+              onClick={() => document.getElementById("file-upload").click()}
             >
               <span className="upload-icon">📎</span>
               Choose Files
@@ -255,7 +263,7 @@ const StudentCreateTicket = () => {
                 <span className="similar-icon">🔍</span>
                 <div className="similar-content">
                   <strong>Registration portal access issue</strong>
-                  <p>Resolved - Try clearing your cache</p>
+                  <p>Resolved — Try clearing your cache</p>
                 </div>
               </div>
               <div className="similar-item">
@@ -269,27 +277,27 @@ const StudentCreateTicket = () => {
           </div>
         )}
 
-        {/* Form Actions */}
+        {/* Actions */}
         <div className="form-actions">
           <button
             type="button"
             className="btn-cancel"
-            onClick={() => navigate('/student/dashboard')}
+            onClick={() => navigate("/student/dashboard")}
           >
             Cancel
           </button>
           <button
             type="submit"
             className="btn-submit"
-            disabled={isSubmitting}
+            disabled={submitting}
           >
-            {isSubmitting ? (
+            {submitting ? (
               <>
-                <span className="spinner"></span>
+                <span className="spinner" />
                 Creating...
               </>
             ) : (
-              'Create Ticket'
+              "Create Ticket"
             )}
           </button>
         </div>

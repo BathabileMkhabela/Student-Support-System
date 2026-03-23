@@ -24,10 +24,10 @@ function StudentDashboard() {
     return () => clearInterval(timer);
   }, []);
 
-  // Refresh notifications when component mounts
-  useEffect(() => {
-    refreshNotifications();
-  }, [refreshNotifications]);
+  // NOTE: refreshNotifications() is intentionally NOT called here.
+  // useNotifications already fetches on its own mount via its internal useEffect.
+  // Calling it again here was causing a double-fetch and contributing to
+  // the "Maximum update depth exceeded" loop in older versions of the hook.
 
   // Close profile modal on outside click
   useEffect(() => {
