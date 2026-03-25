@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import accountService from "../services/accountService";
+import { authService } from "../utilities/authService";
 import { toast } from "react-toastify";
 
 export const useAccount = () => {
@@ -15,13 +16,25 @@ export const useAccount = () => {
       setProfile(data);
       return data;
     } catch (err) {
+      console.error("Failed to fetch profile:", err);
       setError(err.toString());
-      toast.error("Failed to load profile");
+      
+      // If unauthorized, redirect to login
+      if (err.response?.status === 401) {
+        toast.error("Session expired. Please login again.");
+        authService.clearClientAuth();
+        window.location.href = "/login";
+      } else {
+        toast.error("Failed to load profile");
+      }
       return null;
     } finally {
       setLoading(false);
     }
   };
+
+  // ... rest of the hook
+
 
   const updateProfile = async (profileData) => {
     setLoading(true);

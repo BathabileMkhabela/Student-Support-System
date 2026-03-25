@@ -1,19 +1,18 @@
-import api from "./api";
 
+import api from "../utilities/axiosConfig";
 class NotificationService {
-  // Get all notifications
+
   async getNotifications(unreadOnly = false) {
     try {
       const response = await api.get("/api/notifications", {
-        params: { unread_only: unreadOnly },
+        params: unreadOnly ? { unread_only: true } : {},
       });
-      return response.data;
+      return Array.isArray(response.data) ? response.data : [];
     } catch (error) {
       throw this.handleError(error);
     }
   }
 
-  // Mark notification as read
   async markAsRead(notificationId) {
     try {
       const response = await api.patch(`/api/notifications/${notificationId}/read`);
@@ -23,9 +22,9 @@ class NotificationService {
     }
   }
 
-  // Mark all notifications as read
   async markAllAsRead() {
     try {
+      // backend uses @PostMapping("/read-all")
       const response = await api.post("/api/notifications/read-all");
       return response.data;
     } catch (error) {
@@ -34,7 +33,10 @@ class NotificationService {
   }
 
   handleError(error) {
-    return error.response?.data || error.message || "An error occurred";
+    if (error.response?.status === 401 || error.response?.status === 403) {
+      return "Session expired. Please log in again.";
+    }
+    return error.response?.data?.message || error.response?.data || error.message || "An error occurred";
   }
 }
 

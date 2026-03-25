@@ -1,156 +1,107 @@
-import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate, NavLink } from 'react-router-dom';
-import { toast } from 'react-toastify';
-import StatusBadge from '../../components/common/StatusBadge';
-import PriorityBadge from '../../components/common/PriorityBadge';
-import LoadingSpinner from '../../components/common/LoadingSpinner';
-import './StudentTicketDetails.css';
+import React, { useState, useEffect, useCallback } from "react";
+import { useParams, useNavigate, NavLink } from "react-router-dom";
+import { toast } from "react-toastify";
+import StatusBadge from "../../components/common/StatusBadge";
+import PriorityBadge from "../../components/common/PriorityBadge";
+import LoadingSpinner from "../../components/common/LoadingSpinner";
+import { useTickets } from "../../hooks/useTickets";
+import "./StudentTicketDetails.css";
 
 const StudentTicketDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { loading, error, getTicketById, closeTicket, addComment, getComments, getAttachments } = useTickets();
+
   const [ticket, setTicket] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [comment, setComment] = useState('');
+  const [comments, setComments] = useState([]);
+  const [attachments, setAttachments] = useState([]);
+  const [comment, setComment] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [activeTab, setActiveTab] = useState('conversation');
+  const [activeTab, setActiveTab] = useState("conversation");
 
-  // Mock data - replace with actual API call
-  useEffect(() => {
-    const fetchTicketDetails = async () => {
-      setLoading(true);
-      // Simulate API call
-      setTimeout(() => {
-        setTicket(mockTicketDetails);
-        setLoading(false);
-      }, 1000);
-    };
-
-    fetchTicketDetails();
-  }, [id]);
-
-  const mockTicketDetails = {
-    id: 'TKT-2024-1234',
-    subject: 'Cannot access registration portal',
-    description: 'I have been trying to access the registration portal since 9am this morning, but I keep getting error 504. The registration deadline is tomorrow, and I need to register for my courses urgently.',
-    category: 'Technical',
-    status: 'IN_PROGRESS',
-    priority: 'HIGH',
-    created_at: '2024-03-15T09:30:00Z',
-    updated_at: '2024-03-15T14:20:00Z',
-    assigned_to: {
-      name: 'Jane Smith',
-      role: 'Support Agent',
-      avatar: '👩‍💼'
-    },
-    created_by: {
-      name: 'John Doe',
-      role: 'Student',
-      avatar: '👨‍🎓'
-    },
-    attachments: [
-      {
-        id: 1,
-        name: 'error_screenshot.png',
-        size: '1.2 MB',
-        url: '#'
-      },
-      {
-        id: 2,
-        name: 'error_log.txt',
-        size: '256 KB',
-        url: '#'
-      }
-    ],
-    comments: [
-      {
-        id: 1,
-        user: {
-          name: 'Jane Smith',
-          role: 'Support Agent',
-          avatar: '👩‍💼'
-        },
-        text: 'Hi John, I\'m looking into this issue now. Can you confirm which browser you\'re using?',
-        is_internal: false,
-        created_at: '2024-03-15T10:15:00Z'
-      },
-      {
-        id: 2,
-        user: {
-          name: 'John Doe',
-          role: 'Student',
-          avatar: '👨‍🎓'
-        },
-        text: 'I\'m using Chrome, version 122.0.6261.129',
-        is_internal: false,
-        created_at: '2024-03-15T10:20:00Z'
-      },
-      {
-        id: 3,
-        user: {
-          name: 'Jane Smith',
-          role: 'Support Agent',
-          avatar: '👩‍💼'
-        },
-        text: 'Thanks! The IT team has identified an issue with the registration portal. They\'re working on a fix. I\'ll update you as soon as it\'s resolved.',
-        is_internal: false,
-        created_at: '2024-03-15T11:45:00Z'
-      },
-      {
-        id: 4,
-        user: {
-          name: 'Mike Johnson',
-          role: 'IT Support',
-          avatar: '👨‍💻'
-        },
-        text: 'Internal note: Issue affects multiple students. Escalating to senior team.',
-        is_internal: true,
-        created_at: '2024-03-15T12:30:00Z'
-      }
-    ],
-    timeline: [
-      { action: 'Ticket created', user: 'John Doe', time: '2024-03-15T09:30:00Z' },
-      { action: 'Assigned to Jane Smith', user: 'System', time: '2024-03-15T09:35:00Z' },
-      { action: 'Status changed to In Progress', user: 'Jane Smith', time: '2024-03-15T10:15:00Z' },
-      { action: 'Comment added', user: 'John Doe', time: '2024-03-15T10:20:00Z' },
-      { action: 'Escalated to IT team', user: 'Jane Smith', time: '2024-03-15T12:30:00Z' }
-    ],
-    sla: {
-      deadline: '2024-03-15T18:30:00Z',
-      status: 'AT_RISK',
-      time_remaining: '3 hours 45 minutes'
+  // Fetch ticket, comments, and attachments on mount
+  const loadTicketData = useCallback(async () => {
+    const ticketData = await getTicketById(id);
+    if (ticketData) {
+      setTicket(ticketData);
+      
+      // Load comments separately
+      const commentsData = await getComments(id);
+      if (commentsData) setComments(commentsData);
+      
+      // Load attachments separately
+      const attachmentsData = await getAttachments(id);
+      if (attachmentsData) setAttachments(attachmentsData);
     }
-  };
+  }, [id, getTicketById, getComments, getAttachments]);
 
+  useEffect(() => {
+    loadTicketData();
+  }, [loadTicketData]);
+
+  // Add comment
   const handleAddComment = async (e) => {
     e.preventDefault();
     if (!comment.trim()) return;
-
     setSubmitting(true);
-    // Simulate API call
-    setTimeout(() => {
-      toast.success('Comment added successfully');
-      setComment('');
-      setSubmitting(false);
-    }, 1000);
+    const result = await addComment(id, comment, false);
+    if (result) {
+      toast.success("Comment added successfully");
+      setComment("");
+      // Refresh comments
+      const commentsData = await getComments(id);
+      if (commentsData) setComments(commentsData);
+    } else {
+      toast.error("Failed to add comment. Please try again.");
+    }
+    setSubmitting(false);
   };
 
+  // Close ticket
   const handleCloseTicket = async () => {
-    if (window.confirm('Are you sure you want to close this ticket?')) {
-      toast.success('Ticket closed successfully');
-      navigate('/student/dashboard/my-tickets');
+    if (!window.confirm("Are you sure you want to close this ticket?")) return;
+    const result = await closeTicket(id);
+    if (result) {
+      toast.success("Ticket closed successfully");
+      // Refresh ticket data
+      await loadTicketData();
+      navigate("/student/dashboard/my-tickets");
+    } else {
+      toast.error("Failed to close ticket.");
     }
   };
 
   const handleDownloadAttachment = (attachment) => {
-    toast.info(`Downloading ${attachment.name}...`);
+    if (attachment.url && attachment.url !== "#") {
+      window.open(attachment.url, "_blank");
+    } else if (attachment.id) {
+      // Download from backend
+      window.open(`/api/tickets/${id}/attachments/${attachment.id}`, "_blank");
+    } else {
+      toast.info(`Downloading ${attachment.fileName || attachment.name}...`);
+    }
   };
 
-  if (loading) {
+  // Helper to get field values
+  const field = (obj, camel, snake) => obj?.[camel] ?? obj?.[snake];
+
+  if (loading && !ticket) {
     return (
       <div className="loading-container">
         <LoadingSpinner size="large" />
         <p>Loading ticket details...</p>
+      </div>
+    );
+  }
+
+  if (error && !ticket) {
+    return (
+      <div className="error-container">
+        <h2>Failed to load ticket</h2>
+        <p>{error}</p>
+        <NavLink to="/student/dashboard/my-tickets" className="btn-back">
+          Back to My Tickets
+        </NavLink>
       </div>
     );
   }
@@ -167,23 +118,30 @@ const StudentTicketDetails = () => {
     );
   }
 
+  // Normalise fields
+  const ticketNumber = field(ticket, "ticketNumber", "id");
+  const createdAt = field(ticket, "createdAt", "created_at");
+  const updatedAt = field(ticket, "updatedAt", "updated_at");
+  const assignedTo = field(ticket, "assignedTo", "assigned_to");
+  const createdBy = field(ticket, "createdBy", "created_by");
+
   return (
     <div className="ticket-details-container">
       {/* Header */}
       <div className="ticket-header">
         <div className="ticket-title">
-          <button onClick={() => navigate(-1)} className="btn-back-nav">
-            ←
-          </button>
+          <button onClick={() => navigate(-1)} className="btn-back-nav">←</button>
           <div>
             <h1>{ticket.subject}</h1>
-            <p className="ticket-id">Ticket #{ticket.id}</p>
+            <p className="ticket-id">Ticket #{ticketNumber}</p>
           </div>
         </div>
         <div className="ticket-actions">
-          <button onClick={handleCloseTicket} className="btn-close-ticket">
-            Close Ticket
-          </button>
+          {ticket.status !== "CLOSED" && ticket.status !== "RESOLVED" && (
+            <button onClick={handleCloseTicket} className="btn-close-ticket">
+              Close Ticket
+            </button>
+          )}
         </div>
       </div>
 
@@ -204,112 +162,112 @@ const StudentTicketDetails = () => {
         <div className="status-item">
           <span className="status-label">Assigned To</span>
           <span className="assigned-info">
-            {ticket.assigned_to ? (
+            {assignedTo ? (
               <>
-                <span className="assigned-avatar">{ticket.assigned_to.avatar}</span>
-                <span>{ticket.assigned_to.name}</span>
+                <span className="assigned-avatar">👩‍💼</span>
+                <span>
+                  {typeof assignedTo === "object"
+                    ? (assignedTo.name ?? assignedTo.username ?? "Agent")
+                    : assignedTo}
+                </span>
               </>
             ) : (
-              'Unassigned'
+              "Unassigned"
             )}
-          </span>
-        </div>
-        <div className="status-item">
-          <span className="status-label">SLA Deadline</span>
-          <span className={`sla-status ${ticket.sla.status.toLowerCase()}`}>
-            {new Date(ticket.sla.deadline).toLocaleString()} ({ticket.sla.time_remaining})
           </span>
         </div>
       </div>
 
       {/* Tabs */}
       <div className="ticket-tabs">
-        <button
-          className={`tab-btn ${activeTab === 'conversation' ? 'active' : ''}`}
-          onClick={() => setActiveTab('conversation')}
-        >
-          Conversation
-        </button>
-        <button
-          className={`tab-btn ${activeTab === 'details' ? 'active' : ''}`}
-          onClick={() => setActiveTab('details')}
-        >
-          Details
-        </button>
-        <button
-          className={`tab-btn ${activeTab === 'timeline' ? 'active' : ''}`}
-          onClick={() => setActiveTab('timeline')}
-        >
-          Timeline
-        </button>
+        {["conversation", "details"].map((tab) => (
+          <button
+            key={tab}
+            className={`tab-btn ${activeTab === tab ? "active" : ""}`}
+            onClick={() => setActiveTab(tab)}
+          >
+            {tab.charAt(0).toUpperCase() + tab.slice(1)}
+          </button>
+        ))}
       </div>
 
       {/* Tab Content */}
       <div className="tab-content">
-        {activeTab === 'conversation' && (
+        {/* Conversation Tab */}
+        {activeTab === "conversation" && (
           <div className="conversation-tab">
-            {/* Comments */}
             <div className="comments-section">
-              {ticket.comments.map(comment => (
-                <div
-                  key={comment.id}
-                  className={`comment ${comment.is_internal ? 'internal' : ''}`}
-                >
-                  <div className="comment-avatar">{comment.user.avatar}</div>
-                  <div className="comment-content">
-                    <div className="comment-header">
-                      <span className="comment-author">{comment.user.name}</span>
-                      <span className="comment-role">{comment.user.role}</span>
-                      {comment.is_internal && (
-                        <span className="internal-badge">Internal Note</span>
-                      )}
-                      <span className="comment-time">
-                        {new Date(comment.created_at).toLocaleString()}
-                      </span>
+              {comments.length === 0 && (
+                <p style={{ color: "var(--tt-muted)", fontSize: "0.875rem", padding: "1rem 0" }}>
+                  No messages yet. Be the first to add a comment.
+                </p>
+              )}
+              {comments.map((c, i) => {
+                const author = c.author || c.authorId || {};
+                const isInternal = c.internalOnly || c.internal_only || false;
+                const createdAtDate = c.createdAt || c.created_at;
+                return (
+                  <div key={c.id ?? i} className={`comment ${isInternal ? "internal" : ""}`}>
+                    <div className="comment-avatar">
+                      {author.avatar ?? (author.role === "Support Agent" ? "👩‍💼" : "👨‍🎓")}
                     </div>
-                    <p className="comment-text">{comment.text}</p>
+                    <div className="comment-content">
+                      <div className="comment-header">
+                        <span className="comment-author">
+                          {author.name ?? author.username ?? "User"}
+                        </span>
+                        {isInternal && <span className="internal-badge">Internal Note</span>}
+                        <span className="comment-time">
+                          {createdAtDate ? new Date(createdAtDate).toLocaleString() : ""}
+                        </span>
+                      </div>
+                      <p className="comment-text">{c.message}</p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
-            {/* Add Comment Form */}
-            <form onSubmit={handleAddComment} className="comment-form">
-              <textarea
-                placeholder="Type your reply here..."
-                value={comment}
-                onChange={(e) => setComment(e.target.value)}
-                rows="4"
-              />
-              <div className="form-actions">
-                <button
-                  type="submit"
-                  className="btn-submit-comment"
-                  disabled={submitting || !comment.trim()}
-                >
-                  {submitting ? 'Sending...' : 'Send Reply'}
-                </button>
-              </div>
-            </form>
+            {/* Add Comment */}
+            {ticket.status !== "CLOSED" && (
+              <form onSubmit={handleAddComment} className="comment-form">
+                <textarea
+                  placeholder="Type your reply here..."
+                  value={comment}
+                  onChange={(e) => setComment(e.target.value)}
+                  rows="4"
+                />
+                <div className="form-actions">
+                  <button
+                    type="submit"
+                    className="btn-submit-comment"
+                    disabled={submitting || !comment.trim()}
+                  >
+                    {submitting ? "Sending..." : "Send Reply"}
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
         )}
 
-        {activeTab === 'details' && (
+        {/* Details Tab */}
+        {activeTab === "details" && (
           <div className="details-tab">
             <div className="detail-section">
               <h3>Description</h3>
               <p className="ticket-description">{ticket.description}</p>
             </div>
 
-            {ticket.attachments && ticket.attachments.length > 0 && (
+            {attachments.length > 0 && (
               <div className="detail-section">
                 <h3>Attachments</h3>
                 <div className="attachments-list">
-                  {ticket.attachments.map(att => (
+                  {attachments.map((att) => (
                     <div key={att.id} className="attachment-item">
                       <span className="attachment-icon">📎</span>
-                      <span className="attachment-name">{att.name}</span>
-                      <span className="attachment-size">({att.size})</span>
+                      <span className="attachment-name">{att.fileName || att.name}</span>
+                      <span className="attachment-type">{att.fileType}</span>
                       <button
                         onClick={() => handleDownloadAttachment(att)}
                         className="btn-download"
@@ -325,46 +283,29 @@ const StudentTicketDetails = () => {
             <div className="detail-section">
               <h3>Additional Information</h3>
               <div className="info-grid">
+                {createdBy && (
+                  <div className="info-item">
+                    <span className="info-label">Created By</span>
+                    <span className="info-value">
+                      {typeof createdBy === "object"
+                        ? `${createdBy.name ?? createdBy.username}`
+                        : createdBy}
+                    </span>
+                  </div>
+                )}
                 <div className="info-item">
-                  <span className="info-label">Created By:</span>
+                  <span className="info-label">Created On</span>
                   <span className="info-value">
-                    {ticket.created_by.name} ({ticket.created_by.role})
+                    {createdAt ? new Date(createdAt).toLocaleString() : "—"}
                   </span>
                 </div>
                 <div className="info-item">
-                  <span className="info-label">Created On:</span>
+                  <span className="info-label">Last Updated</span>
                   <span className="info-value">
-                    {new Date(ticket.created_at).toLocaleString()}
-                  </span>
-                </div>
-                <div className="info-item">
-                  <span className="info-label">Last Updated:</span>
-                  <span className="info-value">
-                    {new Date(ticket.updated_at).toLocaleString()}
+                    {updatedAt ? new Date(updatedAt).toLocaleString() : "—"}
                   </span>
                 </div>
               </div>
-            </div>
-          </div>
-        )}
-
-        {activeTab === 'timeline' && (
-          <div className="timeline-tab">
-            <div className="timeline">
-              {ticket.timeline.map((event, index) => (
-                <div key={index} className="timeline-item">
-                  <div className="timeline-bullet"></div>
-                  <div className="timeline-content">
-                    <div className="timeline-header">
-                      <span className="timeline-action">{event.action}</span>
-                      <span className="timeline-user">by {event.user}</span>
-                    </div>
-                    <div className="timeline-time">
-                      {new Date(event.time).toLocaleString()}
-                    </div>
-                  </div>
-                </div>
-              ))}
             </div>
           </div>
         )}

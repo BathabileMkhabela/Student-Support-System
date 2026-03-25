@@ -52,10 +52,13 @@
   font-weight: 600;
 }
 
-/* Optional page background feel (already used elsewhere) */
+/* Page background */
 body{
+  overflow-y: auto !important;   /* allow scrolling on auth pages */
+  min-height: 100vh;
   background:
     radial-gradient(1200px 1200px at 20% -10%, rgba(252,163,17,.08), transparent 60%),
     radial-gradient(1000px 1000px at 110% 10%, rgba(252,163,17,.06), transparent 60%),
     linear-gradient(180deg, #0b1224 0%, #000000 70%);
+  background-attachment: fixed;
 }

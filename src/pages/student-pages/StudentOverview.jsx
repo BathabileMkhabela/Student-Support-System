@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { NavLink } from "react-router-dom";
 import "./StudentOverview.css";
 import { useTickets } from "../../hooks/useTickets";
@@ -9,47 +9,40 @@ import PriorityBadge from "../../components/common/PriorityBadge";
 import EmptyState from "../../components/common/EmptyState";
 
 export default function StudentOverview() {
-  const { tickets, loading: ticketsLoading, getTickets } = useTickets();
+  const { loading: ticketsLoading, error: ticketsError, getTickets } = useTickets();
   const { profile, loading: profileLoading } = useAccount();
   const [recentTickets, setRecentTickets] = useState([]);
-  const [stats, setStats] = useState({
-    total: 0,
-    open: 0,
-    resolved: 0,
-    urgent: 0
-  });
+  const [stats, setStats] = useState({ total: 0, open: 0, resolved: 0, urgent: 0 });
+
+  const loadDashboardData = useCallback(async () => {
+    const data = await getTickets();
+    if (data && Array.isArray(data)) {
+      // Show only the 5 most recent on the overview
+      const sorted = [...data].sort((a, b) => 
+        new Date(b.createdAt || b.created_at) - new Date(a.createdAt || a.created_at)
+      );
+      setRecentTickets(sorted.slice(0, 5));
+      setStats({
+        total: data.length,
+        open: data.filter(t => t.status === "OPEN" || t.status === "IN_PROGRESS").length,
+        resolved: data.filter(t => t.status === "RESOLVED" || t.status === "CLOSED").length,
+        urgent: data.filter(t => t.priority === "CRITICAL" || t.priority === "HIGH").length,
+      });
+    }
+  }, [getTickets]);
 
   useEffect(() => {
     loadDashboardData();
-  }, []);
-
-  const loadDashboardData = async () => {
-    const data = await getTickets({ limit: 5 });
-    if (data) {
-      setRecentTickets(data.slice(0, 5));
-      
-      // Calculate stats
-      const newStats = {
-        total: data.length,
-        open: data.filter(t => t.status === 'OPEN' || t.status === 'IN_PROGRESS').length,
-        resolved: data.filter(t => t.status === 'RESOLVED' || t.status === 'CLOSED').length,
-        urgent: data.filter(t => t.priority === 'CRITICAL' || t.priority === 'HIGH').length
-      };
-      setStats(newStats);
-    }
-  };
+  }, [loadDashboardData]);
 
   const getGreeting = () => {
-    const hour = new Date().getHours();
-    if (hour < 12) return "Good morning";
-    if (hour < 18) return "Good afternoon";
+    const h = new Date().getHours();
+    if (h < 12) return "Good morning";
+    if (h < 18) return "Good afternoon";
     return "Good evening";
   };
 
-  const getUserName = () => {
-    if (!profile) return "there";
-    return profile.firstNames?.split(' ')[0] || 'there';
-  };
+  const getUserName = () => profile?.firstNames?.split(" ")[0] ?? "there";
 
   if (ticketsLoading || profileLoading) {
     return (
@@ -73,39 +66,26 @@ export default function StudentOverview() {
         </NavLink>
       </div>
 
-      {/* Summary Cards */}
+      {ticketsError && (
+        <div className="error-message">⚠️ {ticketsError}</div>
+      )}
+
+      {/* Stats */}
       <div className="summary-cards">
-        <div className="summary-card total">
-          <div className="card-icon">📊</div>
-          <div className="card-content">
-            <h3>Total Tickets</h3>
-            <p className="card-value">{stats.total}</p>
+        {[
+          { cls: "total", icon: "📊", label: "Total Tickets", val: stats.total },
+          { cls: "open", icon: "📝", label: "Open Tickets", val: stats.open },
+          { cls: "resolved", icon: "✅", label: "Resolved", val: stats.resolved },
+          { cls: "urgent", icon: "⚠️", label: "Urgent", val: stats.urgent },
+        ].map(({ cls, icon, label, val }) => (
+          <div key={cls} className={`summary-card ${cls}`}>
+            <div className="card-icon">{icon}</div>
+            <div className="card-content">
+              <h3>{label}</h3>
+              <p className="card-value">{val}</p>
+            </div>
           </div>
-        </div>
-
-        <div className="summary-card open">
-          <div className="card-icon">📝</div>
-          <div className="card-content">
-            <h3>Open Tickets</h3>
-            <p className="card-value">{stats.open}</p>
-          </div>
-        </div>
-
-        <div className="summary-card resolved">
-          <div className="card-icon">✅</div>
-          <div className="card-content">
-            <h3>Resolved</h3>
-            <p className="card-value">{stats.resolved}</p>
-          </div>
-        </div>
-
-        <div className="summary-card urgent">
-          <div className="card-icon">⚠️</div>
-          <div className="card-content">
-            <h3>Urgent</h3>
-            <p className="card-value">{stats.urgent}</p>
-          </div>
-        </div>
+        ))}
       </div>
 
       {/* Quick Actions */}
@@ -135,9 +115,7 @@ export default function StudentOverview() {
       <div className="recent-tickets">
         <div className="section-header">
           <h3>Recent Tickets</h3>
-          <NavLink to="my-tickets" className="view-all-link">
-            View All →
-          </NavLink>
+          <NavLink to="my-tickets" className="view-all-link">View All →</NavLink>
         </div>
 
         {recentTickets.length === 0 ? (
@@ -165,12 +143,12 @@ export default function StudentOverview() {
               <tbody>
                 {recentTickets.map((ticket) => (
                   <tr key={ticket.id}>
-                    <td className="ticket-id">{ticket.ticket_number}</td>
+                    <td className="ticket-id">{ticket.ticketNumber ?? ticket.id}</td>
                     <td className="ticket-subject">{ticket.subject}</td>
                     <td>{ticket.category}</td>
                     <td><StatusBadge status={ticket.status} /></td>
                     <td><PriorityBadge priority={ticket.priority} /></td>
-                    <td>{new Date(ticket.created_at).toLocaleDateString()}</td>
+                    <td>{new Date(ticket.createdAt).toLocaleDateString()}</td>
                     <td>
                       <NavLink to={`/student/dashboard/my-tickets/${ticket.id}`} className="btn-view">
                         View
@@ -184,22 +162,14 @@ export default function StudentOverview() {
         )}
       </div>
 
-      {/* Helpful Links */}
+      {/* Helpful Resources */}
       <div className="helpful-links">
         <h3>Helpful Resources</h3>
         <div className="links-grid">
-          <NavLink to="/help" className="help-link">
-            <span>❓</span> FAQ
-          </NavLink>
-          <NavLink to="/help" className="help-link">
-            <span>📱</span> Contact Support
-          </NavLink>
-          <NavLink to="/help" className="help-link">
-            <span>ℹ️</span> System Status
-          </NavLink>
-          <NavLink to="/help" className="help-link">
-            <span>📞</span> Emergency Contacts
-          </NavLink>
+          <NavLink to="/help" className="help-link"><span>❓</span> FAQ</NavLink>
+          <NavLink to="/help" className="help-link"><span>📱</span> Contact Support</NavLink>
+          <NavLink to="/help" className="help-link"><span>ℹ️</span> System Status</NavLink>
+          <NavLink to="/help" className="help-link"><span>📞</span> Emergency Contacts</NavLink>
         </div>
       </div>
     </div>

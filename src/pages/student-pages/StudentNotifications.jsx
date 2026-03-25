@@ -48,9 +48,8 @@ const StudentNotifications = () => {
   const markAllAsRead = async () => {
     setProcessing(true);
     try {
-      await api.post('/api/notifications/read-all');
+      await api.post('/api/notifications/read-all'); // @PostMapping on backend ✓
       
-      // Update local state
       setNotifications(prev =>
         prev.map(notif => ({ ...notif, isRead: true }))
       );
