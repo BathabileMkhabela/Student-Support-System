@@ -5,8 +5,6 @@
 }
 
 #root {
-  background: url('/public/logo/SSHD_logo.png') no-repeat center center fixed;
-  background-size: contain;
   background-color: #14213d;
 }
 
