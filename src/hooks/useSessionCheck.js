@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import api from "../utilities/axiosConfig";
 
 const useSessionCheck = () => {
+    /*
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -20,6 +21,7 @@ const useSessionCheck = () => {
 
     return () => controller.abort();
   }, [navigate]);
+  */
 };
 
 export default useSessionCheck;
