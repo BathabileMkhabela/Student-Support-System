@@ -2,7 +2,7 @@ import './App.css';
 import SessionCheck from './components/common/SessionCheck';
 
 
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
 /*Components*/
 import Home from './components/Home';
@@ -42,10 +42,11 @@ import StudentSettings from './pages/student-pages/StudentSettings';
 /*LecturerFacingPages */
 import LecturerDashboard from './pages/lecturer-pages/lecturer-dashboard';
 import LecturerOverview from "./pages/lecturer-pages/LecturerOverview";
-
-
-
-import "./App.css";
+import LecturerTickets from "./pages/lecturer-pages/LecturerTickets";
+import LecturerTimetable from "./pages/lecturer-pages/LecturerTimetable";
+import LecturerSettings from "./pages/lecturer-pages/LecturerSettings";
+import LecturerStudents from "./pages/lecturer-pages/LecturerStudents";
+import LecturerAnnouncements from "./pages/lecturer-pages/LecturerAnnouncements";
 
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -67,10 +68,11 @@ function App() {
         <Routes>
           
           {/*Components*/}
-          <Route path='/' element={<Home/>}/>
+          <Route path="/" element={<Navigate to="/lecturer/dashboard" replace />} />
+          <Route path='/home' element={<Home/>}/>
 
           {/*Security*/}
-          <Route path="/login" element={<Login />} />
+          {/* <Route path="/login" element={<Login />} />
           <Route path="/logout" element={<Logout />} />
           <Route path="/register" element={<Register />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -78,7 +80,7 @@ function App() {
           <Route path="/verify-mfa" element={<VerifyMfa />} />
           <Route path="/oauth-success" element={<OAuthSuccess />} />
           <Route path="/user-verification-success" element={<VerifyUserSuccess />} />
-          <Route path="/account" element={<AccountSettings />} />
+          <Route path="/account" element={<AccountSettings />} /> */}
 
           
           {/*Errors*/}
@@ -113,6 +115,11 @@ function App() {
             
             {/* ✅ Nested Lecturer Routes */}
             <Route index element={<LecturerOverview />} />
+            <Route path="tickets" element={<LecturerTickets />} />
+            <Route path="timetable" element={<LecturerTimetable />} />
+            <Route path="students" element={<LecturerStudents />} />
+            <Route path="announcements" element={<LecturerAnnouncements />} />
+            <Route path="settings" element={<LecturerSettings />} />
             
           </Route>
           

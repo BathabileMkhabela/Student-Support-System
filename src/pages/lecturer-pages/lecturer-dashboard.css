@@ -29,7 +29,7 @@
    (HIDDEN by default)
 ====================== */
 .burger-btn.candy-box {
-  display: none;              /* 🔒 hard hidden */
+  display: none;
   position: absolute;
   right: 0;
   background: none;
@@ -37,17 +37,8 @@
   cursor: pointer;
   padding: 6px;
   z-index: 20;
-
-  /* icon grid (inactive until shown) */
-  grid-template-columns: repeat(3, 6px);
-  gap: 4px;
-}
-
-.burger-btn.candy-box span {
-  width: 6px;
-  height: 6px;
-  background-color: #fca311;
-  border-radius: 2px;
+  align-items: center;
+  justify-content: center;
 }
 
 /* ======================
@@ -78,9 +69,12 @@
 
 /* Sidebar links */
 .tutor-side-link {
+  display: flex;
+  align-items: center;
   color: #e5e5e5;
   text-decoration: none;
   font-weight: 600;
+  font-size: 0.85rem;
   padding: 0.6rem 0.85rem;
   border-radius: 12px;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -122,9 +116,8 @@
 ====================== */
 @media (max-width: 992px) {
 
-  /* ✅ SHOW candy-box ONLY here */
   .burger-btn.candy-box {
-    display: grid;
+    display: flex;
   }
 
   /* Reduce outer spacing */
