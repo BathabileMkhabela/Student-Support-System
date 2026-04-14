@@ -1,66 +1,50 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import { toast } from "react-toastify";
 import {
   CheckCircle, Clock, XCircle, Search, MessageSquare,
-  Send, ChevronDown, Filter, X, AlertCircle,
+  Send, ChevronDown, Filter, X, AlertCircle, Loader,
 } from "lucide-react";
+import ticketService from "../../services/ticketService";
+import accountService from "../../services/accountService";
 import "./LecturerTickets.css";
 
-const INITIAL_TICKETS = [
-  {
-    id: "TKT-1001", student: "Alice Smith", studentEmail: "alice@uni.edu",
-    module: "CS101", subject: "Help with Assignment 2",
-    status: "Open", date: "Apr 9, 2026", priority: "High",
-    messages: [
-      { from: "student", name: "Alice Smith", time: "09:14 AM", text: "Hi, I'm struggling with question 3 of Assignment 2. The recursion isn't making sense to me." },
-      { from: "lecturer", name: "Dr. Doe",    time: "10:32 AM", text: "Hi Alice, can you share what you've tried so far? Paste or describe your approach." },
-      { from: "student", name: "Alice Smith", time: "10:55 AM", text: "I tried using a base case of n==0 but my stack keeps overflowing on larger inputs." },
-    ],
-  },
-  {
-    id: "TKT-1002", student: "Bob Johnson", studentEmail: "bob@uni.edu",
-    module: "CS102", subject: "Unable to access course materials",
-    status: "In Progress", date: "Apr 8, 2026", priority: "Medium",
-    messages: [
-      { from: "student", name: "Bob Johnson", time: "08:00 AM", text: "I can't see the Week 5 lecture notes on the portal. Access denied." },
-      { from: "lecturer", name: "Dr. Doe",    time: "08:45 AM", text: "Checking your enrollment status now, give me a few minutes." },
-    ],
-  },
-  {
-    id: "TKT-1003", student: "Charlie Davis", studentEmail: "charlie@uni.edu",
-    module: "CS101", subject: "Clarification on final project",
-    status: "Closed", date: "Apr 5, 2026", priority: "Low",
-    messages: [
-      { from: "student", name: "Charlie Davis", time: "02:00 PM", text: "Is the final project a group or individual submission?" },
-      { from: "lecturer", name: "Dr. Doe",      time: "03:00 PM", text: "It's individual. Max 5 pages. See the rubric on the portal." },
-    ],
-  },
-  {
-    id: "TKT-1008", student: "David Lee", studentEmail: "david@uni.edu",
-    module: "WD201", subject: "Cannot submit final project",
-    status: "Open", date: "Apr 9, 2026", priority: "High",
-    messages: [
-      { from: "student", name: "David Lee", time: "11:30 AM", text: "The submission portal shows an error every time I try to upload my ZIP file." },
-    ],
-  },
-  {
-    id: "TKT-1012", student: "Sara Nkosi", studentEmail: "sara@uni.edu",
-    module: "CS102", subject: "Lab 4 environment broken",
-    status: "In Progress", date: "Apr 9, 2026", priority: "Medium",
-    messages: [
-      { from: "student", name: "Sara Nkosi", time: "07:50 AM", text: "Lab 4 virtual machine won't boot. Tried restarting three times." },
-      { from: "lecturer", name: "Dr. Doe",   time: "08:30 AM", text: "I've escalated this to IT. They'll have a fix by end of day." },
-    ],
-  },
-];
+// Map backend status enum → UI label
+const API_TO_STATUS = {
+  OPEN: "Open",
+  IN_PROGRESS: "In Progress",
+  CLOSED: "Closed",
+  RESOLVED: "Closed",
+  ESCALATED: "Open",
+  ON_HOLD: "In Progress",
+};
+
+// Map UI label → backend status enum
+const STATUS_TO_API = {
+  Open: "OPEN",
+  "In Progress": "IN_PROGRESS",
+  Closed: "CLOSED",
+};
+
+// Map priority integer → UI label
+const PRIORITY_LABEL = { 4: "High", 3: "High", 2: "Medium", 1: "Low" };
 
 const STATUS_OPTIONS = ["All", "Open", "In Progress", "Closed"];
 
+function formatDate(iso) {
+  if (!iso) return "";
+  return new Date(iso).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" });
+}
+
+function formatTime(iso) {
+  if (!iso) return "";
+  return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+
 const getStatusBadge = (status) => {
   const map = {
-    Open:        { icon: <XCircle size={13} className="me-1" />,        cls: "lt-badge-danger" },
-    "In Progress":{ icon: <Clock size={13} className="me-1" />,     cls: "lt-badge-warning" },
-    Closed:      { icon: <CheckCircle size={13} className="me-1" />,    cls: "lt-badge-success" },
+    Open:          { icon: <XCircle size={13} className="me-1" />,      cls: "lt-badge-danger"  },
+    "In Progress": { icon: <Clock size={13} className="me-1" />,        cls: "lt-badge-warning" },
+    Closed:        { icon: <CheckCircle size={13} className="me-1" />,  cls: "lt-badge-success" },
   };
   const { icon, cls } = map[status] || { icon: null, cls: "lt-badge-muted" };
   return <span className={`lt-badge ${cls}`}>{icon}{status}</span>;
@@ -72,58 +56,108 @@ const getPriorityBadge = (priority) => {
 };
 
 export default function LecturerTickets() {
-  const [tickets, setTickets]         = useState(INITIAL_TICKETS);
-  const [searchTerm, setSearchTerm]   = useState("");
+  const [tickets, setTickets]           = useState([]);
+  const [loading, setLoading]           = useState(true);
+  const [searchTerm, setSearchTerm]     = useState("");
   const [activeFilter, setActiveFilter] = useState("All");
-  const [selected, setSelected]       = useState(null);
-  const [replyText, setReplyText]     = useState("");
-  const [sending, setSending]         = useState(false);
-  const replyRef                      = useRef(null);
+  const [selected, setSelected]         = useState(null);
+  const [comments, setComments]         = useState([]);
+  const [commentsLoading, setCommentsLoading] = useState(false);
+  const [replyText, setReplyText]       = useState("");
+  const [sending, setSending]           = useState(false);
+  const [currentUserId, setCurrentUserId] = useState(null);
+  const replyRef                        = useRef(null);
+
+  const loadTickets = useCallback(async () => {
+    try {
+      setLoading(true);
+      const data = await ticketService.getAssignedTickets();
+      const mapped = data.map((t) => ({
+        ...t,
+        uiStatus:   API_TO_STATUS[t.status] ?? "Open",
+        uiPriority: PRIORITY_LABEL[t.priority] ?? "Medium",
+        date:       formatDate(t.createdAt),
+      }));
+      setTickets(mapped);
+    } catch (err) {
+      toast.error("Failed to load tickets.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadTickets();
+    accountService.getCurrentUser()
+      .then((u) => setCurrentUserId(u.id))
+      .catch(() => {});
+  }, [loadTickets]);
+
+  const openModal = async (ticket) => {
+    setSelected(ticket);
+    setComments([]);
+    setCommentsLoading(true);
+    try {
+      const data = await ticketService.getComments(ticket.id);
+      setComments(data);
+    } catch {
+      toast.error("Could not load comments.");
+    } finally {
+      setCommentsLoading(false);
+      setTimeout(() => {
+        if (replyRef.current) replyRef.current.scrollTop = replyRef.current.scrollHeight;
+      }, 50);
+    }
+  };
+
+  const updateStatus = async (ticketId, newUiStatus) => {
+    const apiStatus = STATUS_TO_API[newUiStatus];
+    try {
+      await ticketService.updateStatus(ticketId, apiStatus);
+      setTickets((prev) =>
+        prev.map((t) => t.id === ticketId ? { ...t, uiStatus: newUiStatus, status: apiStatus } : t)
+      );
+      if (selected?.id === ticketId) {
+        setSelected((prev) => ({ ...prev, uiStatus: newUiStatus, status: apiStatus }));
+      }
+      toast.success(`Ticket marked as "${newUiStatus}"`);
+    } catch {
+      toast.error("Failed to update status.");
+    }
+  };
+
+  const sendReply = async () => {
+    if (!replyText.trim() || !selected) return;
+    setSending(true);
+    try {
+      const comment = await ticketService.addComment(selected.id, replyText.trim());
+      setComments((prev) => [...prev, comment]);
+      setReplyText("");
+      toast.success("Reply sent!");
+      setTimeout(() => {
+        if (replyRef.current) replyRef.current.scrollTop = replyRef.current.scrollHeight;
+      }, 50);
+    } catch {
+      toast.error("Failed to send reply.");
+    } finally {
+      setSending(false);
+    }
+  };
 
   const filtered = tickets.filter((t) => {
     const q = searchTerm.toLowerCase();
     const matchSearch =
-      t.subject.toLowerCase().includes(q) ||
-      t.student.toLowerCase().includes(q) ||
-      t.id.toLowerCase().includes(q) ||
-      t.module.toLowerCase().includes(q);
-    const matchFilter = activeFilter === "All" || t.status === activeFilter;
+      (t.subject ?? "").toLowerCase().includes(q) ||
+      (t.createdBy ?? "").toLowerCase().includes(q) ||
+      (t.ticketNumber ?? "").toLowerCase().includes(q);
+    const matchFilter = activeFilter === "All" || t.uiStatus === activeFilter;
     return matchSearch && matchFilter;
   });
 
-  const updateStatus = (id, newStatus) => {
-    setTickets((prev) => prev.map((t) => t.id === id ? { ...t, status: newStatus } : t));
-    if (selected?.id === id) setSelected((prev) => ({ ...prev, status: newStatus }));
-    toast.success(`Ticket ${id} marked as "${newStatus}"`);
-  };
-
-  const sendReply = () => {
-    if (!replyText.trim() || !selected) return;
-    setSending(true);
-    setTimeout(() => {
-      const newMsg = {
-        from: "lecturer", name: "Dr. Doe",
-        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-        text: replyText.trim(),
-      };
-      const updatedTickets = tickets.map((t) =>
-        t.id === selected.id ? { ...t, messages: [...t.messages, newMsg] } : t
-      );
-      setTickets(updatedTickets);
-      setSelected(updatedTickets.find((t) => t.id === selected.id));
-      setReplyText("");
-      setSending(false);
-      toast.success("Reply sent successfully!");
-      setTimeout(() => {
-        if (replyRef.current) replyRef.current.scrollTop = replyRef.current.scrollHeight;
-      }, 50);
-    }, 600);
-  };
-
   const counts = {
-    Open: tickets.filter((t) => t.status === "Open").length,
-    "In Progress": tickets.filter((t) => t.status === "In Progress").length,
-    Closed: tickets.filter((t) => t.status === "Closed").length,
+    Open:          tickets.filter((t) => t.uiStatus === "Open").length,
+    "In Progress": tickets.filter((t) => t.uiStatus === "In Progress").length,
+    Closed:        tickets.filter((t) => t.uiStatus === "Closed").length,
   };
 
   return (
@@ -166,62 +200,66 @@ export default function LecturerTickets() {
             className={`lt-filter-chip ${activeFilter === s ? "lt-chip-active" : ""}`}
             onClick={() => setActiveFilter(s)}
           >
-            {s}
-            {s !== "All" && counts[s] !== undefined ? ` (${counts[s]})` : ""}
+            {s}{s !== "All" && counts[s] !== undefined ? ` (${counts[s]})` : ""}
           </button>
         ))}
       </div>
 
       <div className="lt-table-card">
-        <div className="table-responsive">
-          <table className="lt-table">
-            <thead>
-              <tr>
-                <th>ID</th><th>Student</th><th>Module</th><th>Subject</th>
-                <th>Priority</th><th>Status</th><th>Date</th><th className="text-end">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.length > 0 ? filtered.map((ticket) => (
-                <tr key={ticket.id} className="lt-row" onClick={() => setSelected(ticket)}>
-                  <td className="lt-id">{ticket.id}</td>
-                  <td>
-                    <div className="lt-student-cell">
-                      <div className="lt-avatar">{ticket.student.charAt(0)}</div>
-                      <span>{ticket.student}</span>
-                    </div>
-                  </td>
-                  <td><span className="lt-module-badge">{ticket.module}</span></td>
-                  <td className="lt-subject">{ticket.subject}</td>
-                  <td>{getPriorityBadge(ticket.priority)}</td>
-                  <td>{getStatusBadge(ticket.status)}</td>
-                  <td className="lt-date">{ticket.date}</td>
-                  <td className="text-end" onClick={(e) => e.stopPropagation()}>
-                    <div className="dropdown">
-                      <button className="lt-action-btn dropdown-toggle" data-bs-toggle="dropdown">
-                        Update <ChevronDown size={12} />
-                      </button>
-                      <ul className="dropdown-menu dropdown-menu-end shadow-sm border-0">
-                        <li><button className="dropdown-item lt-dd-open"     onClick={() => updateStatus(ticket.id, "Open")}       ><XCircle size={13} className="me-2" />Mark Open</button></li>
-                        <li><button className="dropdown-item lt-dd-progress" onClick={() => updateStatus(ticket.id, "In Progress")} ><Clock size={13} className="me-2" />In Progress</button></li>
-                        <li><button className="dropdown-item lt-dd-close"    onClick={() => updateStatus(ticket.id, "Closed")}     ><CheckCircle size={13} className="me-2" />Mark Closed</button></li>
-                        <li><hr className="dropdown-divider" /></li>
-                        <li><button className="dropdown-item"                onClick={() => setSelected(ticket)}                    ><MessageSquare size={13} className="me-2" />View / Reply</button></li>
-                      </ul>
-                    </div>
-                  </td>
-                </tr>
-              )) : (
+        {loading ? (
+          <div className="lt-empty-row">
+            <Loader size={28} className="mb-2 text-muted spin" /><br />Loading tickets…
+          </div>
+        ) : (
+          <div className="table-responsive">
+            <table className="lt-table">
+              <thead>
                 <tr>
-                  <td colSpan="8" className="lt-empty-row">
-                    <AlertCircle size={28} className="mb-2 text-muted" /><br />
-                    No tickets found matching your filters.
-                  </td>
+                  <th>Ticket #</th><th>Student</th><th>Subject</th>
+                  <th>Priority</th><th>Status</th><th>Date</th><th className="text-end">Actions</th>
                 </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {filtered.length > 0 ? filtered.map((ticket) => (
+                  <tr key={ticket.id} className="lt-row" onClick={() => openModal(ticket)}>
+                    <td className="lt-id">{ticket.ticketNumber}</td>
+                    <td>
+                      <div className="lt-student-cell">
+                        <div className="lt-avatar">{(ticket.createdBy ?? "?").charAt(0)}</div>
+                        <span>{ticket.createdBy ?? "Unknown"}</span>
+                      </div>
+                    </td>
+                    <td className="lt-subject">{ticket.subject}</td>
+                    <td>{getPriorityBadge(ticket.uiPriority)}</td>
+                    <td>{getStatusBadge(ticket.uiStatus)}</td>
+                    <td className="lt-date">{ticket.date}</td>
+                    <td className="text-end" onClick={(e) => e.stopPropagation()}>
+                      <div className="dropdown">
+                        <button className="lt-action-btn dropdown-toggle" data-bs-toggle="dropdown">
+                          Update <ChevronDown size={12} />
+                        </button>
+                        <ul className="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                          <li><button className="dropdown-item lt-dd-open"     onClick={() => updateStatus(ticket.id, "Open")}       ><XCircle size={13} className="me-2" />Mark Open</button></li>
+                          <li><button className="dropdown-item lt-dd-progress" onClick={() => updateStatus(ticket.id, "In Progress")} ><Clock size={13} className="me-2" />In Progress</button></li>
+                          <li><button className="dropdown-item lt-dd-close"    onClick={() => updateStatus(ticket.id, "Closed")}     ><CheckCircle size={13} className="me-2" />Mark Closed</button></li>
+                          <li><hr className="dropdown-divider" /></li>
+                          <li><button className="dropdown-item"                onClick={() => openModal(ticket)}                      ><MessageSquare size={13} className="me-2" />View / Reply</button></li>
+                        </ul>
+                      </div>
+                    </td>
+                  </tr>
+                )) : (
+                  <tr>
+                    <td colSpan="7" className="lt-empty-row">
+                      <AlertCircle size={28} className="mb-2 text-muted" /><br />
+                      {tickets.length === 0 ? "No tickets assigned to you yet." : "No tickets match your filters."}
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
 
       {selected && (
@@ -229,15 +267,15 @@ export default function LecturerTickets() {
           <div className="lt-modal" onClick={(e) => e.stopPropagation()}>
             <div className="lt-modal-header">
               <div>
-                <span className="lt-modal-id">{selected.id}</span>
+                <span className="lt-modal-id">{selected.ticketNumber}</span>
                 <h5 className="lt-modal-title">{selected.subject}</h5>
                 <span className="lt-modal-meta">
-                  {selected.student} · {selected.module} · {selected.date}
+                  {selected.createdBy} · {selected.date}
                 </span>
               </div>
               <div className="d-flex align-items-center gap-2">
-                {getStatusBadge(selected.status)}
-                {getPriorityBadge(selected.priority)}
+                {getStatusBadge(selected.uiStatus)}
+                {getPriorityBadge(selected.uiPriority)}
                 <button className="lt-close-btn" onClick={() => setSelected(null)}><X size={18} /></button>
               </div>
             </div>
@@ -246,7 +284,7 @@ export default function LecturerTickets() {
               {["Open", "In Progress", "Closed"].map((s) => (
                 <button
                   key={s}
-                  className={`lt-status-btn lt-s-${s.replace(" ", "").toLowerCase()} ${selected.status === s ? "lt-s-active" : ""}`}
+                  className={`lt-status-btn lt-s-${s.replace(" ", "").toLowerCase()} ${selected.uiStatus === s ? "lt-s-active" : ""}`}
                   onClick={() => updateStatus(selected.id, s)}
                 >
                   {s}
@@ -255,18 +293,27 @@ export default function LecturerTickets() {
             </div>
 
             <div className="lt-messages" ref={replyRef}>
-              {selected.messages.map((msg, i) => (
-                <div key={i} className={`lt-msg lt-msg-${msg.from}`}>
-                  <div className="lt-msg-avatar">
-                    {msg.from === "lecturer" ? "Dr" : msg.name.charAt(0)}
-                  </div>
-                  <div className="lt-msg-body">
-                    <span className="lt-msg-name">{msg.name}</span>
-                    <span className="lt-msg-time">{msg.time}</span>
-                    <p className="lt-msg-text">{msg.text}</p>
-                  </div>
-                </div>
-              ))}
+              {commentsLoading ? (
+                <div className="lt-empty-row"><Loader size={20} className="spin" /></div>
+              ) : comments.length === 0 ? (
+                <div className="lt-empty-row text-muted">No messages yet.</div>
+              ) : (
+                comments.map((c) => {
+                  const isMe = c.authorId === currentUserId;
+                  return (
+                    <div key={c.id} className={`lt-msg lt-msg-${isMe ? "lecturer" : "student"}`}>
+                      <div className="lt-msg-avatar">
+                        {(c.authorName ?? "?").charAt(0)}
+                      </div>
+                      <div className="lt-msg-body">
+                        <span className="lt-msg-name">{c.authorName ?? "Unknown"}</span>
+                        <span className="lt-msg-time">{formatTime(c.createdAt)}</span>
+                        <p className="lt-msg-text">{c.message}</p>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
             </div>
 
             <div className="lt-reply-bar">

@@ -126,6 +126,7 @@
 }
 @media (max-width: 580px) { .ls-form-grid { grid-template-columns: 1fr; } }
 .ls-full-col { grid-column: 1 / -1; }
+.ls-availability-row { display: flex; align-items: center; gap: 0.5rem; }
 .ls-form-group { display: flex; flex-direction: column; gap: 0.3rem; }
 .ls-label { font-size: 0.78rem; font-weight: 600; color: rgba(229,229,229,.6); }
 .ls-hint  { font-size: 0.72rem; color: rgba(229,229,229,.35); margin-top: 2px; }

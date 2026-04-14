@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import NavBar from "../components/NavBar";
+import "./ForgotPassword.css";
 
 function ForgotPassword() {
   const [email, setEmail] = useState("");
@@ -19,7 +20,7 @@ function ForgotPassword() {
       setMessage(response.data || "Password reset link sent.");
     } catch (error) {
       setMessage(
-        error?.response?.data?.message || "Failed to send reset link."
+        error?.response?.data?.message || "Account not found or error sending reset link."
       );
     } finally {
       setLoading(false);
@@ -69,7 +70,7 @@ function ForgotPassword() {
           {message && (
             <p
               className={`mt-3 text-center auth-message ${
-                message.toLowerCase().includes("fail") ? "text-danger" : "text-success"
+                message.toLowerCase().includes("error") ? "text-danger" : "text-success"
               }`}
               aria-live="polite"
             >

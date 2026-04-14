@@ -1,8 +1,5 @@
 import './App.css';
-import SessionCheck from './components/common/SessionCheck';
-
-
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 /*Components*/
 import Home from './components/Home';
@@ -68,11 +65,11 @@ function App() {
         <Routes>
           
           {/*Components*/}
-          <Route path="/" element={<Navigate to="/lecturer/dashboard" replace />} />
-          <Route path='/home' element={<Home/>}/>
+          {/* <Route path="/" element={<Navigate to="/lecturer/dashboard" replace />} /> */}
+          <Route path='/' element={<Home/>}/>
 
           {/*Security*/}
-          {/* <Route path="/login" element={<Login />} />
+          <Route path="/login" element={<Login />} />
           <Route path="/logout" element={<Logout />} />
           <Route path="/register" element={<Register />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -80,7 +77,7 @@ function App() {
           <Route path="/verify-mfa" element={<VerifyMfa />} />
           <Route path="/oauth-success" element={<OAuthSuccess />} />
           <Route path="/user-verification-success" element={<VerifyUserSuccess />} />
-          <Route path="/account" element={<AccountSettings />} /> */}
+          <Route path="/account" element={<AccountSettings />} />
 
           
           {/*Errors*/}
@@ -137,24 +134,24 @@ function App() {
           {/* <Route path="/bookings/new" element={<BookingNew />} /> */}
 
          {/*Student*/}
-<Route
-    path="/student/dashboard"
-    element={
-        <ProtectedRoute allowedRoles={["STUDENT"]}>
-            <StudentDashboard />
-        </ProtectedRoute>
-    }
->
-    {/* ✅ Nested Student Routes */}
-    <Route index element={<StudentOverview />} />
-    <Route path="create-ticket" element={<StudentCreateTicket />} />
-    <Route path="my-tickets" element={<StudentMyTickets />} />
-    <Route path="my-tickets/:id" element={<StudentTicketDetails />} />
-    <Route path="notifications" element={<StudentNotifications />} />
-    <Route path="knowledge-base" element={<StudentKnowledgeBase />} />
-    <Route path="profile" element={<StudentProfile />} />
-    <Route path="settings" element={<StudentSettings />} />
-</Route>
+        <Route
+            path="/student/dashboard"
+            element={
+                <ProtectedRoute allowedRoles={["STUDENT"]}>
+                    <StudentDashboard />
+                </ProtectedRoute>
+            }
+        >
+            {/* ✅ Nested Student Routes */}
+            <Route index element={<StudentOverview />} />
+            <Route path="create-ticket" element={<StudentCreateTicket />} />
+            <Route path="my-tickets" element={<StudentMyTickets />} />
+            <Route path="my-tickets/:id" element={<StudentTicketDetails />} />
+            <Route path="notifications" element={<StudentNotifications />} />
+            <Route path="knowledge-base" element={<StudentKnowledgeBase />} />
+            <Route path="profile" element={<StudentProfile />} />
+            <Route path="settings" element={<StudentSettings />} />
+        </Route>
 
         </Routes>
       </div>

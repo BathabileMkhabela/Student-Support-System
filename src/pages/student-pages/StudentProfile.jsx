@@ -7,9 +7,10 @@ import './StudentProfile.css';
 const StudentProfile = () => {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [savingStudentProfile, setSavingStudentProfile] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [changingPassword, setChangingPassword] = useState(false);
-  
+
   // Profile data state
   const [profile, setProfile] = useState({
     firstNames: '',
@@ -21,6 +22,24 @@ const StudentProfile = () => {
     roles: [],
     hasProfileImage: false
   });
+
+  // Student academic profile state
+  const [studentProfile, setStudentProfile] = useState({
+    studentNumber: '',
+    faculty: '',
+    qualification: '',
+    yearOfStudy: '',
+    campus: '',
+    enrollmentStatus: 'ACTIVE',
+    registrationDate: '',
+    expectedGraduationYear: '',
+    advisorName: '',
+    advisorEmail: '',
+    studyMode: '',
+    specialNeeds: '',
+    extracurricularInterests: ''
+  });
+  const [hasStudentProfile, setHasStudentProfile] = useState(false);
 
   // Password change state
   const [passwordData, setPasswordData] = useState({
@@ -41,8 +60,31 @@ const StudentProfile = () => {
   const fetchProfile = async () => {
     setLoading(true);
     try {
-      const response = await api.get('/api/account/me');
-      setProfile(response.data);
+      const [accountRes, userRes] = await Promise.all([
+        api.get('/api/account/me'),
+        api.get('/api/v1/users/me').catch(() => null)
+      ]);
+      setProfile(accountRes.data);
+
+      if (userRes && userRes.data?.profile) {
+        const p = userRes.data.profile;
+        setHasStudentProfile(true);
+        setStudentProfile({
+          studentNumber: p.studentNumber || '',
+          faculty: p.faculty || '',
+          qualification: p.qualification || '',
+          yearOfStudy: p.yearOfStudy || '',
+          campus: p.campus || '',
+          enrollmentStatus: p.enrollmentStatus || 'ACTIVE',
+          registrationDate: p.registrationDate || '',
+          expectedGraduationYear: p.expectedGraduationYear || '',
+          advisorName: p.advisorName || '',
+          advisorEmail: p.advisorEmail || '',
+          studyMode: p.studyMode || '',
+          specialNeeds: p.specialNeeds || '',
+          extracurricularInterests: p.extracurricularInterests || ''
+        });
+      }
     } catch (error) {
       console.error('Failed to fetch profile:', error);
       toast.error('Failed to load profile data');
@@ -57,6 +99,42 @@ const StudentProfile = () => {
       ...prev,
       [name]: value
     }));
+  };
+
+  const handleStudentProfileChange = (e) => {
+    const { name, value } = e.target;
+    setStudentProfile(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleStudentProfileSubmit = async (e) => {
+    e.preventDefault();
+    setSavingStudentProfile(true);
+    try {
+      const payload = {
+        ...studentProfile,
+        yearOfStudy: studentProfile.yearOfStudy ? parseInt(studentProfile.yearOfStudy) : null,
+        expectedGraduationYear: studentProfile.expectedGraduationYear
+          ? parseInt(studentProfile.expectedGraduationYear)
+          : null,
+        registrationDate: studentProfile.registrationDate || null
+      };
+
+      if (hasStudentProfile) {
+        await api.put('/api/v1/users/student', payload);
+      } else {
+        await api.post('/api/v1/users/student', payload);
+        setHasStudentProfile(true);
+      }
+      toast.success('Academic profile updated successfully');
+    } catch (error) {
+      console.error('Failed to update academic profile:', error);
+      toast.error(error.response?.data || 'Failed to update academic profile');
+    } finally {
+      setSavingStudentProfile(false);
+    }
   };
 
   const handlePasswordChange = (e) => {
@@ -443,14 +521,184 @@ const StudentProfile = () => {
           </form>
         </div>
 
+        {/* Student Academic Profile Card */}
+        <div className="profile-card student-profile-card">
+          <h3>Academic Profile</h3>
+          <form onSubmit={handleStudentProfileSubmit} className="profile-form">
+            <div className="form-row">
+              <div className="form-group">
+                <label>Student Number</label>
+                <input
+                  type="text"
+                  name="studentNumber"
+                  value={studentProfile.studentNumber}
+                  onChange={handleStudentProfileChange}
+                  placeholder="e.g., STU2024001"
+                />
+              </div>
+              <div className="form-group">
+                <label>Campus</label>
+                <input
+                  type="text"
+                  name="campus"
+                  value={studentProfile.campus}
+                  onChange={handleStudentProfileChange}
+                  placeholder="e.g., Main Campus"
+                />
+              </div>
+            </div>
+
+            <div className="form-row">
+              <div className="form-group">
+                <label>Faculty</label>
+                <input
+                  type="text"
+                  name="faculty"
+                  value={studentProfile.faculty}
+                  onChange={handleStudentProfileChange}
+                  placeholder="e.g., Science & Technology"
+                />
+              </div>
+              <div className="form-group">
+                <label>Qualification</label>
+                <input
+                  type="text"
+                  name="qualification"
+                  value={studentProfile.qualification}
+                  onChange={handleStudentProfileChange}
+                  placeholder="e.g., BSc Computer Science"
+                />
+              </div>
+            </div>
+
+            <div className="form-row">
+              <div className="form-group">
+                <label>Year of Study</label>
+                <input
+                  type="number"
+                  name="yearOfStudy"
+                  value={studentProfile.yearOfStudy}
+                  onChange={handleStudentProfileChange}
+                  placeholder="e.g., 2"
+                  min={1}
+                  max={10}
+                />
+              </div>
+              <div className="form-group">
+                <label>Expected Graduation Year</label>
+                <input
+                  type="number"
+                  name="expectedGraduationYear"
+                  value={studentProfile.expectedGraduationYear}
+                  onChange={handleStudentProfileChange}
+                  placeholder="e.g., 2027"
+                  min={2020}
+                  max={2060}
+                />
+              </div>
+            </div>
+
+            <div className="form-row">
+              <div className="form-group">
+                <label>Enrollment Status</label>
+                <select
+                  name="enrollmentStatus"
+                  value={studentProfile.enrollmentStatus}
+                  onChange={handleStudentProfileChange}
+                >
+                  <option value="ACTIVE">Active</option>
+                  <option value="INACTIVE">Inactive</option>
+                  <option value="SUSPENDED">Suspended</option>
+                  <option value="GRADUATED">Graduated</option>
+                  <option value="DEFERRED">Deferred</option>
+                </select>
+              </div>
+              <div className="form-group">
+                <label>Study Mode</label>
+                <select
+                  name="studyMode"
+                  value={studentProfile.studyMode}
+                  onChange={handleStudentProfileChange}
+                >
+                  <option value="">Select mode</option>
+                  <option value="FULL_TIME">Full-Time</option>
+                  <option value="PART_TIME">Part-Time</option>
+                  <option value="DISTANCE">Distance / Online</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="form-group">
+              <label>Registration Date</label>
+              <input
+                type="date"
+                name="registrationDate"
+                value={studentProfile.registrationDate}
+                onChange={handleStudentProfileChange}
+              />
+            </div>
+
+            <div className="form-row">
+              <div className="form-group">
+                <label>Advisor Name</label>
+                <input
+                  type="text"
+                  name="advisorName"
+                  value={studentProfile.advisorName}
+                  onChange={handleStudentProfileChange}
+                  placeholder="e.g., Dr. Jane Smith"
+                />
+              </div>
+              <div className="form-group">
+                <label>Advisor Email</label>
+                <input
+                  type="email"
+                  name="advisorEmail"
+                  value={studentProfile.advisorEmail}
+                  onChange={handleStudentProfileChange}
+                  placeholder="advisor@university.ac.za"
+                />
+              </div>
+            </div>
+
+            <div className="form-group">
+              <label>Special Needs / Accommodations</label>
+              <textarea
+                name="specialNeeds"
+                value={studentProfile.specialNeeds}
+                onChange={handleStudentProfileChange}
+                placeholder="Describe any special needs or accommodations required"
+                rows={3}
+              />
+            </div>
+
+            <div className="form-group">
+              <label>Extracurricular Interests</label>
+              <textarea
+                name="extracurricularInterests"
+                value={studentProfile.extracurricularInterests}
+                onChange={handleStudentProfileChange}
+                placeholder="e.g., coding club, chess, community service"
+                rows={3}
+              />
+            </div>
+
+            <div className="form-actions">
+              <button
+                type="submit"
+                className="btn-save-profile"
+                disabled={savingStudentProfile}
+              >
+                {savingStudentProfile ? 'Saving...' : hasStudentProfile ? 'Update Academic Profile' : 'Create Academic Profile'}
+              </button>
+            </div>
+          </form>
+        </div>
+
         {/* Account Info Card */}
         <div className="profile-card account-card">
           <h3>Account Information</h3>
           <div className="account-info-list">
-            <div className="info-item">
-              <span className="info-label">Account ID</span>
-              <span className="info-value">{profile.id || '—'}</span>
-            </div>
             <div className="info-item">
               <span className="info-label">Roles</span>
               <span className="info-value">

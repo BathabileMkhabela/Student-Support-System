@@ -21,7 +21,6 @@ const StudentCreateTicket = () => {
   const [formData, setFormData] = useState({
     subject: "",
     category: "",
-    priority: "MEDIUM",
     description: "",
     attachments: [],
   });
@@ -34,13 +33,6 @@ const StudentCreateTicket = () => {
     { id: "FINANCIAL", label: "Financial", icon: "💰", description: "Fees, payments, funding" },
     { id: "FACILITY", label: "Facility", icon: "🏛️", description: "Classrooms, labs, equipment" },
     { id: "OTHER", label: "Other", icon: "❓", description: "General inquiries" },
-  ];
-
-  const priorities = [
-    { value: "LOW", label: "Low", color: "#4caf50" },
-    { value: "MEDIUM", label: "Medium", color: "#2196f3" },
-    { value: "HIGH", label: "High", color: "#ff9800" },
-    { value: "CRITICAL", label: "Critical", color: "#f44336" },
   ];
 
   const handleInputChange = (e) => {
@@ -89,11 +81,9 @@ const StudentCreateTicket = () => {
     // Create FormData to handle both JSON data and files
     const formDataToSend = new FormData();
     formDataToSend.append("subject", formData.subject);
-    // Send categoryId (numeric) not category string
     formDataToSend.append("categoryId", CATEGORY_TO_ID[formData.category]);
-    formDataToSend.append("priority", formData.priority);
     formDataToSend.append("description", formData.description);
-    
+
     // Add attachments
     formData.attachments.forEach((file) => {
       formDataToSend.append("attachments", file);
@@ -163,27 +153,12 @@ const StudentCreateTicket = () => {
           {errors.category && <span className="error-message">{errors.category}</span>}
         </div>
 
-        {/* Priority */}
-        <div className="form-group">
-          <label>Priority Level</label>
-          <div className="priority-options">
-            {priorities.map((p) => (
-              <label key={p.value} className="priority-option">
-                <input
-                  type="radio"
-                  name="priority"
-                  value={p.value}
-                  checked={formData.priority === p.value}
-                  onChange={handleInputChange}
-                />
-                <span
-                  className="priority-label"
-                  style={{ backgroundColor: `${p.color}20`, color: p.color }}
-                >
-                  {p.label}
-                </span>
-              </label>
-            ))}
+        {/* Priority Info */}
+        <div className="priority-auto-info">
+          <span className="priority-auto-icon">🤖</span>
+          <div>
+            <strong>Priority is automatically determined</strong>
+            <p>Our AI analyses your subject and description to assign the appropriate priority level. Admins can override this after submission if needed.</p>
           </div>
         </div>
 

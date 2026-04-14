@@ -232,6 +232,36 @@
   cursor: not-allowed;
 }
 
+/* Student Academic Profile Card */
+.student-profile-card {
+  grid-column: 1 / -1;
+}
+
+.form-group select,
+.form-group textarea {
+  padding: 0.65rem 0.9rem;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: var(--tt-white);
+  font-size: 0.875rem;
+  font-family: 'DM Sans', sans-serif;
+  transition: var(--transition);
+  resize: vertical;
+}
+
+.form-group select option {
+  background: var(--tt-dark, #1a1a2e);
+  color: var(--tt-white);
+}
+
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: rgba(252, 163, 17, 0.4);
+  box-shadow: 0 0 0 3px rgba(252, 163, 17, 0.08);
+}
+
 /* Account Info Card */
 .account-info-list {
   display: flex;

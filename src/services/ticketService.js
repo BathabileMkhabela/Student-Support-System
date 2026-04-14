@@ -49,6 +49,39 @@ class TicketService {
     }
   }
 
+  async getMyTickets() {
+    try {
+      const response = await api.get("/api/tickets/my");
+      const data = Array.isArray(response.data)
+        ? response.data
+        : response.data?.content ?? [];
+      return data.map(normaliseTicket);
+    } catch (error) {
+      throw this.handleError(error);
+    }
+  }
+
+  async getAssignedTickets() {
+    try {
+      const response = await api.get("/api/tickets/assigned");
+      const data = Array.isArray(response.data)
+        ? response.data
+        : response.data?.content ?? [];
+      return data.map(normaliseTicket);
+    } catch (error) {
+      throw this.handleError(error);
+    }
+  }
+
+  async updateStatus(ticketId, status) {
+    try {
+      await api.put(`/api/tickets/${ticketId}/status`, null, { params: { status } });
+      return true;
+    } catch (error) {
+      throw this.handleError(error);
+    }
+  }
+
   async getTicketById(id) {
     try {
       const response = await api.get(`/api/tickets/${id}`);
@@ -62,28 +95,16 @@ class TicketService {
     try {
       let payload;
       
-      // Check if this is FormData (for attachments) - but we'll extract JSON data
+      // Check if this is FormData (for attachments) - extract JSON fields
       if (ticketData instanceof FormData) {
-        // Convert FormData to plain object for the JSON payload
         payload = {};
         for (let [key, value] of ticketData.entries()) {
-          // Skip file objects for the JSON payload
           if (key !== "attachments" && key !== "files") {
-            // Convert priority string to integer if needed
-            if (key === "priority" && isNaN(value)) {
-              payload[key] = PRIORITY_TO_INT[value] ?? 2;
-            } else {
-              payload[key] = value;
-            }
+            payload[key] = value;
           }
         }
       } else {
-        // Already an object
-        payload = {
-          ...ticketData,
-          // Convert priority string to integer if needed
-          priority: PRIORITY_TO_INT[ticketData.priority] ?? 2,
-        };
+        payload = { ...ticketData };
       }
       
       console.log("Creating ticket with payload:", payload);

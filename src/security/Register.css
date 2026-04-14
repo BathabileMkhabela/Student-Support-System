@@ -1,39 +1,74 @@
-:root{ --tt-black:#000000; --tt-dark:#14213d; --tt-accent:#fca311; --tt-light:#e5e5e5; --tt-white:#ffffff; }
+/* ============================================================
+   Register – slightly wider card to fit more fields
+   ============================================================ */
+:root {
+  --tt-black:  #000000;
+  --tt-dark:   #14213d;
+  --tt-accent: #fca311;
+  --tt-light:  #e5e5e5;
+  --tt-white:  #ffffff;
+}
 
-.text-lightgray{ color:var(--tt-light)!important; }
-.text-accent{ color:var(--tt-accent)!important; }
-.link-accent{ color:var(--tt-accent)!important; text-decoration:none; }
-.link-accent:hover{ text-decoration:underline; }
+.text-lightgray { color: var(--tt-light) !important; }
+.text-accent    { color: var(--tt-accent) !important; }
 
-.so-auth-card{
-  background: rgba(20,33,61,.92);
+.link-accent       { color: var(--tt-accent) !important; text-decoration: none; }
+.link-accent:hover { text-decoration: underline; }
+
+/* ── Card – compact & centred ───────────────────────────────────── */
+.so-auth-card {
+  max-width: 440px;
+  width: 100%;
+  margin: 0 auto;
+  background: rgba(20, 33, 61, .92);
   color: var(--tt-white);
-  border: 1px solid rgba(229,229,229,.15);
-  border-radius: 16px;
-  box-shadow: 0 18px 40px rgba(0,0,0,.45)!important;
+  border: 1px solid rgba(229, 229, 229, .15) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45) !important;
   backdrop-filter: blur(6px);
+  padding: 1.75rem !important;
 }
 
-.sb-input-dark{
-  background: rgba(0,0,0,.35)!important;
-  color: var(--tt-white)!important;
-  border-color: rgba(229,229,229,.25)!important;
+@media (max-width: 575px) {
+  .so-auth-card {
+    max-width: 100%;
+    border-radius: 12px !important;
+    padding: 1.25rem !important;
+  }
 }
-.sb-input-dark::placeholder{ color:#c7cfdd; }
 
-/* Make Bootstrap validity borders readable on dark inputs */
-.sb-input-dark.is-valid{ border-color:#28a745!important; }
-.sb-input-dark.is-invalid{ border-color:#dc3545!important; }
+/* ── Inputs ─────────────────────────────────────────────────────── */
+.sb-input-dark {
+  background: rgba(0, 0, 0, .35) !important;
+  color: var(--tt-white) !important;
+  border-color: rgba(229, 229, 229, .25) !important;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.75rem;
+}
+.sb-input-dark::placeholder { color: #c7cfdd; }
 
-.btn-accent{
-  background: var(--tt-accent)!important;
-  border-color: var(--tt-accent)!important;
-  color: var(--tt-dark)!important;
+/* Bootstrap validity borders on dark inputs */
+.sb-input-dark.is-valid   { border-color: #28a745 !important; }
+.sb-input-dark.is-invalid { border-color: #dc3545 !important; }
+
+/* ── Buttons ────────────────────────────────────────────────────── */
+.btn-accent {
+  background: var(--tt-accent) !important;
+  border-color: var(--tt-accent) !important;
+  color: var(--tt-dark) !important;
   font-weight: 700;
-  box-shadow: 0 8px 22px rgba(252,163,17,.35);
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  box-shadow: 0 8px 22px rgba(252, 163, 17, .35);
 }
-.btn-accent:hover{ filter: brightness(0.96); }
+.btn-accent:hover { filter: brightness(0.96); }
 
-/* ── Scroll fix ── */
+/* ── Page heading ────────────────────────────────────────────────── */
+.container > h2.text-accent {
+  font-size: 1.3rem;
+  letter-spacing: 0.01em;
+}
+
+/* ── Scroll / spacing ────────────────────────────────────────────── */
 body { overflow-y: auto !important; min-height: 100vh; }
 .container.mt-5 { padding-bottom: 5rem; }

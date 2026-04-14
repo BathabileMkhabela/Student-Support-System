@@ -46,6 +46,31 @@ class AccountService {
     }
   }
 
+  // Get lecturer academic profile (returns the LecturerProfileDTO inside ProfileResponseDTO.profile)
+  async getLecturerProfile() {
+    try {
+      const response = await api.get("/api/v1/users/me");
+      return response.data?.profile ?? null;
+    } catch (error) {
+      if (error.response?.status === 404) return null; // no profile yet
+      throw this.handleError(error);
+    }
+  }
+
+  // Create or update lecturer academic profile
+  async saveLecturerProfile(data, hasProfile) {
+    try {
+      if (hasProfile) {
+        await api.put("/api/v1/users/lecturer", data);
+      } else {
+        await api.post("/api/v1/users/lecturer", data);
+      }
+      return true;
+    } catch (error) {
+      throw this.handleError(error);
+    }
+  }
+
   // Delete profile image
   async deleteProfileImage() {
     try {

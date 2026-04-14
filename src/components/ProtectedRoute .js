@@ -3,10 +3,6 @@ import { Navigate } from "react-router-dom";
 import getUserRoles from "../utilities/getUserRoles";
 
 const ProtectedRoute = ({ children, allowedRoles }) => {
-  // BYPASS AUTHENTICATION FOR REVIEW
-  return children;
-
-  /*
   const roles = getUserRoles(); // Set or null
 
   if (!roles) {
@@ -19,7 +15,6 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
   }
 
   return children;
-  */
 };
 
 export default ProtectedRoute;

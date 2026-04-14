@@ -123,32 +123,36 @@
   line-height: 1.4;
 }
 
-/* Priority */
-.priority-options {
+/* Priority Auto-assign Info */
+.priority-auto-info {
   display: flex;
-  gap: 0.65rem;
-  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.9rem 1.1rem;
+  background: rgba(252, 163, 17, 0.07);
+  border: 1px solid rgba(252, 163, 17, 0.25);
+  border-radius: 10px;
+  color: var(--tt-light);
 }
 
-.priority-option { cursor: pointer; }
-
-.priority-option input[type="radio"] { display: none; }
-
-.priority-label {
-  display: inline-block;
-  padding: 0.45rem 1.25rem;
-  border-radius: 30px;
-  font-weight: 600;
-  font-size: 0.85rem;
-  transition: var(--transition);
-  border: 2px solid transparent;
-  cursor: pointer;
+.priority-auto-icon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
 }
 
-.priority-option input[type="radio"]:checked + .priority-label {
-  border-color: rgba(255, 255, 255, 0.6);
-  transform: scale(1.04);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+.priority-auto-info strong {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--tt-accent);
+  margin-bottom: 0.25rem;
+}
+
+.priority-auto-info p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--tt-muted);
+  line-height: 1.45;
 }
 
 /* Textarea */
@@ -346,7 +350,6 @@
 /* Responsive */
 @media (max-width: 640px) {
   .category-grid { grid-template-columns: repeat(2, 1fr); }
-  .priority-options { flex-direction: row; }
   .form-actions { flex-direction: column; }
   .btn-cancel, .btn-submit { width: 100%; justify-content: center; }
 }

@@ -203,19 +203,21 @@ const StudentTicketDetails = () => {
                 </p>
               )}
               {comments.map((c, i) => {
-                const author = c.author || c.authorId || {};
+                const authorName = c.authorName ?? c.author?.name ?? c.author?.username ?? "User";
                 const isInternal = c.internalOnly || c.internal_only || false;
                 const createdAtDate = c.createdAt || c.created_at;
+                const initials = authorName
+                  .split(" ")
+                  .filter(Boolean)
+                  .slice(0, 2)
+                  .map((n) => n.charAt(0).toUpperCase())
+                  .join("");
                 return (
                   <div key={c.id ?? i} className={`comment ${isInternal ? "internal" : ""}`}>
-                    <div className="comment-avatar">
-                      {author.avatar ?? (author.role === "Support Agent" ? "👩‍💼" : "👨‍🎓")}
-                    </div>
+                    <div className="comment-avatar">{initials || "?"}</div>
                     <div className="comment-content">
                       <div className="comment-header">
-                        <span className="comment-author">
-                          {author.name ?? author.username ?? "User"}
-                        </span>
+                        <span className="comment-author">{authorName}</span>
                         {isInternal && <span className="internal-badge">Internal Note</span>}
                         <span className="comment-time">
                           {createdAtDate ? new Date(createdAtDate).toLocaleString() : ""}

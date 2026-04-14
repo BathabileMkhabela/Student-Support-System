@@ -1,9 +1,9 @@
 import api from "../utilities/axiosConfig";
 
 class KnowledgeBaseService {
-  async searchArticles(query = ' ') {
+  async searchArticles(query = '') {
     try {
-      const q = query.trim().length >= 2 ? query.trim() : ' ';
+      const q = query.trim();
       const response = await api.get('/api/kb/search', { params: { query: q } });
       return Array.isArray(response.data) ? response.data : [];
     } catch (error) {

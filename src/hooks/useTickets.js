@@ -37,6 +37,27 @@ export function useTickets() {
     }
   }, [handleSessionExpiry]);
 
+  const getMyTickets = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await ticketService.getMyTickets();
+      const list = Array.isArray(data) ? data : [];
+      setTickets(list);
+      return list;
+    } catch (err) {
+      if (err === "SESSION_EXPIRED") {
+        handleSessionExpiry();
+        return null;
+      }
+      const msg = typeof err === "string" ? err : "Failed to load tickets.";
+      setError(msg);
+      return null;
+    } finally {
+      setLoading(false);
+    }
+  }, [handleSessionExpiry]);
+
   const getTicketById = useCallback(async (id) => {
     setLoading(true);
     setError(null);
@@ -166,16 +187,43 @@ export function useTickets() {
     }
   }, [handleSessionExpiry]);
 
-  return { 
-    tickets, 
-    loading, 
-    error, 
-    getTickets, 
-    getTicketById, 
-    createTicket, 
-    updateTicket, 
-    closeTicket, 
+  const getComments = useCallback(async (ticketId) => {
+    try {
+      return await ticketService.getComments(ticketId);
+    } catch (err) {
+      if (err === "SESSION_EXPIRED") {
+        handleSessionExpiry();
+        return null;
+      }
+      return null;
+    }
+  }, [handleSessionExpiry]);
+
+  const getAttachments = useCallback(async (ticketId) => {
+    try {
+      return await ticketService.getAttachments(ticketId);
+    } catch (err) {
+      if (err === "SESSION_EXPIRED") {
+        handleSessionExpiry();
+        return null;
+      }
+      return null;
+    }
+  }, [handleSessionExpiry]);
+
+  return {
+    tickets,
+    loading,
+    error,
+    getTickets,
+    getMyTickets,
+    getTicketById,
+    createTicket,
+    updateTicket,
+    closeTicket,
     addComment,
+    getComments,
+    getAttachments,
     resolveTicket,
     assignTicket,
     rateTicket

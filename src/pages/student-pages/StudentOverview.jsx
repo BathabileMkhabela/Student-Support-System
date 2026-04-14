@@ -9,13 +9,13 @@ import PriorityBadge from "../../components/common/PriorityBadge";
 import EmptyState from "../../components/common/EmptyState";
 
 export default function StudentOverview() {
-  const { loading: ticketsLoading, error: ticketsError, getTickets } = useTickets();
+  const { loading: ticketsLoading, error: ticketsError, getMyTickets } = useTickets();
   const { profile, loading: profileLoading } = useAccount();
   const [recentTickets, setRecentTickets] = useState([]);
   const [stats, setStats] = useState({ total: 0, open: 0, resolved: 0, urgent: 0 });
 
   const loadDashboardData = useCallback(async () => {
-    const data = await getTickets();
+    const data = await getMyTickets();
     if (data && Array.isArray(data)) {
       // Show only the 5 most recent on the overview
       const sorted = [...data].sort((a, b) => 
@@ -29,7 +29,7 @@ export default function StudentOverview() {
         urgent: data.filter(t => t.priority === "CRITICAL" || t.priority === "HIGH").length,
       });
     }
-  }, [getTickets]);
+  }, [getMyTickets]);
 
   useEffect(() => {
     loadDashboardData();

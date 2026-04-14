@@ -8,16 +8,16 @@ import { useTickets } from "../../hooks/useTickets";
 import "./StudentMyTickets.css";
 
 const StudentMyTickets = () => {
-  const { loading, error, getTickets } = useTickets();
+  const { loading, error, getMyTickets } = useTickets();
   const [tickets, setTickets] = useState([]);
   const [filters, setFilters] = useState({ status: "all", priority: "all", search: "" });
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
 
   const loadTickets = useCallback(async () => {
-    const data = await getTickets();
+    const data = await getMyTickets();
     if (data) setTickets(data);
-  }, [getTickets]);
+  }, [getMyTickets]);
 
   useEffect(() => {
     loadTickets();
