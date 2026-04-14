@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { NavLink, Outlet } from "react-router-dom";
 import useSessionCheck from "../../hooks/useSessionCheck";
 import { useAccount } from "../../hooks/useAccount";
 import { useNotifications } from "../../hooks/useNotifications";
@@ -9,7 +9,6 @@ import "./student-dashboard.css";
 
 function StudentDashboard() {
   useSessionCheck();
-  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -17,7 +16,7 @@ function StudentDashboard() {
 
   // Use our custom hooks
   const { profile, loading: profileLoading } = useAccount();
-  const { unreadCount, refresh: refreshNotifications } = useNotifications();
+  const { unreadCount } = useNotifications();
 
   useEffect(() => {
     const timer = setInterval(() => setCurrentTime(new Date()), 60000);

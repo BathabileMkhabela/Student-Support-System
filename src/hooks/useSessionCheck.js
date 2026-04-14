@@ -1,6 +1,3 @@
-import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import api from "../utilities/axiosConfig";
 
 const useSessionCheck = () => {
     /*

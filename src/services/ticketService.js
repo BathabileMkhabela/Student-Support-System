@@ -237,5 +237,6 @@ class TicketService {
   }
 }
 
-export default new TicketService();
+const ticketService = new TicketService();
+export default ticketService;
 export { PRIORITY_TO_INT, INT_TO_PRIORITY, normaliseTicket };

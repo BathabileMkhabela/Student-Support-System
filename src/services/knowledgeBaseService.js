@@ -60,4 +60,5 @@ class KnowledgeBaseService {
   }
 }
 
-export default new KnowledgeBaseService();
+const knowledgeBaseService = new KnowledgeBaseService();
+export default knowledgeBaseService;
