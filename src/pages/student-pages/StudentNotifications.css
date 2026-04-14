@@ -1,0 +1,173 @@
+/* StudentNotifications – Clean Design */
+
+.notifications-container {
+  animation: pageIn 0.35s ease;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.notifications-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.notifications-header h1 {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--tt-white);
+  margin: 0 0 0.2rem 0;
+  letter-spacing: -0.02em;
+}
+
+.notifications-subtitle {
+  color: var(--tt-muted);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.btn-mark-all {
+  padding: 0.55rem 1.25rem;
+  background: transparent;
+  border: 1px solid var(--tt-accent);
+  color: var(--tt-accent);
+  border-radius: 9px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.btn-mark-all:hover:not(:disabled) {
+  background: rgba(252, 163, 17, 0.1);
+  transform: translateY(-1px);
+}
+
+.btn-mark-all:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.notifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.notification-item {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.notification-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(252, 163, 17, 0.2);
+}
+
+.notification-item.unread {
+  background: rgba(252, 163, 17, 0.05);
+  border-left: 3px solid var(--tt-accent);
+}
+
+.notification-indicator {
+  width: 8px;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 2px;
+}
+
+.unread-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--tt-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(252, 163, 17, 0.5);
+}
+
+.notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.3rem;
+}
+
+.notification-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--tt-white);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.notification-time {
+  font-size: 0.72rem;
+  color: var(--tt-muted);
+  white-space: nowrap;
+}
+
+.notification-message {
+  color: var(--tt-light);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin: 0;
+  word-wrap: break-word;
+}
+
+.notifications-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 1rem;
+  color: var(--tt-muted);
+  font-size: 0.9rem;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .notifications-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .btn-mark-all {
+    width: 100%;
+  }
+  
+  .notification-item {
+    padding: 0.85rem 1rem;
+  }
+  
+  .notification-header {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .notification-time {
+    align-self: flex-start;
+  }
+}

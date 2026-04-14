@@ -3,29 +3,29 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@testing-library/dom": "^10.4.0",
-    "@testing-library/jest-dom": "^6.6.3",
-    "@testing-library/react": "^16.1.0",
-    "@testing-library/user-event": "^13.2.1",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
     "aos": "^2.3.4",
-    "axios": "^1.11.0",
-    "bootstrap": "^5.3.7",
+    "axios": "^1.13.6",
+    "bootstrap": "^5.3.8",
     "emailjs-com": "^3.2.0",
     "file-saver": "^2.0.5",
     "jwt-decode": "^4.0.0",
-    "lucide-react": "^0.539.0",
-    "react": "^19.1.1",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.4",
     "react-bootstrap": "^2.10.10",
-    "react-dom": "^19.1.1",
-    "react-icons": "^5.5.0",
+    "react-dom": "^19.2.4",
+    "react-icons": "^5.6.0",
     "react-markdown": "^10.1.0",
-    "react-router-dom": "^7.8.0",
+    "react-router-dom": "^7.13.1",
     "react-scripts": "5.0.1",
     "react-toastify": "^11.0.5",
-    "recharts": "^3.1.2",
+    "recharts": "^3.8.0",
     "remark-gfm": "^4.0.1",
     "sockjs-client": "^1.6.1",
-    "web-vitals": "^2.1.0"
+    "web-vitals": "^5.1.0"
   },
   "scripts": {
     "start": "react-scripts start",
@@ -50,5 +50,6 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  }
+  },
+  "packageManager": "yarn@4.13.0+sha512.5c20ba010c99815433e5c8453112165e673f1c7948d8d2b267f4b5e52097538658388ebc9f9580656d9b75c5cc996f990f611f99304a2197d4c56d21eea370e7"
 }

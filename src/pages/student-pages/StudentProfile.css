@@ -1,0 +1,364 @@
+/* StudentProfile – Clean Design */
+
+.student-profile-container {
+  animation: pageIn 0.35s ease;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.profile-header {
+  margin-bottom: 2rem;
+}
+
+.profile-header h1 {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--tt-white);
+  margin: 0 0 0.35rem 0;
+  letter-spacing: -0.02em;
+}
+
+.profile-header p {
+  color: var(--tt-muted);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.profile-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  transition: var(--transition);
+}
+
+.profile-card:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.profile-card h3 {
+  font-family: 'Sora', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tt-white);
+  margin: 0 0 1.25rem 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+/* Image Card */
+.image-card .profile-image-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.profile-avatar-large {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--tt-accent);
+  box-shadow: 0 0 20px rgba(252, 163, 17, 0.3);
+}
+
+.profile-avatar-large img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-image-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-upload,
+.btn-delete,
+.btn-save,
+.btn-cancel {
+  padding: 0.55rem 1.1rem;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.btn-upload {
+  background: rgba(252, 163, 17, 0.12);
+  color: var(--tt-accent);
+  border: 1px solid rgba(252, 163, 17, 0.3);
+}
+
+.btn-upload:hover:not(:disabled) {
+  background: rgba(252, 163, 17, 0.2);
+}
+
+.btn-delete {
+  background: rgba(244, 67, 54, 0.1);
+  color: #f44336;
+  border: 1px solid rgba(244, 67, 54, 0.3);
+}
+
+.btn-delete:hover:not(:disabled) {
+  background: rgba(244, 67, 54, 0.15);
+}
+
+.btn-save {
+  background: var(--tt-accent);
+  color: var(--tt-dark);
+}
+
+.btn-save:hover:not(:disabled) {
+  background: var(--tt-accent-light);
+  transform: translateY(-1px);
+}
+
+.btn-cancel {
+  background: var(--glass);
+  color: var(--tt-muted);
+  border: 1px solid var(--glass-border);
+}
+
+.btn-cancel:hover:not(:disabled) {
+  color: var(--tt-white);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.image-hint {
+  color: var(--tt-muted);
+  font-size: 0.78rem;
+  margin: 0;
+}
+
+/* Forms */
+.profile-form,
+.password-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  color: var(--tt-light);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.form-group input {
+  padding: 0.65rem 0.9rem;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: var(--tt-white);
+  font-size: 0.875rem;
+  font-family: 'DM Sans', sans-serif;
+  transition: var(--transition);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: rgba(252, 163, 17, 0.4);
+  box-shadow: 0 0 0 3px rgba(252, 163, 17, 0.08);
+}
+
+.form-group input.readonly-field {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--tt-muted);
+  cursor: not-allowed;
+}
+
+.field-hint {
+  color: var(--tt-muted);
+  font-size: 0.7rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+.btn-save-profile,
+.btn-change-password {
+  padding: 0.65rem 1.5rem;
+  background: var(--tt-accent);
+  color: var(--tt-dark);
+  border: none;
+  border-radius: 9px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.btn-save-profile:hover:not(:disabled),
+.btn-change-password:hover:not(:disabled) {
+  background: var(--tt-accent-light);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(252, 163, 17, 0.3);
+}
+
+.btn-save-profile:disabled,
+.btn-change-password:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Student Academic Profile Card */
+.student-profile-card {
+  grid-column: 1 / -1;
+}
+
+.form-group select,
+.form-group textarea {
+  padding: 0.65rem 0.9rem;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: var(--tt-white);
+  font-size: 0.875rem;
+  font-family: 'DM Sans', sans-serif;
+  transition: var(--transition);
+  resize: vertical;
+}
+
+.form-group select option {
+  background: var(--tt-dark, #1a1a2e);
+  color: var(--tt-white);
+}
+
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: rgba(252, 163, 17, 0.4);
+  box-shadow: 0 0 0 3px rgba(252, 163, 17, 0.08);
+}
+
+/* Account Info Card */
+.account-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed var(--glass-border);
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  color: var(--tt-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.info-value {
+  color: var(--tt-white);
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.role-badge {
+  padding: 0.2rem 0.6rem;
+  background: rgba(252, 163, 17, 0.12);
+  border: 1px solid rgba(252, 163, 17, 0.3);
+  border-radius: 20px;
+  color: var(--tt-accent);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+/* Loading */
+.profile-loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 1rem;
+  color: var(--tt-muted);
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .profile-card {
+    padding: 1.25rem;
+  }
+  
+  .profile-image-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .btn-upload,
+  .btn-delete,
+  .btn-save,
+  .btn-cancel {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .form-actions {
+    justify-content: stretch;
+  }
+  
+  .btn-save-profile,
+  .btn-change-password {
+    width: 100%;
+  }
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

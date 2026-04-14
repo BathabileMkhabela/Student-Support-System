@@ -1,0 +1,311 @@
+/* ============================================================
+   Lecturer Timetable  –  Premium dark glassmorphism
+   ============================================================ */
+
+.ltt-container { padding: 0.25rem; }
+.fade-in { animation: lttFadeIn 0.4s ease both; }
+@keyframes lttFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ====== Header ====== */
+.ltt-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.ltt-heading {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fca311;
+  margin: 0;
+}
+.ltt-add-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1.2rem;
+  border-radius: 24px;
+  background: #fca311;
+  color: #14213d;
+  font-weight: 700;
+  font-size: 0.83rem;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.18s, transform 0.18s;
+}
+.ltt-add-btn:hover { opacity: 0.85; transform: translateY(-2px); }
+
+/* ====== Day Tabs ====== */
+.ltt-day-tabs {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.ltt-day-tab {
+  padding: 0.3rem 0.9rem;
+  border-radius: 20px;
+  border: 1px solid rgba(229,229,229,.15);
+  background: rgba(255,255,255,.04);
+  color: rgba(229,229,229,.6);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.ltt-day-tab:hover { border-color: #fca311; color: #fca311; }
+.ltt-day-active { border-color: #fca311 !important; color: #fca311 !important; background: rgba(252,163,17,.12) !important; }
+
+/* ====== Day section ====== */
+.ltt-day-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: rgba(229,229,229,.55);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(229,229,229,.1);
+  margin-bottom: 0.85rem;
+}
+.ltt-empty-day {
+  font-size: 0.82rem;
+  color: rgba(229,229,229,.35);
+  font-style: italic;
+  padding: 0.5rem 0;
+}
+
+/* ====== Cards ====== */
+.ltt-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.85rem;
+}
+.ltt-card {
+  border-radius: 14px;
+  padding: 1rem;
+  border-left: 4px solid transparent;
+  border: 1px solid rgba(229,229,229,.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  background: rgba(255,255,255,.04);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.ltt-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,.4); }
+.ltt-card-primary     { border-left: 3px solid #58a6ff; }
+.ltt-card-warning     { border-left: 3px solid #fca311; }
+.ltt-card-success     { border-left: 3px solid #38d39f; }
+.ltt-card-muted       { border-left: 3px solid rgba(229,229,229,.3); }
+
+.ltt-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ltt-code-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 20px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(229,229,229,.12);
+  color: #e5e5e5;
+}
+.ltt-type-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 20px;
+  background: rgba(0,0,0,.25);
+  color: rgba(229,229,229,.65);
+}
+.ltt-card-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #e5e5e5;
+  margin: 0;
+  line-height: 1.3;
+}
+.ltt-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.76rem;
+  color: rgba(229,229,229,.5);
+}
+.ltt-card-meta span { display: flex; align-items: center; }
+.ltt-card-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(229,229,229,.08);
+}
+.ltt-edit-btn, .ltt-del-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.18s;
+}
+.ltt-edit-btn { background: rgba(88,166,255,.12); color: #58a6ff; border-color: rgba(88,166,255,.2); }
+.ltt-edit-btn:hover { background: rgba(88,166,255,.22); }
+.ltt-del-btn  { background: rgba(248,81,73,.1);  color: #f85149; border-color: rgba(248,81,73,.2); }
+.ltt-del-btn:hover  { background: rgba(248,81,73,.22); }
+
+/* ====== Overlay ====== */
+.ltt-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.7);
+  backdrop-filter: blur(4px);
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: lttFadeIn 0.2s ease;
+}
+.ltt-modal {
+  background: #14213d;
+  border: 1px solid rgba(229,229,229,.15);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 64px rgba(0,0,0,.6);
+}
+.ltt-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 1.4rem;
+  border-bottom: 1px solid rgba(229,229,229,.1);
+}
+.ltt-modal-header h5 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+.ltt-close-btn {
+  background: rgba(255,255,255,.07);
+  border: none;
+  color: #e5e5e5;
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.ltt-close-btn:hover { background: rgba(248,81,73,.2); color: #f85149; }
+
+.ltt-conflict-alert {
+  display: flex;
+  align-items: center;
+  margin: 0.75rem 1.4rem 0;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(248,81,73,.12);
+  border: 1px solid rgba(248,81,73,.25);
+  color: #f85149;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.ltt-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  padding: 1.2rem 1.4rem;
+}
+.ltt-full-col { grid-column: 1 / -1; }
+.ltt-form-group { display: flex; flex-direction: column; gap: 0.3rem; }
+.ltt-label { font-size: 0.78rem; font-weight: 600; color: rgba(229,229,229,.6); }
+.ltt-input {
+  padding: 0.5rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid rgba(229,229,229,.15);
+  background: rgba(255,255,255,.05);
+  color: #e5e5e5;
+  font-size: 0.83rem;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+.ltt-input:focus {
+  border-color: #fca311;
+  box-shadow: 0 0 0 3px rgba(252,163,17,.12);
+}
+.ltt-input option { background: #14213d; }
+
+.ltt-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  padding: 0.9rem 1.4rem;
+  border-top: 1px solid rgba(229,229,229,.08);
+}
+.ltt-cancel-btn {
+  padding: 0.45rem 1.1rem;
+  border-radius: 20px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(229,229,229,.15);
+  color: #e5e5e5;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.ltt-cancel-btn:hover { background: rgba(255,255,255,.12); }
+.ltt-save-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1.2rem;
+  border-radius: 20px;
+  background: #fca311;
+  color: #14213d;
+  font-weight: 700;
+  font-size: 0.82rem;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.18s;
+}
+.ltt-save-btn:disabled { opacity: 0.45; cursor: default; }
+.ltt-save-btn:not(:disabled):hover { opacity: 0.85; }
+
+/* ====== Confirm Delete Modal ====== */
+.ltt-confirm-modal {
+  background: #14213d;
+  border: 1px solid rgba(229,229,229,.15);
+  border-radius: 20px;
+  padding: 2.2rem;
+  max-width: 360px;
+  width: 100%;
+  text-align: center;
+  color: #e5e5e5;
+  box-shadow: 0 24px 64px rgba(0,0,0,.6);
+}
+.ltt-confirm-modal p { color: rgba(229,229,229,.6); font-size: 0.85rem; }
+.ltt-delete-confirm-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1.2rem;
+  border-radius: 20px;
+  background: rgba(248,81,73,.18);
+  border: 1px solid rgba(248,81,73,.3);
+  color: #f85149;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.ltt-delete-confirm-btn:hover { background: rgba(248,81,73,.3); }

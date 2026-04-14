@@ -1,5 +1,4 @@
 import './App.css';
-
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 /*Components*/
@@ -28,14 +27,23 @@ import AdminOverview from './pages/admin-pages/AdminOverview';
 import StudentDashboard from './pages/student-pages/student-dashboard';
 import StudentOverview from "./pages/student-pages/StudentOverview";
 
+import StudentCreateTicket from './pages/student-pages/StudentCreateTicket';
+import StudentMyTickets from './pages/student-pages/StudentMyTickets';
+import StudentTicketDetails from './pages/student-pages/StudentTicketDetails';
+import StudentNotifications from './pages/student-pages/StudentNotifications';
+import StudentKnowledgeBase from './pages/student-pages/StudentKnowledgeBase';
+import StudentProfile from './pages/student-pages/StudentProfile';
+import StudentSettings from './pages/student-pages/StudentSettings';
+
 
 /*LecturerFacingPages */
 import LecturerDashboard from './pages/lecturer-pages/lecturer-dashboard';
 import LecturerOverview from "./pages/lecturer-pages/LecturerOverview";
-
-
-
-import "./App.css";
+import LecturerTickets from "./pages/lecturer-pages/LecturerTickets";
+import LecturerTimetable from "./pages/lecturer-pages/LecturerTimetable";
+import LecturerSettings from "./pages/lecturer-pages/LecturerSettings";
+import LecturerStudents from "./pages/lecturer-pages/LecturerStudents";
+import LecturerAnnouncements from "./pages/lecturer-pages/LecturerAnnouncements";
 
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -45,7 +53,9 @@ import AdminUsers from './pages/admin-pages/AdminUsers';
 
 
 function App() {
+
   return (
+    
     <Router>
       <div> 
       {/* className="custom-grey min-vh-100" */}  
@@ -55,6 +65,7 @@ function App() {
         <Routes>
           
           {/*Components*/}
+          {/* <Route path="/" element={<Navigate to="/lecturer/dashboard" replace />} /> */}
           <Route path='/' element={<Home/>}/>
 
           {/*Security*/}
@@ -101,6 +112,11 @@ function App() {
             
             {/* ✅ Nested Lecturer Routes */}
             <Route index element={<LecturerOverview />} />
+            <Route path="tickets" element={<LecturerTickets />} />
+            <Route path="timetable" element={<LecturerTimetable />} />
+            <Route path="students" element={<LecturerStudents />} />
+            <Route path="announcements" element={<LecturerAnnouncements />} />
+            <Route path="settings" element={<LecturerSettings />} />
             
           </Route>
           
@@ -117,19 +133,25 @@ function App() {
 
           {/* <Route path="/bookings/new" element={<BookingNew />} /> */}
 
-          {/*Student*/}
-          <Route
-              path="/student/dashboard"
-              element={
-                  <ProtectedRoute allowedRoles={["STUDENT"]}>
-                      <StudentDashboard />
-                  </ProtectedRoute>
-              }
-          >
-            
+         {/*Student*/}
+        <Route
+            path="/student/dashboard"
+            element={
+                <ProtectedRoute allowedRoles={["STUDENT"]}>
+                    <StudentDashboard />
+                </ProtectedRoute>
+            }
+        >
             {/* ✅ Nested Student Routes */}
             <Route index element={<StudentOverview />} />
-          </Route>
+            <Route path="create-ticket" element={<StudentCreateTicket />} />
+            <Route path="my-tickets" element={<StudentMyTickets />} />
+            <Route path="my-tickets/:id" element={<StudentTicketDetails />} />
+            <Route path="notifications" element={<StudentNotifications />} />
+            <Route path="knowledge-base" element={<StudentKnowledgeBase />} />
+            <Route path="profile" element={<StudentProfile />} />
+            <Route path="settings" element={<StudentSettings />} />
+        </Route>
 
         </Routes>
       </div>
