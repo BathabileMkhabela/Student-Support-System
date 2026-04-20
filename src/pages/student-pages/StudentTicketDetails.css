@@ -181,7 +181,21 @@
 .tab-content { padding-top: 1rem; }
 
 /* Conversation */
-.comments-section { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.5rem; }
+.conversation-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.comments-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-height: calc(100vh - 420px);
+  min-height: 120px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
 
 .comment {
   display: flex;
@@ -252,12 +266,13 @@
   font-size: 0.875rem;
 }
 
-/* Comment Form */
+/* Comment Form — pinned above message list */
 .comment-form {
   background: var(--glass);
   border: 1px solid var(--glass-border);
   border-radius: 12px;
   padding: 1rem;
+  flex-shrink: 0;
 }
 
 .comment-form textarea {

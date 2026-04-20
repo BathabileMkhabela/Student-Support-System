@@ -24,17 +24,23 @@ const StudentMyTickets = () => {
   }, [loadTickets]);
 
   // Filter & paginate locally
-  const filteredTickets = tickets.filter((ticket) => {
-    if (filters.status !== "all" && ticket.status !== filters.status) return false;
-    if (filters.priority !== "all" && ticket.priority !== filters.priority) return false;
-    if (filters.search) {
-      const q = filters.search.toLowerCase();
-      const subject = (ticket.subject ?? "").toLowerCase();
-      const id = (ticket.ticketNumber ?? ticket.id ?? "").toString().toLowerCase();
-      if (!subject.includes(q) && !id.includes(q)) return false;
-    }
-    return true;
-  });
+  const filteredTickets = tickets
+    .filter((ticket) => {
+      if (filters.status !== "all" && ticket.status !== filters.status) return false;
+      if (filters.priority !== "all" && ticket.priority !== filters.priority) return false;
+      if (filters.search) {
+        const q = filters.search.toLowerCase();
+        const subject = (ticket.subject ?? "").toLowerCase();
+        const id = (ticket.ticketNumber ?? ticket.id ?? "").toString().toLowerCase();
+        if (!subject.includes(q) && !id.includes(q)) return false;
+      }
+      return true;
+    })
+    .sort((a, b) => {
+      const dateA = new Date(a.createdAt ?? a.created_at ?? 0);
+      const dateB = new Date(b.createdAt ?? b.created_at ?? 0);
+      return dateB - dateA;
+    });
 
   const totalPages = Math.ceil(filteredTickets.length / itemsPerPage);
   const paginatedTickets = filteredTickets.slice(

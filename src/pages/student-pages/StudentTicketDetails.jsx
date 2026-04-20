@@ -196,13 +196,35 @@ const StudentTicketDetails = () => {
         {/* Conversation Tab */}
         {activeTab === "conversation" && (
           <div className="conversation-tab">
+            {/* Add Comment — pinned at top */}
+            {ticket.status !== "CLOSED" && (
+              <form onSubmit={handleAddComment} className="comment-form">
+                <textarea
+                  placeholder="Type your reply here..."
+                  value={comment}
+                  onChange={(e) => setComment(e.target.value)}
+                  rows="3"
+                />
+                <div className="form-actions">
+                  <button
+                    type="submit"
+                    className="btn-submit-comment"
+                    disabled={submitting || !comment.trim()}
+                  >
+                    {submitting ? "Sending..." : "Send Reply"}
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {/* Messages — newest first, scrollable */}
             <div className="comments-section">
               {comments.length === 0 && (
                 <p style={{ color: "var(--tt-muted)", fontSize: "0.875rem", padding: "1rem 0" }}>
                   No messages yet. Be the first to add a comment.
                 </p>
               )}
-              {comments.map((c, i) => {
+              {[...comments].reverse().map((c, i) => {
                 const authorName = c.authorName ?? c.author?.name ?? c.author?.username ?? "User";
                 const isInternal = c.internalOnly || c.internal_only || false;
                 const createdAtDate = c.createdAt || c.created_at;
@@ -229,27 +251,6 @@ const StudentTicketDetails = () => {
                 );
               })}
             </div>
-
-            {/* Add Comment */}
-            {ticket.status !== "CLOSED" && (
-              <form onSubmit={handleAddComment} className="comment-form">
-                <textarea
-                  placeholder="Type your reply here..."
-                  value={comment}
-                  onChange={(e) => setComment(e.target.value)}
-                  rows="4"
-                />
-                <div className="form-actions">
-                  <button
-                    type="submit"
-                    className="btn-submit-comment"
-                    disabled={submitting || !comment.trim()}
-                  >
-                    {submitting ? "Sending..." : "Send Reply"}
-                  </button>
-                </div>
-              </form>
-            )}
           </div>
         )}
 

@@ -235,6 +235,17 @@ class TicketService {
       throw this.handleError(error);
     }
   }
+
+  async getAiSuggestion(subject, description) {
+    try {
+      const response = await api.post("/api/ai/tickets/analyze", null, {
+        params: { subject, description: description ?? subject }
+      });
+      return response.data; // TicketAiSuggestionDTO: { suggestedReply, ... }
+    } catch (error) {
+      throw this.handleError(error);
+    }
+  }
 }
 
 export default new TicketService();

@@ -2,11 +2,20 @@ import React, { useState, useRef, useEffect, useCallback } from "react";
 import { toast } from "react-toastify";
 import {
   CheckCircle, Clock, XCircle, Search, MessageSquare,
-  Send, ChevronDown, Filter, X, AlertCircle, Loader,
+  Send, ChevronDown, Filter, X, AlertCircle, Loader, Sparkles,
 } from "lucide-react";
 import ticketService from "../../services/ticketService";
 import accountService from "../../services/accountService";
 import "./LecturerTickets.css";
+
+// Extract only the "Suggested reply" section from the raw AI response
+function parseReply(raw) {
+  if (!raw) return null;
+  // Match text after "3. ...reply..." up until "4." or end of string
+  const m = raw.match(/3\.\s*\*{0,2}[Ss]uggested [Rr]eply\*{0,2}[:\s]*([\s\S]+?)(?=\n\s*4\.|$)/i);
+  if (m) return m[1].trim().replace(/^["'\u201c]|["'\u201d]$/g, "");
+  return null;
+}
 
 // Map backend status enum → UI label
 const API_TO_STATUS = {
@@ -66,6 +75,8 @@ export default function LecturerTickets() {
   const [replyText, setReplyText]       = useState("");
   const [sending, setSending]           = useState(false);
   const [currentUserId, setCurrentUserId] = useState(null);
+  const [suggestion, setSuggestion]       = useState(null);
+  const [loadingSuggestion, setLoadingSuggestion] = useState(false);
   const replyRef                        = useRef(null);
 
   const loadTickets = useCallback(async () => {
@@ -93,13 +104,49 @@ export default function LecturerTickets() {
       .catch(() => {});
   }, [loadTickets]);
 
+  const fetchSuggestion = useCallback(async (ticket, conversationComments) => {
+    setLoadingSuggestion(true);
+    setSuggestion(null);
+    try {
+      const thread = conversationComments.length
+        ? conversationComments
+            .map((c) => `[${c.authorName ?? "User"}]: ${c.message}`)
+            .join("\n")
+        : "No messages yet.";
+
+      const context = [
+        `Subject: ${ticket.subject}`,
+        `Description: ${ticket.description ?? ticket.subject}`,
+        `Status: ${ticket.uiStatus}`,
+        `Priority: ${ticket.uiPriority}`,
+        "",
+        "Conversation so far:",
+        thread,
+        "",
+        "Based on the above, suggest a professional reply from the lecturer.",
+      ].join("\n");
+
+      const dto = await ticketService.getAiSuggestion(ticket.subject, context);
+      const raw = dto?.suggestedReply ?? null;
+      setSuggestion(parseReply(raw) ?? raw);
+    } catch {
+      setSuggestion(null);
+    } finally {
+      setLoadingSuggestion(false);
+    }
+  }, []);
+
   const openModal = async (ticket) => {
     setSelected(ticket);
     setComments([]);
+    setReplyText("");
+    setSuggestion(null);
     setCommentsLoading(true);
+
+    let loadedComments = [];
     try {
-      const data = await ticketService.getComments(ticket.id);
-      setComments(data);
+      loadedComments = await ticketService.getComments(ticket.id);
+      setComments(loadedComments);
     } catch {
       toast.error("Could not load comments.");
     } finally {
@@ -108,6 +155,8 @@ export default function LecturerTickets() {
         if (replyRef.current) replyRef.current.scrollTop = replyRef.current.scrollHeight;
       }, 50);
     }
+
+    fetchSuggestion(ticket, loadedComments);
   };
 
   const updateStatus = async (ticketId, newUiStatus) => {
@@ -131,12 +180,14 @@ export default function LecturerTickets() {
     setSending(true);
     try {
       const comment = await ticketService.addComment(selected.id, replyText.trim());
-      setComments((prev) => [...prev, comment]);
+      const updatedComments = [...comments, comment];
+      setComments(updatedComments);
       setReplyText("");
       toast.success("Reply sent!");
       setTimeout(() => {
         if (replyRef.current) replyRef.current.scrollTop = replyRef.current.scrollHeight;
       }, 50);
+      fetchSuggestion(selected, updatedComments);
     } catch {
       toast.error("Failed to send reply.");
     } finally {
@@ -317,6 +368,31 @@ export default function LecturerTickets() {
             </div>
 
             <div className="lt-reply-bar">
+              {(loadingSuggestion || suggestion) && (
+                <div className="lt-ai-suggestion">
+                  <div className="lt-ai-suggestion-header">
+                    <Sparkles size={12} /> AI Suggested Reply
+                    <button className="lt-ai-dismiss" onClick={() => setSuggestion(null)} aria-label="Dismiss suggestion">
+                      <X size={12} />
+                    </button>
+                  </div>
+                  {loadingSuggestion ? (
+                    <div className="lt-ai-loading">
+                      <Loader size={12} className="spin me-1" />Generating suggestion…
+                    </div>
+                  ) : (
+                    <>
+                      <p className="lt-ai-text">{suggestion}</p>
+                      <button
+                        className="lt-ai-use-btn"
+                        onClick={() => setReplyText(suggestion)}
+                      >
+                        Use this suggestion
+                      </button>
+                    </>
+                  )}
+                </div>
+              )}
               <textarea
                 className="lt-reply-input"
                 rows={3}
