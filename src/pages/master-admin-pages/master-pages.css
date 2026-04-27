@@ -662,3 +662,128 @@
   .mp-page-header { flex-direction: column; }
   .mp-modal { border-radius: 12px; }
 }
+/* Additional styles for better layout */
+
+/* Page container - ensure no horizontal overflow */
+.mp-page {
+  animation: pageIn 0.35s ease;
+  color: #ffffff;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Ensure tables don't overflow on mobile */
+@media (max-width: 992px) {
+  .mp-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .mp-table {
+    min-width: 600px;
+  }
+  
+  .mp-filter-row {
+    flex-wrap: wrap;
+  }
+  
+  .mp-filter-row .mp-search-wrap {
+    min-width: 200px;
+    flex: 1;
+  }
+  
+  .mp-filter-select {
+    flex: 1;
+    min-width: 140px;
+  }
+}
+
+/* Card hover effects */
+.mp-form-card,
+.mp-table-wrap,
+.mp-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mp-form-card:hover,
+.mp-table-wrap:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Better modal positioning on mobile */
+@media (max-width: 768px) {
+  .mp-modal {
+    max-width: 95%;
+    margin: 1rem;
+  }
+  
+  .mp-modal-header h2 {
+    font-size: 0.9rem;
+  }
+  
+  .mp-detail-grid {
+    font-size: 0.8rem;
+  }
+}
+
+/* Loading skeleton animation */
+@keyframes shimmer {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+.mp-skeleton-row {
+  height: 50px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  animation: shimmer 1.5s infinite;
+  margin-bottom: 0.5rem;
+}
+
+/* Alert positioning */
+.mp-alert {
+  margin-bottom: 1.5rem;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Page header responsive */
+@media (max-width: 640px) {
+  .mp-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .mp-page-header .mp-btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .mp-page-title {
+    font-size: 1.2rem;
+  }
+  
+  .mp-page-sub {
+    font-size: 0.75rem;
+  }
+}
+
+/* Empty state icon animation */
+.mp-empty svg {
+  transition: transform 0.3s ease;
+}
+
+.mp-empty:hover svg {
+  transform: scale(1.05);
+}

@@ -1,43 +1,42 @@
-import './App.css';
+import "./App.css";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 /*Components*/
-import Home from './components/Home';
-import ProtectedRoute from './components/ProtectedRoute ';
+import Home from "./components/Home";
+import ProtectedRoute from "./components/ProtectedRoute ";
 
 /*Security */
 import Login from "./security/Login";
 import Register from "./security/Register";
 import ForgotPassword from "./security/ForgotPassword";
 import ResetPassword from "./security/ResetPassword";
-import VerifyMfa from './security/VerifyMfa';
-import Logout from './security/Logout';
-import OAuthSuccess from './security/OAuthSuccess';
-import VerifyUserSuccess from './security/VerifyUserSuccess';
+import VerifyMfa from "./security/VerifyMfa";
+import Logout from "./security/Logout";
+import OAuthSuccess from "./security/OAuthSuccess";
+import VerifyUserSuccess from "./security/VerifyUserSuccess";
 
 /*Errors */
-import UnauthErrorPage from './errors/unauth-access';
-import NotFound from './errors/NotFound';
+import UnauthErrorPage from "./errors/unauth-access";
+import NotFound from "./errors/NotFound";
 
 /*AdminFacingPages */
-import AdminDashboard from './pages/admin-pages/admin-dashboard';
-import AdminOverview from './pages/admin-pages/AdminOverview';
+import AdminDashboard from "./pages/admin-pages/admin-dashboard";
+import AdminOverview from "./pages/admin-pages/AdminOverview";
 
 /*StudentFacingPages */
-import StudentDashboard from './pages/student-pages/student-dashboard';
+import StudentDashboard from "./pages/student-pages/student-dashboard";
 import StudentOverview from "./pages/student-pages/StudentOverview";
 
-import StudentCreateTicket from './pages/student-pages/StudentCreateTicket';
-import StudentMyTickets from './pages/student-pages/StudentMyTickets';
-import StudentTicketDetails from './pages/student-pages/StudentTicketDetails';
-import StudentNotifications from './pages/student-pages/StudentNotifications';
-import StudentKnowledgeBase from './pages/student-pages/StudentKnowledgeBase';
-import StudentProfile from './pages/student-pages/StudentProfile';
-import StudentSettings from './pages/student-pages/StudentSettings';
-
+import StudentCreateTicket from "./pages/student-pages/StudentCreateTicket";
+import StudentMyTickets from "./pages/student-pages/StudentMyTickets";
+import StudentTicketDetails from "./pages/student-pages/StudentTicketDetails";
+import StudentNotifications from "./pages/student-pages/StudentNotifications";
+import StudentKnowledgeBase from "./pages/student-pages/StudentKnowledgeBase";
+import StudentProfile from "./pages/student-pages/StudentProfile";
+import StudentSettings from "./pages/student-pages/StudentSettings";
 
 /*LecturerFacingPages */
-import LecturerDashboard from './pages/lecturer-pages/lecturer-dashboard';
+import LecturerDashboard from "./pages/lecturer-pages/lecturer-dashboard";
 import LecturerOverview from "./pages/lecturer-pages/LecturerOverview";
 import LecturerTickets from "./pages/lecturer-pages/LecturerTickets";
 import LecturerTimetable from "./pages/lecturer-pages/LecturerTimetable";
@@ -46,34 +45,32 @@ import LecturerStudents from "./pages/lecturer-pages/LecturerStudents";
 import LecturerAnnouncements from "./pages/lecturer-pages/LecturerAnnouncements";
 
 /* Master Admin Pages */
-import MasterDashboard from './pages/master-admin-pages/master-dashboard';
-import MasterOverview from './pages/master-admin-pages/master-overview';
-import Departments from './pages/master-admin-pages/departments';
-import AddDepartmentAdmin from './pages/master-admin-pages/add-department-admin';
-import ViewAdmins from './pages/master-admin-pages/view-admins';
+import MasterDashboard from "./pages/master-admin-pages/master-dashboard";
+import MasterOverview from "./pages/master-admin-pages/master-overview";
+import Departments from "./pages/master-admin-pages/departments";
+import AddDepartmentAdmin from "./pages/master-admin-pages/add-department-admin";
+import ViewAdmins from "./pages/master-admin-pages/view-admins";
+import Universities from "./pages/master-admin-pages/universities";
+import Faculties from "./pages/master-admin-pages/faculties";
+import Lecturers from "./pages/master-admin-pages/lecturers";
 
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import AccountSettings from './pages/AccountSettings';
-import AdminUsers from './pages/admin-pages/AdminUsers';
-
-
+import AccountSettings from "./pages/AccountSettings";
+import AdminUsers from "./pages/admin-pages/AdminUsers";
 
 function App() {
-
   return (
-    
     <Router>
-      <div> 
-      {/* className="custom-grey min-vh-100" */}  
+      <div>
+        {/* className="custom-grey min-vh-100" */}
 
         <ToastContainer position="top-right" autoClose={3000} />
 
         <Routes>
-          
           {/*Components*/}
           {/* <Route path="/" element={<Navigate to="/lecturer/dashboard" replace />} /> */}
-          <Route path='/' element={<Home/>}/>
+          <Route path="/" element={<Home />} />
 
           {/*Security*/}
           <Route path="/login" element={<Login />} />
@@ -83,24 +80,25 @@ function App() {
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/verify-mfa" element={<VerifyMfa />} />
           <Route path="/oauth-success" element={<OAuthSuccess />} />
-          <Route path="/user-verification-success" element={<VerifyUserSuccess />} />
+          <Route
+            path="/user-verification-success"
+            element={<VerifyUserSuccess />}
+          />
           <Route path="/account" element={<AccountSettings />} />
 
-          
           {/*Errors*/}
           <Route path="*" element={<NotFound />} />
           <Route path="/unauth-redirect-url" element={<UnauthErrorPage />} />
 
           {/*Admin*/}
           <Route
-              path="/admin/dashboard"
-              element={
-                  <ProtectedRoute allowedRoles={["ADMIN"]}>
-                      <AdminDashboard />
-                  </ProtectedRoute>
-              }
+            path="/admin/dashboard"
+            element={
+              <ProtectedRoute allowedRoles={["ADMIN"]}>
+                <AdminDashboard />
+              </ProtectedRoute>
+            }
           >
-            
             {/* ✅ Nested Admin Routes */}
             <Route index element={<AdminOverview />} />
             {/* <Route path="users" element={<AdminUsers />} /> */}
@@ -109,14 +107,13 @@ function App() {
 
           {/*LECTURER*/}
           <Route
-              path="/lecturer/dashboard"
-              element={
-                  <ProtectedRoute allowedRoles={["LECTURER"]}>
-                      <LecturerDashboard />
-                  </ProtectedRoute>
-              }
+            path="/lecturer/dashboard"
+            element={
+              <ProtectedRoute allowedRoles={["LECTURER"]}>
+                <LecturerDashboard />
+              </ProtectedRoute>
+            }
           >
-            
             {/* ✅ Nested Lecturer Routes */}
             <Route index element={<LecturerOverview />} />
             <Route path="tickets" element={<LecturerTickets />} />
@@ -124,9 +121,8 @@ function App() {
             <Route path="students" element={<LecturerStudents />} />
             <Route path="announcements" element={<LecturerAnnouncements />} />
             <Route path="settings" element={<LecturerSettings />} />
-            
           </Route>
-          
+
           {/* Example of all roles */}
           {/* <Route path="/lecturer" element={
                   <ProtectedRoute allowedRoles={["STUDENT", "ADMIN", "MASTER_ADMIN", "LECTURER"]}>
@@ -134,21 +130,18 @@ function App() {
                   </ProtectedRoute>
               } 
           /> */}
-          
-
-          
 
           {/* <Route path="/bookings/new" element={<BookingNew />} /> */}
 
-         {/*Student*/}
-        <Route
+          {/*Student*/}
+          <Route
             path="/student/dashboard"
             element={
-                <ProtectedRoute allowedRoles={["STUDENT"]}>
-                    <StudentDashboard />
-                </ProtectedRoute>
+              <ProtectedRoute allowedRoles={["STUDENT"]}>
+                <StudentDashboard />
+              </ProtectedRoute>
             }
-        >
+          >
             {/* ✅ Nested Student Routes */}
             <Route index element={<StudentOverview />} />
             <Route path="create-ticket" element={<StudentCreateTicket />} />
@@ -158,23 +151,24 @@ function App() {
             <Route path="knowledge-base" element={<StudentKnowledgeBase />} />
             <Route path="profile" element={<StudentProfile />} />
             <Route path="settings" element={<StudentSettings />} />
-        </Route>
+          </Route>
 
           <Route
-    path="/master-admin/dashboard"
-    element={
-      <ProtectedRoute allowedRoles={["MASTER_ADMIN"]}>
-        <MasterDashboard />
-      </ProtectedRoute>
-    }
-  >
-    <Route index element={<MasterOverview />} />
-    <Route path="departments" element={<Departments />} />
-    <Route path="add-admin" element={<AddDepartmentAdmin />} />
-    <Route path="admins" element={<ViewAdmins />} />
-  </Route>
-
-
+            path="/master-admin/dashboard"
+            element={
+              <ProtectedRoute allowedRoles={["MASTER_ADMIN"]}>
+                <MasterDashboard />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<MasterOverview />} />
+            <Route path="departments" element={<Departments />} />
+            <Route path="add-admin" element={<AddDepartmentAdmin />} />
+            <Route path="admins" element={<ViewAdmins />} />
+            <Route path="universities" element={<Universities />} />
+            <Route path="faculties" element={<Faculties />} />
+            <Route path="lecturers" element={<Lecturers />} />
+          </Route>
         </Routes>
       </div>
     </Router>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import useSessionCheck from "../../hooks/useSessionCheck";
 import MasterNavBar from "../../components/common/master-navbar";
@@ -7,29 +7,17 @@ import "./master-dashboard.css";
 function MasterDashboard() {
   useSessionCheck();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [currentTime, setCurrentTime] = useState(new Date());
-
-  useEffect(() => {
-    const timer = setInterval(() => setCurrentTime(new Date()), 60000);
-    return () => clearInterval(timer);
-  }, []);
 
   const closeMenu = () => setMenuOpen(false);
 
   const navLinks = [
-    { to: "", end: true, icon: "▣", label: "Dashboard" },
+    { to: "", end: true, icon: "▣", label: "Overview" },
+    { to: "universities", icon: "🏛️", label: "Universities" },
+    { to: "faculties", icon: "📚", label: "Faculties" },
     { to: "departments", icon: "◈", label: "Departments" },
-    { to: "add-admin", icon: "＋", label: "Add Admin" },
-    { to: "admins", icon: "≡", label: "All Admins" },
+    { to: "admins", icon: "👥", label: "Department Admins" },
+    { to: "lecturers", icon: "👨‍🏫", label: "Lecturers" },
   ];
-
-  const formatDate = () => {
-    return currentTime.toLocaleDateString("en-US", {
-      weekday: "long",
-      month: "long",
-      day: "numeric",
-    });
-  };
 
   return (
     <>
@@ -44,13 +32,13 @@ function MasterDashboard() {
               <div className="sidebar-user-avatar">MA</div>
               <div className="sidebar-user-info">
                 <h5>Master Admin</h5>
-                <span>Master Administrator</span>
+                <span>System Administrator</span>
               </div>
             </div>
 
             {/* Navigation */}
             <nav className="sidebar-nav">
-              <span className="sidebar-section-label">Main</span>
+              <span className="sidebar-section-label">Organization</span>
               {navLinks.map(({ to, end, icon, label }) => (
                 <NavLink
                   key={to}

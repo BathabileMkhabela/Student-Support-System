@@ -26,10 +26,9 @@
 /* Main Wrapper */
 .master-dashboard-wrapper {
   padding-top: var(--navbar-height);
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
   background: var(--tt-dark);
 }
 
@@ -49,10 +48,9 @@
 .master-dashboard-layout {
   display: flex;
   flex: 1;
-  overflow: hidden;
   position: relative;
   z-index: 1;
-  gap: 0;
+  min-height: calc(100vh - var(--navbar-height));
 }
 
 /* ================================
@@ -61,15 +59,31 @@
 .master-sidebar {
   width: var(--sidebar-width);
   flex-shrink: 0;
-  height: 100%;
-  overflow: hidden;
-  background: rgba(9, 20, 35, 0.8);
+  background: rgba(9, 20, 35, 0.95);
   backdrop-filter: blur(20px);
   border-right: 1px solid var(--glass-border);
   display: flex;
   flex-direction: column;
   padding: 1.25rem 0.75rem;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: sticky;
+  top: var(--navbar-height);
+  height: calc(100vh - var(--navbar-height));
+  overflow-y: auto;
+  z-index: 40;
+}
+
+/* Custom scrollbar for sidebar */
+.master-sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.master-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.master-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(252, 163, 17, 0.3);
+  border-radius: 4px;
 }
 
 /* User Card */
@@ -95,6 +109,7 @@
   font-size: 1rem;
   font-weight: 700;
   flex-shrink: 0;
+  color: var(--tt-white);
 }
 
 .sidebar-user-info h5 {
@@ -117,7 +132,6 @@
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  overflow: hidden;
 }
 
 .sidebar-section-label {
@@ -175,7 +189,7 @@
 
 .link-icon {
   font-size: 1rem;
-  min-width: 20px;
+  min-width: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -210,9 +224,9 @@
   flex: 1;
   min-width: 0;
   overflow-y: auto;
-  overflow-x: hidden;
   padding: 1.75rem 2rem;
   scroll-behavior: smooth;
+  background: transparent;
 }
 
 /* Custom scrollbar on content only */
@@ -234,50 +248,52 @@
 }
 
 /* ================================
-   MOBILE BURGER
+   MOBILE BURGER BUTTON
 ================================ */
 .burger-btn {
   display: none;
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: 10px;
-  padding: 0.5rem;
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 48px;
+  height: 48px;
+  background: var(--tt-accent);
+  border: none;
+  border-radius: 50%;
   cursor: pointer;
   transition: var(--transition);
   flex-direction: column;
-  gap: 4px;
-  width: 38px;
-  height: 38px;
+  gap: 5px;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  position: fixed;
-  bottom: 1rem;
-  right: 1rem;
-  z-index: 80;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(252, 163, 17, 0.4);
 }
 
 .burger-btn span {
-  width: 16px;
+  width: 20px;
   height: 2px;
-  background: var(--tt-light);
+  background: var(--tt-dark);
   border-radius: 2px;
   transition: var(--transition);
   display: block;
 }
 
 .burger-btn:hover {
-  border-color: var(--tt-accent);
+  transform: scale(1.05);
+  background: var(--tt-accent-light);
 }
 
 .burger-btn.active span:nth-child(1) {
-  transform: translateY(6px) rotate(45deg);
+  transform: translateY(7px) rotate(45deg);
 }
+
 .burger-btn.active span:nth-child(2) {
   opacity: 0;
 }
+
 .burger-btn.active span:nth-child(3) {
-  transform: translateY(-6px) rotate(-45deg);
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 /* Mobile overlay */
@@ -285,9 +301,9 @@
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.65);
+  background: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(4px);
-  z-index: 50;
+  z-index: 45;
 }
 
 /* ================================
@@ -298,9 +314,11 @@
     position: fixed;
     top: var(--navbar-height);
     left: 0;
+    width: 260px;
     height: calc(100vh - var(--navbar-height));
-    z-index: 60;
-    transform: translateX(-110%);
+    z-index: 50;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     border-right: none;
     border-radius: 0 20px 20px 0;
     background: rgba(9, 20, 35, 0.98);
@@ -321,12 +339,17 @@
 
   .master-dashboard-content {
     padding: 1rem 1rem;
+    width: 100%;
   }
 }
 
 @media (min-width: 993px) {
   .burger-btn {
     display: none;
+  }
+  
+  .sidebar-overlay {
+    display: none !important;
   }
 }
 
@@ -336,9 +359,13 @@
   }
   
   .burger-btn {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     bottom: 1rem;
     right: 1rem;
+  }
+  
+  .burger-btn span {
+    width: 18px;
   }
 }
