@@ -45,6 +45,13 @@ import LecturerSettings from "./pages/lecturer-pages/LecturerSettings";
 import LecturerStudents from "./pages/lecturer-pages/LecturerStudents";
 import LecturerAnnouncements from "./pages/lecturer-pages/LecturerAnnouncements";
 
+/* Master Admin Pages */
+import MasterDashboard from './pages/master-admin-pages/master-dashboard';
+import MasterOverview from './pages/master-admin-pages/master-overview';
+import Departments from './pages/master-admin-pages/departments';
+import AddDepartmentAdmin from './pages/master-admin-pages/add-department-admin';
+import ViewAdmins from './pages/master-admin-pages/view-admins';
+
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import AccountSettings from './pages/AccountSettings';
@@ -152,6 +159,21 @@ function App() {
             <Route path="profile" element={<StudentProfile />} />
             <Route path="settings" element={<StudentSettings />} />
         </Route>
+
+          <Route
+    path="/master-admin/dashboard"
+    element={
+      <ProtectedRoute allowedRoles={["MASTER_ADMIN"]}>
+        <MasterDashboard />
+      </ProtectedRoute>
+    }
+  >
+    <Route index element={<MasterOverview />} />
+    <Route path="departments" element={<Departments />} />
+    <Route path="add-admin" element={<AddDepartmentAdmin />} />
+    <Route path="admins" element={<ViewAdmins />} />
+  </Route>
+
 
         </Routes>
       </div>
