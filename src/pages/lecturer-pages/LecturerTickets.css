@@ -231,26 +231,25 @@
 .lt-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,.7);
-  backdrop-filter: blur(4px);
+  background: rgba(0,0,0,.72);
+  backdrop-filter: blur(6px);
   z-index: 1050;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   padding: 1rem;
   animation: ltFadeIn 0.2s ease;
 }
 .lt-modal {
   background: #14213d;
-  border: 1px solid rgba(229,229,229,.15);
+  border: 1px solid rgba(229,229,229,.14);
   border-radius: 20px;
   width: 100%;
-  max-width: 700px;
-  max-height: 90vh;
+  max-width: 680px;
+  height: min(620px, calc(100vh - 2rem));
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 24px 64px rgba(0,0,0,.6);
+  box-shadow: 0 32px 80px rgba(0,0,0,.7);
 }
 .lt-modal-header {
   display: flex;
@@ -310,6 +309,7 @@
 /* ====== Messages ====== */
 .lt-messages {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 1rem 1.4rem;
   display: flex;
@@ -361,6 +361,7 @@
 
 /* ====== Reply bar ====== */
 .lt-reply-bar {
+  flex-shrink: 0;
   border-top: 1px solid rgba(229,229,229,.1);
   padding: 0.9rem 1.4rem;
 }
@@ -403,3 +404,134 @@
 }
 .lt-reply-btn:disabled { opacity: 0.45; cursor: default; transform: none; }
 .lt-reply-btn:not(:disabled):hover { opacity: 0.85; transform: translateY(-1px); }
+
+/* ====== AI Suggestion ====== */
+.lt-ai-suggestion {
+  background: rgba(252,163,17,.07);
+  border: 1px solid rgba(252,163,17,.22);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 0.75rem;
+}
+.lt-ai-suggestion-header {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fca311;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.45rem;
+}
+.lt-ai-dismiss {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: rgba(229,229,229,.4);
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+}
+.lt-ai-dismiss:hover { color: #f85149; }
+.lt-ai-text {
+  font-size: 0.82rem;
+  color: rgba(229,229,229,.82);
+  margin: 0 0 0.55rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  max-height: 80px;
+  overflow-y: auto;
+}
+.lt-ai-use-btn {
+  font-size: 0.74rem;
+  padding: 0.28rem 0.8rem;
+  border-radius: 16px;
+  border: 1px solid rgba(252,163,17,.4);
+  background: transparent;
+  color: #fca311;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.lt-ai-use-btn:hover { background: rgba(252,163,17,.14); }
+.lt-ai-loading {
+  display: flex;
+  align-items: center;
+  font-size: 0.79rem;
+  color: rgba(229,229,229,.4);
+  font-style: italic;
+}
+
+/* ============================================================
+   Responsive breakpoints
+   ============================================================ */
+
+/* TV / large displays (≥ 1920px) */
+@media (min-width: 1920px) {
+  .lt-modal {
+    max-width: 860px;
+    height: min(720px, calc(100vh - 4rem));
+  }
+  .lt-modal-header  { padding: 1.5rem 1.8rem; }
+  .lt-modal-title   { font-size: 1.15rem; }
+  .lt-status-bar    { padding: 0.9rem 1.8rem; }
+  .lt-messages      { padding: 1.2rem 1.8rem; gap: 1rem; }
+  .lt-reply-bar     { padding: 1.1rem 1.8rem; }
+  .lt-reply-input   { font-size: 0.9rem; }
+  .lt-msg-text      { font-size: 0.9rem; }
+  .lt-ai-text       { font-size: 0.88rem; max-height: 100px; }
+}
+
+/* Tablet (≤ 1024px) */
+@media (max-width: 1024px) {
+  .lt-modal {
+    max-width: 96vw;
+    height: min(580px, calc(100vh - 2rem));
+  }
+  .lt-modal-header  { padding: 1rem 1.1rem; }
+  .lt-status-bar    { padding: 0.6rem 1.1rem; }
+  .lt-messages      { padding: 0.9rem 1.1rem; }
+  .lt-reply-bar     { padding: 0.75rem 1.1rem; }
+  .lt-msg-body      { max-width: 80%; }
+
+  /* Stack table on smaller screens */
+  .lt-table th:nth-child(6),
+  .lt-table td:nth-child(6) { display: none; }
+}
+
+/* Mobile (≤ 640px) */
+@media (max-width: 640px) {
+  .lt-modal-overlay { padding: 0; align-items: flex-end; }
+  .lt-modal {
+    max-width: 100%;
+    width: 100%;
+    height: min(92vh, 620px);
+    border-radius: 20px 20px 0 0;
+    border-bottom: none;
+  }
+  .lt-modal-header {
+    padding: 0.9rem 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .lt-modal-title  { font-size: 0.9rem; }
+  .lt-status-bar   { padding: 0.5rem 1rem; gap: 0.35rem; }
+  .lt-status-btn   { padding: 0.22rem 0.65rem; font-size: 0.72rem; }
+  .lt-messages     { padding: 0.75rem 0.85rem; }
+  .lt-reply-bar    { padding: 0.65rem 0.85rem; }
+  .lt-reply-input  { font-size: 0.8rem; }
+  .lt-reply-btn    { padding: 0.4rem 0.9rem; font-size: 0.78rem; }
+  .lt-msg-body     { max-width: 88%; }
+  .lt-msg-text     { font-size: 0.79rem; }
+  .lt-ai-text      { font-size: 0.78rem; }
+
+  /* Simplify ticket table */
+  .lt-table th:nth-child(4),
+  .lt-table td:nth-child(4),
+  .lt-table th:nth-child(6),
+  .lt-table td:nth-child(6) { display: none; }
+  .lt-heading      { font-size: 1.1rem; }
+  .lt-search-input { width: 180px; }
+}
