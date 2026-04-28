@@ -107,10 +107,16 @@ export default function ViewAdmins() {
     setEditSubmitting(true);
     setEditError("");
     try {
-      await api.put(`/api/master/admins/${editAdmin.id}`, editForm);
-      setAdmins(prev => prev.map(a => a.id === editAdmin.id ? { ...a, ...editForm } : a));
+      const payload = {
+        ...editForm,
+        departmentId: editForm.departmentId !== "" && editForm.departmentId != null
+          ? Number(editForm.departmentId)
+          : null,
+      };
+      await api.put(`/api/master/admins/${editAdmin.id}`, payload);
       flash(`Admin "${editAdmin.username}" updated.`);
       setEditAdmin(null);
+      fetchAll();
     } catch (err) {
       setEditError(err?.response?.data || "Update failed.");
     } finally {

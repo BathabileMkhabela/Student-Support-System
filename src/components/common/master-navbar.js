@@ -97,7 +97,7 @@ function MasterNavBar() {
     <nav className="master-topnav">
       <div className="nav-left">
         {/* Logo - matches student dashboard */}
-        <NavLink to="/master-admin/dashboard" className="nav-logo">
+        <NavLink to="/" className="nav-logo">
           <img
             src="/logo/SSHD_logo.png"
             alt="Smart Student Help Desk"

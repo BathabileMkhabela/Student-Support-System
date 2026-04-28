@@ -4,6 +4,21 @@ import LoadingSpinner from '../../components/common/LoadingSpinner';
 import api from '../../utilities/axiosConfig';
 import './StudentProfile.css';
 
+const useFacultyDepartments = () => {
+  const [faculties, setFaculties] = useState([]);
+  const [departments, setDepartments] = useState([]);
+  useEffect(() => {
+    api.get('/api/institutions/faculties').then(r => setFaculties(r.data || [])).catch(() => {});
+    api.get('/api/institutions/departments').then(r => setDepartments(r.data || [])).catch(() => {});
+  }, []);
+  const deptsForFaculty = (facultyName) => {
+    const fac = faculties.find(f => f.name === facultyName);
+    if (!fac) return departments;
+    return departments.filter(d => d.facultyId === fac.id);
+  };
+  return { faculties, departments, deptsForFaculty };
+};
+
 const StudentProfile = () => {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -23,10 +38,13 @@ const StudentProfile = () => {
     hasProfileImage: false
   });
 
+  const { faculties, deptsForFaculty } = useFacultyDepartments();
+
   // Student academic profile state
   const [studentProfile, setStudentProfile] = useState({
     studentNumber: '',
     faculty: '',
+    department: '',
     qualification: '',
     yearOfStudy: '',
     campus: '',
@@ -72,6 +90,7 @@ const StudentProfile = () => {
         setStudentProfile({
           studentNumber: p.studentNumber || '',
           faculty: p.faculty || '',
+          department: p.department || '',
           qualification: p.qualification || '',
           yearOfStudy: p.yearOfStudy || '',
           campus: p.campus || '',
@@ -105,7 +124,8 @@ const StudentProfile = () => {
     const { name, value } = e.target;
     setStudentProfile(prev => ({
       ...prev,
-      [name]: value
+      [name]: value,
+      ...(name === 'faculty' ? { department: '' } : {})
     }));
   };
 
@@ -551,14 +571,37 @@ const StudentProfile = () => {
             <div className="form-row">
               <div className="form-group">
                 <label>Faculty</label>
-                <input
-                  type="text"
+                <select
                   name="faculty"
                   value={studentProfile.faculty}
                   onChange={handleStudentProfileChange}
-                  placeholder="e.g., Science & Technology"
-                />
+                >
+                  <option value="">— Select faculty —</option>
+                  {faculties.map(f => (
+                    <option key={f.id} value={f.name}>{f.name}</option>
+                  ))}
+                </select>
               </div>
+              <div className="form-group">
+                <label>Department</label>
+                <select
+                  name="department"
+                  value={studentProfile.department}
+                  onChange={handleStudentProfileChange}
+                  disabled={!studentProfile.faculty}
+                >
+                  <option value="">— Select department —</option>
+                  {deptsForFaculty(studentProfile.faculty).map(d => (
+                    <option key={d.id} value={d.name}>{d.name}</option>
+                  ))}
+                </select>
+                {!studentProfile.faculty && (
+                  <small className="field-hint">Select a faculty first</small>
+                )}
+              </div>
+            </div>
+
+            <div className="form-row">
               <div className="form-group">
                 <label>Qualification</label>
                 <input

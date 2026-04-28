@@ -138,13 +138,16 @@
   background: rgba(10, 14, 26, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
   box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+  -webkit-overflow-scrolling: touch;
 }
 
 /* ── Table ── */
 .mp-table {
   width: 100%;
+  min-width: 680px;
   border-collapse: collapse;
   font-size: 0.87rem;
 }

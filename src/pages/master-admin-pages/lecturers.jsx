@@ -474,12 +474,12 @@ export default function Lecturers() {
                   <select
                     multiple
                     className="mp-input mp-select"
-                    value={form.departmentIds}
+                    value={form.departmentIds.map(String)}
                     onChange={handleDepartmentChange}
                     style={{ minHeight: "100px" }}
                   >
                     {departments.map((d) => (
-                      <option key={d.id} value={d.id}>
+                      <option key={d.id} value={String(d.id)}>
                         {d.name} ({d.code})
                       </option>
                     ))}

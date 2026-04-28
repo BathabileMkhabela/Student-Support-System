@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import useSessionCheck from "../../hooks/useSessionCheck";
 import MasterNavBar from "../../components/common/master-navbar";

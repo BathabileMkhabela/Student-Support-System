@@ -317,25 +317,25 @@ export default function LecturerSettings() {
                 </div>
 
                 <div className="ls-form-group">
-                  <label className="ls-label">Department</label>
-                  <input
-                    type="text"
-                    className="ls-input"
-                    value={academic.department}
-                    placeholder="e.g. Computer Science"
-                    onChange={(e) => setAcademic({ ...academic, department: e.target.value })}
-                  />
-                </div>
-
-                <div className="ls-form-group">
                   <label className="ls-label">Faculty</label>
                   <input
                     type="text"
-                    className="ls-input"
-                    value={academic.faculty}
-                    placeholder="e.g. Faculty of Engineering"
-                    onChange={(e) => setAcademic({ ...academic, faculty: e.target.value })}
+                    className="ls-input ls-disabled"
+                    value={academic.faculty || "—"}
+                    disabled
                   />
+                  <span className="ls-hint">Assigned by administrator.</span>
+                </div>
+
+                <div className="ls-form-group">
+                  <label className="ls-label">Department</label>
+                  <input
+                    type="text"
+                    className="ls-input ls-disabled"
+                    value={academic.department || "—"}
+                    disabled
+                  />
+                  <span className="ls-hint">Assigned by administrator.</span>
                 </div>
 
                 <div className="ls-form-group">
