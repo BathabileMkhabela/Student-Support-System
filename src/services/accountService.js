@@ -71,6 +71,42 @@ class AccountService {
     }
   }
 
+  // Get the current admin's department assignment (AdminMeta via AdminController)
+  async getAdminMeta() {
+    try {
+      const response = await api.get("/api/admin/me");
+      return response.data;
+    } catch (error) {
+      if (error.response?.status === 404) return null;
+      throw this.handleError(error);
+    }
+  }
+
+  // Get staff profile (ADMIN role — returns the StaffProfileDTO inside ProfileResponseDTO.profile)
+  async getStaffProfile() {
+    try {
+      const response = await api.get("/api/v1/users/me");
+      return response.data?.profile ?? null;
+    } catch (error) {
+      if (error.response?.status === 404) return null;
+      throw this.handleError(error);
+    }
+  }
+
+  // Create or update staff profile
+  async saveStaffProfile(data, hasProfile) {
+    try {
+      if (hasProfile) {
+        await api.put("/api/v1/users/staff", data);
+      } else {
+        await api.post("/api/v1/users/staff", data);
+      }
+      return true;
+    } catch (error) {
+      throw this.handleError(error);
+    }
+  }
+
   // Delete profile image
   async deleteProfileImage() {
     try {

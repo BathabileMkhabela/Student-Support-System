@@ -170,7 +170,12 @@ class TicketService {
   }
 
   async closeTicket(id) {
-    return this.updateTicket(id, { status: "CLOSED" });
+    try {
+      await api.post(`/api/tickets/${id}/close`);
+      return true;
+    } catch (error) {
+      throw this.handleError(error);
+    }
   }
 
   async addComment(ticketId, message, isInternal = false) {
@@ -238,8 +243,9 @@ class TicketService {
 
   async getAiSuggestion(subject, description) {
     try {
-      const response = await api.post("/api/ai/tickets/analyze", null, {
-        params: { subject, description: description ?? subject }
+      const response = await api.post("/api/ai/tickets/analyze", {
+        subject,
+        description: description ?? subject,
       });
       return response.data; // TicketAiSuggestionDTO: { suggestedReply, ... }
     } catch (error) {

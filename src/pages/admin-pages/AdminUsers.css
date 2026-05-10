@@ -1,0 +1,27 @@
+/* AdminUsers — au- prefix */
+
+.au-scroll {
+  overflow-x: scroll;           /* always show the horizontal track */
+  padding-bottom: 4px;
+  scrollbar-width: thin;        /* Firefox */
+  scrollbar-color: rgba(0,0,0,.35) rgba(0,0,0,.08); /* Firefox thumb / track */
+}
+
+/* Always-visible scrollbar (Chromium/Safari) */
+.au-scroll::-webkit-scrollbar          { height: 8px; }
+.au-scroll::-webkit-scrollbar-track    { background: rgba(0,0,0,.08); border-radius: 4px; }
+.au-scroll::-webkit-scrollbar-thumb    { background: rgba(0,0,0,.35); border-radius: 4px; }
+.au-scroll::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,.55); }
+
+/* Natural column widths — never squash to fill container */
+.au-table {
+  width: 100% !important;  /* fill the card */
+  min-width: 750px;        /* scroll kicks in below this width */
+}
+
+/* Prevent cell content from wrapping so columns stay tidy */
+.au-table th,
+.au-table td {
+  white-space: nowrap;
+  vertical-align: middle;
+}

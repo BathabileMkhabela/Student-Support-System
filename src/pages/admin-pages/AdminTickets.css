@@ -1,0 +1,132 @@
+/* Admin Tickets — admin-specific overrides on top of LecturerTickets.css */
+
+/* ── Horizontal scroll ──────────────────────────────────────────────────── */
+.lt-table {
+  width: 100% !important;   /* fill container */
+  min-width: 1100px;        /* scroll kicks in below this width */
+}
+
+/* Force the scroll track to always be visible (not just on hover/overflow) */
+.lt-table-card .table-responsive {
+  overflow-x: scroll;
+  scrollbar-width: thin;                                         /* Firefox */
+  scrollbar-color: rgba(252,163,17,.6) rgba(255,255,255,.07);   /* Firefox thumb / track */
+}
+
+/* Always-visible amber scrollbar (Chromium/Safari) */
+.lt-table-card .table-responsive::-webkit-scrollbar          { height: 8px; }
+.lt-table-card .table-responsive::-webkit-scrollbar-track    { background: rgba(255,255,255,.07); border-radius: 4px; }
+.lt-table-card .table-responsive::-webkit-scrollbar-thumb    { background: rgba(252,163,17,.6);  border-radius: 4px; }
+.lt-table-card .table-responsive::-webkit-scrollbar-thumb:hover { background: #fca311; }
+
+/* Prevent cell content wrapping so columns stay tidy */
+.lt-table tbody td { white-space: nowrap; }
+
+/* Assigned column */
+.at-assigned-cell {
+  font-size: 0.78rem;
+  color: rgba(229,229,229,.65);
+  white-space: nowrap;
+}
+
+/* Admin bar in modal: status buttons left, assign select right */
+.at-admin-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.at-status-group { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+/* Assign group */
+.at-assign-group {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.at-assign-icon { color: #fca311; flex-shrink: 0; }
+.at-assign-select {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(229,229,229,.18);
+  border-radius: 20px;
+  color: #e5e5e5;
+  font-size: 0.78rem;
+  padding: 0.28rem 0.75rem;
+  outline: none;
+  cursor: pointer;
+  transition: border 0.18s;
+  max-width: 200px;
+}
+.at-assign-select:focus { border-color: #fca311; }
+.at-assign-select option { background: #14213d; color: #e5e5e5; }
+
+/* ── Person filter row ── */
+.at-person-filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.at-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(229,229,229,.12);
+  border-radius: 20px;
+  padding: 0.22rem 0.75rem;
+}
+.at-filter-icon { color: rgba(229,229,229,.45); flex-shrink: 0; }
+.at-filter-select {
+  background: transparent;
+  border: none;
+  color: #e5e5e5;
+  font-size: 0.78rem;
+  outline: none;
+  cursor: pointer;
+  min-width: 120px;
+}
+.at-filter-select option { background: #14213d; color: #e5e5e5; }
+
+/* "My Tickets" quick chip */
+.at-me-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.8rem;
+  border-radius: 20px;
+  border: 1px solid rgba(252,163,17,.3);
+  background: rgba(252,163,17,.08);
+  color: rgba(229,229,229,.7);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.at-me-chip:hover { background: rgba(252,163,17,.16); color: #fca311; }
+.at-me-chip-active {
+  background: rgba(252,163,17,.2) !important;
+  border-color: #fca311 !important;
+  color: #fca311 !important;
+}
+
+/* "Clear all" button */
+.at-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  padding: 0.22rem 0.65rem;
+  border-radius: 20px;
+  border: 1px solid rgba(229,229,229,.15);
+  background: transparent;
+  color: rgba(229,229,229,.45);
+  font-size: 0.73rem;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.at-clear-btn:hover { color: #f85149; border-color: rgba(248,81,73,.35); }
+
+/* Spin utility */
+.spin { animation: atSpin 1s linear infinite; }
+@keyframes atSpin { to { transform: rotate(360deg); } }

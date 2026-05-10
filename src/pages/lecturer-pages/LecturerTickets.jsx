@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from "react";
+﻿import React, { useState, useRef, useEffect, useCallback } from "react";
 import { toast } from "react-toastify";
 import {
   CheckCircle, Clock, XCircle, Search, MessageSquare,
@@ -6,15 +6,28 @@ import {
 } from "lucide-react";
 import ticketService from "../../services/ticketService";
 import accountService from "../../services/accountService";
+import { useTicketSocket } from "../../hooks/useTicketSocket";
 import "./LecturerTickets.css";
 
-// Extract only the "Suggested reply" section from the raw AI response
+// Strip **bold** / *italic* markdown markers from a string
+function stripMd(text) {
+  return text.replace(/\*{1,3}([^*\n]+)\*{1,3}/g, "$1").trim();
+}
+
+// Extract only the reply text from the raw AI response
 function parseReply(raw) {
   if (!raw) return null;
-  // Match text after "3. ...reply..." up until "4." or end of string
-  const m = raw.match(/3\.\s*\*{0,2}[Ss]uggested [Rr]eply\*{0,2}[:\s]*([\s\S]+?)(?=\n\s*4\.|$)/i);
-  if (m) return m[1].trim().replace(/^["'\u201c]|["'\u201d]$/g, "");
-  return null;
+
+  // Numbered format: "3. Suggested Reply: ..."
+  let m = raw.match(/3\.\s*\*{0,2}[Ss]uggested\s+[Rr]eply\*{0,2}[:\s]*([\s\S]+?)(?=\n\s*4\.|$)/i);
+  if (m) return m[1].trim();
+
+  // Bold-header format: "**Suggested Reply:**\n<content>\n\n**Next Section:**"
+  m = raw.match(/\*{1,2}Suggested\s+Reply\*{0,2}:?\*{0,2}\s*\n([\s\S]+?)(?=\n\n?\*{1,2}\w[^*\n]*\*{0,2}:|\s*$)/i);
+  if (m) return m[1].trim();
+
+  // Last resort: strip all **bold** markers from the whole response
+  return stripMd(raw);
 }
 
 // Map backend status enum → UI label
@@ -78,6 +91,18 @@ export default function LecturerTickets() {
   const [suggestion, setSuggestion]       = useState(null);
   const [loadingSuggestion, setLoadingSuggestion] = useState(false);
   const replyRef                        = useRef(null);
+
+  // Push incoming WebSocket comments into the open modal (deduplicated by id)
+  const handleIncomingComment = useCallback((incoming) => {
+    setComments((prev) =>
+      prev.some((c) => c.id === incoming.id) ? prev : [...prev, incoming]
+    );
+    setTimeout(() => {
+      if (replyRef.current) replyRef.current.scrollTop = replyRef.current.scrollHeight;
+    }, 50);
+  }, []);
+
+  useTicketSocket(selected?.id, handleIncomingComment);
 
   const loadTickets = useCallback(async () => {
     try {

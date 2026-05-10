@@ -113,7 +113,24 @@ export function useTickets() {
     }
   }, [handleSessionExpiry]);
 
-  const closeTicket = useCallback((id) => updateTicket(id, { status: "CLOSED" }), [updateTicket]);
+  const closeTicket = useCallback(async (id) => {
+    setLoading(true);
+    setError(null);
+    try {
+      await ticketService.closeTicket(id);
+      setTickets((prev) => prev.map((t) => (t.id === id ? { ...t, status: "CLOSED" } : t)));
+      return true;
+    } catch (err) {
+      if (err === "SESSION_EXPIRED") {
+        handleSessionExpiry();
+        return null;
+      }
+      setError(typeof err === "string" ? err : "Failed to close ticket.");
+      return null;
+    } finally {
+      setLoading(false);
+    }
+  }, [handleSessionExpiry]);
 
   const addComment = useCallback(async (ticketId, message, isInternal = false) => {
     setLoading(true);

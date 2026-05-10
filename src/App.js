@@ -22,6 +22,8 @@ import NotFound from "./errors/NotFound";
 /*AdminFacingPages */
 import AdminDashboard from "./pages/admin-pages/admin-dashboard";
 import AdminOverview from "./pages/admin-pages/AdminOverview";
+import AdminTickets from "./pages/admin-pages/AdminTickets";
+import AdminSettings from "./pages/admin-pages/AdminSettings";
 
 /*StudentFacingPages */
 import StudentDashboard from "./pages/student-pages/student-dashboard";
@@ -101,8 +103,9 @@ function App() {
           >
             {/* ✅ Nested Admin Routes */}
             <Route index element={<AdminOverview />} />
-            {/* <Route path="users" element={<AdminUsers />} /> */}
+            <Route path="tickets" element={<AdminTickets />} />
             <Route path="users" element={<AdminUsers />} />
+            <Route path="settings" element={<AdminSettings />} />
           </Route>
 
           {/*LECTURER*/}

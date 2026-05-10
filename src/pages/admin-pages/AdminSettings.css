@@ -1,0 +1,201 @@
+/* ============================================================
+   Admin Settings  –  as- prefix
+   ============================================================ */
+
+.as-container { padding: 0.25rem; }
+.fade-in { animation: asFadeIn 0.4s ease both; }
+@keyframes asFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ====== Header ====== */
+.as-header-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.1rem; flex-wrap: wrap; gap: 0.5rem;
+}
+.as-heading { font-size: 1.35rem; font-weight: 700; color: #fca311; margin: 0; }
+.as-saved-badge {
+  display: inline-flex; align-items: center;
+  padding: 0.3rem 0.85rem; border-radius: 20px;
+  background: rgba(56,211,159,.18); color: #38d39f;
+  border: 1px solid rgba(56,211,159,.25);
+  font-size: 0.78rem; font-weight: 700;
+  animation: asFadeIn 0.3s ease;
+}
+
+/* ====== Layout ====== */
+.as-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1rem;
+}
+@media (max-width: 768px) { .as-layout { grid-template-columns: 1fr; } }
+
+/* ====== Nav ====== */
+.as-nav { display: flex; flex-direction: column; gap: 0.35rem; }
+.as-nav-btn {
+  display: flex; align-items: center;
+  padding: 0.65rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(229,229,229,.65);
+  font-size: 0.83rem; font-weight: 500;
+  cursor: pointer; text-align: left;
+  transition: all 0.18s;
+}
+.as-nav-btn:hover { background: rgba(255,255,255,.05); color: #e5e5e5; }
+.as-nav-active {
+  background: rgba(252,163,17,.14) !important;
+  border-color: rgba(252,163,17,.25) !important;
+  color: #fca311 !important;
+  font-weight: 700;
+}
+
+/* ====== Content Card ====== */
+.as-content {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(229,229,229,.12);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.as-section { padding: 1.4rem; }
+.as-section-title { font-size: 1rem; font-weight: 700; color: #e5e5e5; margin-bottom: 1.2rem; }
+
+/* ====== Avatar ====== */
+.as-avatar-row {
+  display: flex; align-items: center; gap: 1.2rem;
+  margin-bottom: 1.4rem;
+}
+.as-avatar-wrap { position: relative; width: 72px; height: 72px; flex-shrink: 0; }
+.as-avatar-img {
+  width: 72px; height: 72px; border-radius: 50%;
+  object-fit: cover; border: 2px solid #fca311;
+}
+.as-avatar-initials {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: linear-gradient(135deg, #fca311, #e08c00);
+  color: #14213d; font-weight: 800; font-size: 1.4rem;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid rgba(252,163,17,.4);
+}
+.as-avatar-cam {
+  position: absolute; bottom: 2px; right: 2px;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: #fca311; color: #14213d; border: none;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: transform 0.18s;
+}
+.as-avatar-cam:hover { transform: scale(1.15); }
+
+/* ====== Form ====== */
+.as-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.2rem;
+}
+@media (max-width: 580px) { .as-form-grid { grid-template-columns: 1fr; } }
+.as-full-col { grid-column: 1 / -1; }
+.as-availability-row { display: flex; align-items: center; gap: 0.5rem; }
+.as-form-group { display: flex; flex-direction: column; gap: 0.3rem; }
+.as-label { font-size: 0.78rem; font-weight: 600; color: rgba(229,229,229,.6); }
+.as-hint  { font-size: 0.72rem; color: rgba(229,229,229,.35); margin-top: 2px; }
+.as-input {
+  padding: 0.5rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(229,229,229,.15);
+  background: rgba(255,255,255,.05);
+  color: #e5e5e5; font-size: 0.83rem;
+  outline: none; width: 100%;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+.as-input:focus { border-color: #fca311; box-shadow: 0 0 0 3px rgba(252,163,17,.12); }
+.as-input::placeholder { color: rgba(229,229,229,.3); }
+.as-disabled { opacity: 0.5; cursor: not-allowed; }
+textarea.as-input { resize: vertical; }
+select.as-input option { background: #14213d; color: #e5e5e5; }
+
+.as-ghost-btn {
+  display: inline-flex; align-items: center;
+  padding: 0.38rem 0.9rem; border-radius: 20px;
+  border: 1px solid rgba(229,229,229,.2);
+  background: transparent; color: #e5e5e5;
+  font-size: 0.78rem; font-weight: 600;
+  cursor: pointer; transition: all 0.18s; margin-bottom: 0.25rem;
+}
+.as-ghost-btn:hover { background: rgba(255,255,255,.07); border-color: #fca311; color: #fca311; }
+
+.as-actions {
+  display: flex; justify-content: flex-end; gap: 0.65rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(229,229,229,.08);
+}
+.as-cancel-btn {
+  padding: 0.45rem 1.1rem; border-radius: 20px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(229,229,229,.15);
+  color: #e5e5e5; font-size: 0.82rem; font-weight: 600;
+  cursor: pointer; transition: background 0.18s;
+}
+.as-cancel-btn:hover { background: rgba(255,255,255,.11); }
+.as-save-btn {
+  display: inline-flex; align-items: center;
+  padding: 0.45rem 1.2rem; border-radius: 20px;
+  background: #fca311; color: #14213d;
+  font-weight: 700; font-size: 0.82rem;
+  border: none; cursor: pointer; transition: opacity 0.18s;
+}
+.as-save-btn:hover { opacity: 0.85; }
+.as-save-btn:disabled { opacity: 0.45; cursor: default; }
+
+/* ====== Password ====== */
+.as-pw-wrap { position: relative; }
+.as-pw-eye {
+  position: absolute; right: 10px; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none;
+  color: rgba(229,229,229,.4); cursor: pointer;
+  display: flex; align-items: center; transition: color 0.18s;
+}
+.as-pw-eye:hover { color: #fca311; }
+.as-strength-bar-wrap { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem; }
+.as-strength-bar {
+  flex: 1; height: 5px;
+  background: rgba(255,255,255,.1); border-radius: 10px; overflow: hidden;
+}
+.as-strength-bar > div { height: 100%; border-radius: 10px; transition: width 0.35s, background 0.35s; }
+
+/* ====== Department assignment banner ====== */
+.as-dept-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(252,163,17,.08);
+  border: 1px solid rgba(252,163,17,.22);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.2rem;
+}
+.as-dept-icon { color: #fca311; flex-shrink: 0; }
+.as-dept-banner > div { display: flex; flex-direction: column; gap: 0.1rem; }
+.as-dept-label { font-size: 0.7rem; font-weight: 600; color: rgba(229,229,229,.45); text-transform: uppercase; letter-spacing: 0.04em; }
+.as-dept-name  { font-size: 0.9rem; font-weight: 700; color: #fca311; }
+
+/* ====== Toggle Switch ====== */
+.as-toggle {
+  position: relative;
+  width: 42px; height: 22px; border-radius: 11px;
+  border: none; background: rgba(229,229,229,.15);
+  cursor: pointer; flex-shrink: 0;
+  transition: background 0.25s; padding: 0;
+}
+.as-toggle-on { background: #fca311; }
+.as-toggle-knob {
+  position: absolute; top: 3px; left: 3px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #ffffff; transition: left 0.22s ease; display: block;
+  box-shadow: 0 2px 6px rgba(0,0,0,.3);
+}
+.as-toggle-on .as-toggle-knob { left: 23px; }

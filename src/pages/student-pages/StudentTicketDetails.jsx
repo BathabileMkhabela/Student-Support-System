@@ -5,6 +5,7 @@ import StatusBadge from "../../components/common/StatusBadge";
 import PriorityBadge from "../../components/common/PriorityBadge";
 import LoadingSpinner from "../../components/common/LoadingSpinner";
 import { useTickets } from "../../hooks/useTickets";
+import { useTicketSocket } from "../../hooks/useTicketSocket";
 import "./StudentTicketDetails.css";
 
 const StudentTicketDetails = () => {
@@ -18,6 +19,15 @@ const StudentTicketDetails = () => {
   const [comment, setComment] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [activeTab, setActiveTab] = useState("conversation");
+
+  // Push incoming WebSocket comments into state (deduplicated by id)
+  const handleIncomingComment = useCallback((incoming) => {
+    setComments((prev) =>
+      prev.some((c) => c.id === incoming.id) ? prev : [...prev, incoming]
+    );
+  }, []);
+
+  useTicketSocket(id, handleIncomingComment);
 
   // Fetch ticket, comments, and attachments on mount
   const loadTicketData = useCallback(async () => {

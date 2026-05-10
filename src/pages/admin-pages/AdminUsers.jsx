@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import api from "../../utilities/axiosConfig";
+import "./AdminUsers.css";
 
 export default function AdminUsers() {
   const [rows, setRows] = useState([]);
@@ -140,8 +141,8 @@ export default function AdminUsers() {
         </form>
 
         {/* Table */}
-        <div className="table-responsive">
-          <table className="table table-striped align-middle">
+        <div className="table-responsive au-scroll">
+          <table className="table table-striped align-middle au-table">
             <thead>
               <tr>
                 <th>Username</th>
