@@ -60,6 +60,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import AccountSettings from "./pages/AccountSettings";
 import AdminUsers from "./pages/admin-pages/AdminUsers";
+import AdminKnowledgeBase from "./pages/admin-pages/AdminKnowledgeBase";
 
 function App() {
   return (
@@ -105,6 +106,7 @@ function App() {
             <Route index element={<AdminOverview />} />
             <Route path="tickets" element={<AdminTickets />} />
             <Route path="users" element={<AdminUsers />} />
+            <Route path="knowledge-base" element={<AdminKnowledgeBase />} />
             <Route path="settings" element={<AdminSettings />} />
           </Route>
 

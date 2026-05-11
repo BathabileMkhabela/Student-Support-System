@@ -1,15 +1,16 @@
 import React, { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
-import { LayoutDashboard, Ticket, Users, Settings } from "lucide-react";
+import { LayoutDashboard, Ticket, Users, Settings, BookOpen } from "lucide-react";
 import useSessionCheck from "../../hooks/useSessionCheck";
 import NavBar from "../../components/NavBar";
 import "./admin-dashboard.css";
 
 const NAV = [
   { to: "",        end: true,  icon: LayoutDashboard, label: "Overview"  },
-  { to: "tickets",             icon: Ticket,          label: "Tickets"   },
-  { to: "users",               icon: Users,           label: "Users"     },
-  { to: "settings",            icon: Settings,        label: "Settings"  },
+  { to: "tickets",             icon: Ticket,          label: "Tickets"        },
+  { to: "users",               icon: Users,           label: "Users"          },
+  { to: "knowledge-base",      icon: BookOpen,        label: "Knowledge Base" },
+  { to: "settings",            icon: Settings,        label: "Settings"       },
 ];
 
 function AdminDashboard() {

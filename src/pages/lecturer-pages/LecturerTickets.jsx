@@ -50,7 +50,8 @@ const STATUS_TO_API = {
 // Map priority integer → UI label
 const PRIORITY_LABEL = { 4: "High", 3: "High", 2: "Medium", 1: "Low" };
 
-const STATUS_OPTIONS = ["All", "Open", "In Progress", "Closed"];
+const STATUS_OPTIONS   = ["All", "Open", "In Progress", "Closed"];
+const PRIORITY_OPTIONS = ["All", "High", "Medium", "Low"];
 
 function formatDate(iso) {
   if (!iso) return "";
@@ -81,8 +82,9 @@ export default function LecturerTickets() {
   const [tickets, setTickets]           = useState([]);
   const [loading, setLoading]           = useState(true);
   const [searchTerm, setSearchTerm]     = useState("");
-  const [activeFilter, setActiveFilter] = useState("All");
-  const [selected, setSelected]         = useState(null);
+  const [activeFilter, setActiveFilter]     = useState("All");
+  const [filterPriority, setFilterPriority] = useState("All");
+  const [selected, setSelected]             = useState(null);
   const [comments, setComments]         = useState([]);
   const [commentsLoading, setCommentsLoading] = useState(false);
   const [replyText, setReplyText]       = useState("");
@@ -226,8 +228,9 @@ export default function LecturerTickets() {
       (t.subject ?? "").toLowerCase().includes(q) ||
       (t.createdBy ?? "").toLowerCase().includes(q) ||
       (t.ticketNumber ?? "").toLowerCase().includes(q);
-    const matchFilter = activeFilter === "All" || t.uiStatus === activeFilter;
-    return matchSearch && matchFilter;
+    const matchStatus   = activeFilter    === "All" || t.uiStatus   === activeFilter;
+    const matchPriority = filterPriority  === "All" || t.uiPriority === filterPriority;
+    return matchSearch && matchStatus && matchPriority;
   });
 
   const counts = {
@@ -268,7 +271,7 @@ export default function LecturerTickets() {
         ))}
       </div>
 
-      <div className="lt-filter-row mb-3">
+      <div className="lt-filter-row mb-2">
         <Filter size={14} className="me-2 text-muted" />
         {STATUS_OPTIONS.map((s) => (
           <button
@@ -277,6 +280,19 @@ export default function LecturerTickets() {
             onClick={() => setActiveFilter(s)}
           >
             {s}{s !== "All" && counts[s] !== undefined ? ` (${counts[s]})` : ""}
+          </button>
+        ))}
+      </div>
+
+      <div className="lt-filter-row mb-3">
+        <AlertCircle size={14} className="me-2 text-muted" />
+        {PRIORITY_OPTIONS.map((p) => (
+          <button
+            key={p}
+            className={`lt-filter-chip ${filterPriority === p ? "lt-chip-active" : ""}`}
+            onClick={() => setFilterPriority(p)}
+          >
+            {p}
           </button>
         ))}
       </div>

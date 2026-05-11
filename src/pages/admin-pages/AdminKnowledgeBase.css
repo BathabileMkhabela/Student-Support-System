@@ -1,0 +1,220 @@
+/* Admin Knowledge Base — overrides & additions on top of LecturerTickets.css */
+
+/* ── Header action group ── */
+.akb-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* ── New Article button ── */
+.akb-new-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1rem;
+  background: #fca311;
+  color: #0d1b2a;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.akb-new-btn:hover { background: #e09200; }
+
+/* ── Table overrides ── */
+.akb-table {
+  min-width: 700px;
+}
+.akb-row { cursor: default; }
+.akb-title {
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  color: #e5e5e5;
+}
+.akb-excerpt {
+  color: rgba(229,229,229,.5);
+  font-size: 0.81rem;
+  max-width: 300px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Category badge ── */
+.akb-cat-badge {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+/* ── Row action buttons ── */
+.akb-row-actions {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+.akb-action-edit,
+.akb-action-del {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+.akb-action-edit {
+  background: rgba(252,163,17,.1);
+  color: #fca311;
+  border: 1px solid rgba(252,163,17,.25);
+}
+.akb-action-edit:hover { background: rgba(252,163,17,.2); }
+.akb-action-del {
+  background: rgba(244,67,54,.08);
+  color: #f44336;
+  border: 1px solid rgba(244,67,54,.2);
+}
+.akb-action-del:hover { background: rgba(244,67,54,.18); }
+
+/* ── Modal: auto height (overrides the fixed height in LecturerTickets.css) ── */
+.akb-auto-modal {
+  height: auto !important;
+  max-height: calc(100vh - 2rem) !important;
+  overflow-y: auto;
+}
+.akb-confirm-modal {
+  max-width: 400px !important;
+}
+
+/* ── Form body ── */
+.akb-form-body {
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.akb-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: rgba(229,229,229,.55);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.1rem;
+}
+.akb-input,
+.akb-select,
+.akb-textarea {
+  width: 100%;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(229,229,229,.14);
+  border-radius: 8px;
+  color: #e5e5e5;
+  font-size: 0.87rem;
+  padding: 0.55rem 0.85rem;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.akb-input:focus,
+.akb-select:focus,
+.akb-textarea:focus {
+  border-color: rgba(252,163,17,.55);
+  box-shadow: 0 0 0 3px rgba(252,163,17,.1);
+}
+.akb-input::placeholder,
+.akb-textarea::placeholder { color: rgba(229,229,229,.28); }
+.akb-select option { background: #14213d; color: #e5e5e5; }
+.akb-textarea {
+  resize: vertical;
+  min-height: 160px;
+  line-height: 1.6;
+}
+
+/* ── Form footer ── */
+.akb-form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  padding: 1rem 1.5rem 1.25rem;
+  border-top: 1px solid rgba(229,229,229,.07);
+}
+.akb-cancel-btn {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(229,229,229,.12);
+  color: rgba(229,229,229,.6);
+  border-radius: 8px;
+  padding: 0.42rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.akb-cancel-btn:hover { background: rgba(255,255,255,.1); }
+.akb-save-btn {
+  display: inline-flex;
+  align-items: center;
+  background: #fca311;
+  color: #0d1b2a;
+  border: none;
+  border-radius: 8px;
+  padding: 0.42rem 1.1rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.akb-save-btn:hover:not(:disabled) { background: #e09200; }
+.akb-save-btn:disabled { opacity: 0.55; cursor: default; }
+.akb-del-btn {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(244,67,54,.12);
+  color: #f44336;
+  border: 1px solid rgba(244,67,54,.3);
+  border-radius: 8px;
+  padding: 0.42rem 1.1rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.akb-del-btn:hover:not(:disabled) { background: rgba(244,67,54,.25); }
+.akb-del-btn:disabled { opacity: 0.55; cursor: default; }
+
+/* ── Delete confirm body ── */
+.akb-confirm-body {
+  padding: 2rem 1.5rem 1.25rem;
+  text-align: center;
+  color: rgba(229,229,229,.8);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+.akb-confirm-icon {
+  color: #f44336;
+  margin-bottom: 0.75rem;
+}
+
+/* ── Spin (shared utility) ── */
+.spin { animation: akbSpin 1s linear infinite; }
+@keyframes akbSpin { to { transform: rotate(360deg); } }
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .akb-header-actions { width: 100%; }
+  .akb-new-btn { width: 100%; justify-content: center; }
+  .akb-form-body { padding: 1rem; }
+  .akb-form-footer { padding: 0.75rem 1rem 1rem; }
+}

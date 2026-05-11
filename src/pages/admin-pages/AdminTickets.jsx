@@ -39,7 +39,8 @@ const API_TO_STATUS = {
 };
 const STATUS_TO_API = { Open: "OPEN", "In Progress": "IN_PROGRESS", Closed: "CLOSED" };
 const PRIORITY_LABEL = { 4: "High", 3: "High", 2: "Medium", 1: "Low" };
-const STATUS_OPTIONS = ["All", "Open", "In Progress", "Closed"];
+const STATUS_OPTIONS   = ["All", "Open", "In Progress", "Closed"];
+const PRIORITY_OPTIONS = ["All", "High", "Medium", "Low"];
 
 function formatDate(iso) {
   if (!iso) return "";
@@ -76,6 +77,7 @@ export default function AdminTickets() {
   const [loading,         setLoading]         = useState(true);
   const [searchTerm,      setSearchTerm]      = useState("");
   const [activeFilter,    setActiveFilter]    = useState("All");
+  const [filterPriority,  setFilterPriority]  = useState("All");
   const [filterStudent,   setFilterStudent]   = useState("all");
   const [filterAssigned,  setFilterAssigned]  = useState("all");
   const [selected,        setSelected]        = useState(null);
@@ -276,7 +278,9 @@ export default function AdminTickets() {
       matchAssigned = aLabel === filterAssigned;
     }
 
-    return matchSearch && matchStatus && matchStudent && matchAssigned;
+    const matchPriority = filterPriority === "All" || t.uiPriority === filterPriority;
+
+    return matchSearch && matchStatus && matchStudent && matchAssigned && matchPriority;
   });
 
   const counts = {
@@ -287,11 +291,12 @@ export default function AdminTickets() {
 
   const clearFilters = () => {
     setActiveFilter("All");
+    setFilterPriority("All");
     setFilterStudent("all");
     setFilterAssigned("all");
     setSearchTerm("");
   };
-  const hasActiveFilters = activeFilter !== "All" || filterStudent !== "all" || filterAssigned !== "all" || searchTerm;
+  const hasActiveFilters = activeFilter !== "All" || filterPriority !== "All" || filterStudent !== "all" || filterAssigned !== "all" || searchTerm;
 
   /* ── render ── */
   return (
@@ -345,7 +350,21 @@ export default function AdminTickets() {
         )}
       </div>
 
-      {/* ── Filter row 2: Person filters ── */}
+      {/* ── Filter row 2: Priority ── */}
+      <div className="lt-filter-row mb-2">
+        <AlertCircle size={14} className="me-2 text-muted" />
+        {PRIORITY_OPTIONS.map((p) => (
+          <button
+            key={p}
+            className={`lt-filter-chip ${filterPriority === p ? "lt-chip-active" : ""}`}
+            onClick={() => setFilterPriority(p)}
+          >
+            {p}
+          </button>
+        ))}
+      </div>
+
+      {/* ── Filter row 3: Person filters ── */}
       <div className="at-person-filter-row mb-3">
         <div className="at-filter-group">
           <User size={13} className="at-filter-icon" />

@@ -33,6 +33,36 @@ class KnowledgeBaseService {
     }
   }
 
+  // ── Create article ────────────────────────────────────────────────────
+  async createArticle(data) {
+    try {
+      const response = await api.post('/api/kb/articles', data);
+      return response.data;
+    } catch (error) {
+      throw this.handleError(error);
+    }
+  }
+
+  // ── Update article ────────────────────────────────────────────────────
+  async updateArticle(id, data) {
+    try {
+      const response = await api.put(`/api/kb/articles/${id}`, data);
+      return response.data;
+    } catch (error) {
+      throw this.handleError(error);
+    }
+  }
+
+  // ── Delete article ────────────────────────────────────────────────────
+  async deleteArticle(id) {
+    try {
+      await api.delete(`/api/kb/articles/${id}`);
+      return true;
+    } catch (error) {
+      throw this.handleError(error);
+    }
+  }
+
   // ── Rate article (helpful = true | false) ────────────────────────────
   // Backend: POST /api/kb/articles/{id}/rate?helpful=true
   async rateArticle(id, helpful) {
